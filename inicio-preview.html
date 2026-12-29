@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060a">
+  <meta name="description" content="Selecciona una experiencia: Agencia Creativa o Agencia IA.">
+  <title>Elige tu experiencia | Portafolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --orange: #ff762e;
+      --orange-rgb: 255,118,46;
+      --cyan: #35cfff;
+      --cyan-rgb: 53,207,255;
+      --pointer-x: 50vw;
+      --pointer-y: 50vh;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      background: #05060a;
+      color: #f5f5f7;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .universe {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 15% 55%, rgba(255,118,46,.13), transparent 36%),
+        radial-gradient(ellipse at 85% 48%, rgba(53,207,255,.13), transparent 38%),
+        #05060a;
+    }
+    .universe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url("imagenes/experiencia/inicio/fondo-inicio.png.jpg") center / cover no-repeat;
+      opacity: .58;
+      transform: scale(1.025);
+      animation: slow-drift 24s ease-in-out infinite alternate;
+    }
+    .universe::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255,255,255,.075), transparent 18rem),
+        linear-gradient(90deg, rgba(4,5,9,.18), rgba(4,5,9,.36) 50%, rgba(4,5,9,.18));
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .intro {
+      position: relative;
+      z-index: 2;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 8vh 5vw;
+      transition: opacity .55s ease, transform .8s cubic-bezier(.2,.75,.2,1), filter .7s ease;
+    }
+    .intro-inner { width: min(1100px, 100%); text-align: center; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: rgba(255,255,255,.55);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .42em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.4vw, 54px);
+      line-height: 1.05;
+      font-weight: 500;
+      letter-spacing: -.045em;
+      text-shadow: 0 4px 35px rgba(0,0,0,.45);
+    }
+    .subheading {
+      margin: 16px 0 0;
+      color: rgba(255,255,255,.58);
+      font-size: clamp(12px, 1.4vw, 15px);
+      letter-spacing: .035em;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 8vw, 112px);
+      align-items: center;
+      margin: clamp(56px, 11vh, 104px) auto 0;
+      width: min(850px, 100%);
+    }
+    .choice {
+      --accent: var(--orange);
+      --accent-rgb: var(--orange-rgb);
+      position: relative;
+      min-height: 112px;
+      display: grid;
+      place-items: center;
+      padding: 24px 26px;
+      border: 1px solid rgba(var(--accent-rgb), .48);
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), .13), rgba(9,11,17,.58) 60%);
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), .09), inset 0 0 25px rgba(var(--accent-rgb), .035);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      isolation: isolate;
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice.ia { --accent: var(--cyan); --accent-rgb: var(--cyan-rgb); }
+    .choice::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      z-index: -1;
+      border-radius: inherit;
+      border: 1px solid rgba(var(--accent-rgb), .16);
+      opacity: .55;
+      transition: inset .35s ease, opacity .35s ease;
+    }
+    .choice::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .2), transparent 72%);
+      opacity: .5;
+      z-index: -1;
+    }
+    .choice:hover, .choice:focus-visible {
+      outline: none;
+      transform: translateY(-7px) scale(1.035);
+      border-color: var(--accent);
+      box-shadow: 0 0 22px rgba(var(--accent-rgb), .28), 0 0 72px rgba(var(--accent-rgb), .2), inset 0 0 35px rgba(var(--accent-rgb), .09);
+    }
+    .choice:hover::before, .choice:focus-visible::before { inset: -14px; opacity: .9; }
+    .choice:active { transform: scale(.985); }
+    .choice-label {
+      display: block;
+      font-size: clamp(13px, 1.6vw, 17px);
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .choice-hint {
+      display: block;
+      margin-top: 9px;
+      color: rgba(255,255,255,.53);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .bottom-note {
+      margin: clamp(48px, 9vh, 82px) 0 0;
+      color: rgba(255,255,255,.35);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .transition-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      padding: 5vh 5vw;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(10,12,18,.25), rgba(3,4,8,.92) 72%);
+      transition: opacity .7s ease, visibility .7s ease;
+    }
+    .transition-screen.active { opacity: 1; visibility: visible; pointer-events: auto; }
+    .machine-glow {
+      position: absolute;
+      width: min(65vw, 850px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--machine-glow, rgba(255,118,46,.2));
+      filter: blur(95px);
+      opacity: .4;
+      transform: scale(.35);
+      transition: transform 1.2s cubic-bezier(.16,.8,.2,1), opacity 1s ease;
+    }
+    .machine {
+      position: relative;
+      z-index: 1;
+      width: min(76vw, 850px);
+      max-height: 76svh;
+      object-fit: contain;
+      opacity: 0;
+      transform: translateY(55px) scale(.45);
+      filter: drop-shadow(0 24px 65px rgba(0,0,0,.55));
+      transition: transform 1.25s cubic-bezier(.16,.8,.2,1), opacity .8s ease;
+    }
+    .transition-screen.active .machine { opacity: 1; transform: translateY(0) scale(1); }
+    .transition-screen.active .machine-glow { transform: scale(1); opacity: .7; }
+    .transition-copy {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: max(5vh, 28px);
+      width: min(90vw, 600px);
+      text-align: center;
+      transform: translate(-50%, 18px);
+      opacity: 0;
+      transition: opacity .7s ease .35s, transform .7s ease .35s;
+    }
+    .transition-screen.active .transition-copy { opacity: 1; transform: translate(-50%, 0); }
+    .transition-copy p {
+      margin: 0 0 17px;
+      color: rgba(255,255,255,.68);
+      font-size: 11px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .back {
+      padding: 11px 19px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      font-size: 11px;
+      letter-spacing: .12em;
+      cursor: pointer;
+      transition: background .25s ease, border-color .25s ease;
+    }
+    .back:hover, .back:focus-visible { outline: none; background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.7); }
+    body.entering .intro { opacity: 0; transform: scale(1.08); filter: blur(8px); pointer-events: none; }
+    body.entering .universe::before { transform: scale(1.12); transition: transform 1.2s ease; }
+    @keyframes slow-drift { from { transform: scale(1.025) translate3d(0,0,0); } to { transform: scale(1.08) translate3d(-.6%,.4%,0); } }
+    @media (max-width: 650px) {
+      .intro { padding: 9vh 7vw; }
+      .choices { grid-template-columns: 1fr; gap: 22px; width: min(390px, 100%); margin-top: 54px; }
+      .choice { min-height: 86px; padding: 18px 20px; }
+      .bottom-note { margin-top: 45px; line-height: 1.7; }
+      .machine { width: min(112vw, 650px); max-height: 62svh; }
+      .transition-copy { bottom: 6vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="universe">
+    <div class="grain" aria-hidden="true"></div>
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-inner">
+        <p class="eyebrow">Una experiencia. Dos caminos.</p>
+        <h1 id="intro-title">Elige tu experiencia</h1>
+        <p class="subheading">Explora lo que podemos crear.</p>
+        <div class="choices">
+          <button class="choice creative" type="button" data-agency="creative" aria-label="Entrar a Agencia Creativa">
+            <span>
+              <span class="choice-label">Agencia Creativa</span>
+              <span class="choice-hint">Ideas que toman forma</span>
+            </span>
+          </button>
+          <button class="choice ia" type="button" data-agency="ia" aria-label="Entrar a Agencia IA">
+            <span>
+              <span class="choice-label">Agencia IA</span>
+              <span class="choice-hint">Tecnología en movimiento</span>
+            </span>
+          </button>
+        </div>
+        <p class="bottom-note">Mueve el cursor · Acércate · Elige un camino</p>
+      </div>
+    </section>
+    <section class="transition-screen" id="transitionScreen" aria-live="polite" aria-hidden="true">
+      <div class="machine-glow" id="machineGlow"></div>
+      <img class="machine" id="machineImage" alt="">
+      <div class="transition-copy">
+        <p id="transitionLabel">Agencia Creativa</p>
+        <button class="back" id="backButton" type="button">VOLVER A ELEGIR</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const body = document.body;
+      const screen = document.getElementById('transitionScreen');
+      const machine = document.getElementById('machineImage');
+      const label = document.getElementById('transitionLabel');
+      const glow = document.getElementById('machineGlow');
+      const back = document.getElementById('backButton');
+      const choices = document.querySelectorAll('[data-agency]');
+      const assets = {
+        creative: {
+          name: 'Agencia Creativa',
+          color: 'rgba(255,118,46,.25)',
+          image: 'imagenes/experiencia/computadoras/computadora-agencia-creativa.png.png'
+        },
+        ia: {
+          name: 'Agencia IA',
+          color: 'rgba(53,207,255,.25)',
+          image: 'imagenes/experiencia/computadoras/computadora-agencia-ia.png.png'
+        }
+      };
+
+      choices.forEach((button) => {
+        button.addEventListener('click', () => {
+          const selected = assets[button.dataset.agency];
+          if (!selected) return;
+          body.classList.add('entering');
+          label.textContent = selected.name;
+          glow.style.setProperty('--machine-glow', selected.color);
+          machine.alt = 'Computadora de ' + selected.name;
+          machine.src = selected.image;
+          screen.classList.add('active');
+          screen.setAttribute('aria-hidden', 'false');
+          window.setTimeout(() => body.classList.remove('entering'), 850);
+          back.focus({ preventScroll: true });
+        });
+      });
+
+      function returnToChoices() {
+        screen.classList.remove('active');
+        screen.setAttribute('aria-hidden', 'true');
+        body.classList.remove('entering');
+        window.setTimeout(() => {
+          machine.removeAttribute('src');
+          document.querySelector('.choice:focus')?.blur();
+          document.querySelector('.choice')?.focus({ preventScroll: true });
+        }, 500);
+      }
+      back.addEventListener('click', returnToChoices);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && screen.classList.contains('active')) returnToChoices();
+      });
+
+      window.addEventListener('pointermove', (event) => {
+        document.documentElement.style.setProperty('--pointer-x', event.clientX + 'px');
+        document.documentElement.style.setProperty('--pointer-y', event.clientY + 'px');
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
