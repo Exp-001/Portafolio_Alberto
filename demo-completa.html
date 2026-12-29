@@ -108,7 +108,7 @@ footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#
 .curtain.right{right:0;clip-path:polygon(0 0,100% 0,100% 100%,9% 100%);transform:translateX(0)}
 .curtain:after{content:"";position:absolute;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#d39b4b,#6f3b1b,#e3b76d);opacity:.8}
 .curtain.left:after{right:2%}.curtain.right:after{left:2%}
-.credits-scene{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,70px);padding:8vw;opacity:0;will-change:opacity,transform}
+.credits-scene{position:absolute;z-index:9;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,70px);padding:8vw;opacity:0;will-change:opacity,transform}
 .credits-bear{width:clamp(180px,24vw,330px);height:clamp(230px,38vw,440px);object-fit:contain;filter:drop-shadow(0 22px 30px #000b);transform:translate3d(100px,35px,0)}
 .credits-copy{max-width:650px;text-align:left;transform:translate3d(0,45px,0)}
 .credits-copy .eyebrow{font-size:10px;letter-spacing:.28em;color:#ff9a59;text-transform:uppercase}
@@ -152,7 +152,7 @@ body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
 /* CIERRE Y CENTRO DE ACCIONES */
-.next-actions{position:absolute;z-index:6;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7vw;text-align:center;opacity:0;transform:translate3d(0,45px,0);will-change:opacity,transform;background:radial-gradient(ellipse at 50% 45%,#2c1712,#080607 70%)}
+.next-actions{position:absolute;z-index:9;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7vw;text-align:center;opacity:0;transform:translate3d(0,45px,0);will-change:opacity,transform;background:radial-gradient(ellipse at 50% 45%,#2c1712,#080607 70%)}
 .next-actions .eyebrow{font-size:10px;letter-spacing:.28em;color:#ff9a59}
 .next-actions h2{font-size:clamp(36px,6vw,76px);line-height:.95;letter-spacing:-.065em;margin:18px 0 12px}
 .next-actions>p{max-width:570px;color:#c9bbb5;line-height:1.7;font-size:14px}
@@ -349,7 +349,7 @@ body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{backgr
   const sectionHTML=chapters.map((c,i)=>{
    const copy='<div class="copy"><p class="tag">'+esc(c[1])+'</p><h'+(i===0?'1':'2')+'>'+esc(c[2])+'</h'+(i===0?'1':'2')+'><p>'+esc(c[3])+'</p><div class="hint">DESPLAZA PARA EXPLORAR　 ↓</div></div>';
    if(c[0]==='gallery')return '<section class="scene gallery" data-scene="'+i+'"><div class="inner">'+copy+'<div class="cards">'+c[6].map(x=>'<article class="card"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></article>').join('')+'</div></div></section>';
-   if(c[0]==='end')return '<section class="scene end" data-scene="'+i+'"><div class="inner">'+copy+'<a class="cta" href="mailto:hola@tudominio.com">Hablemos de tu proyecto ↗</a></div></section>';
+   if(c[0]==='end')return '<section class="scene end" data-scene="'+i+'"><div class="inner">'+copy+'<button class="cta" type="button" data-open="contact">Hablemos de tu proyecto ↗</button></div></section>';
    return '<section class="scene" data-scene="'+i+'"><div class="inner">'+copy+'<div class="visual"><div class="glow"></div><div class="word">'+esc(c[5])+'</div><img src="'+esc(c[4])+'" alt="">'+(i===0?'':'<div class="panel"><header><span>'+esc(c[5])+'</span><span>LIVE ●</span></header><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:68%"></i></div><div class="bar"><i style="width:76%"></i></div><div class="metrics"><i></i><i></i><i></i></div></div>')+'</div></div></section>';
   }).join('');
   exhibition.innerHTML='<div id="scroll-track"><div class="stage">'+sectionHTML+'</div></div>';
