@@ -80,6 +80,59 @@ body[data-world=ia] .scene.end:before{background:radial-gradient(circle at 50% 4
 body[data-world=ia] .scene.end .tag{color:#42caff}
 body[data-world=ia] .scene.end .copy>p:not(.tag){color:#d1edf7}
 footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#ffffff78;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:20px;background:#08090d}
+
+/* ESCENARIO TEATRAL · AGENCIA CREATIVA */
+#intro.zooming{background:#000}
+#intro.zooming .monitor{transform:translate(-50%,-50%) scale(9);opacity:0;transition:transform 1.05s cubic-bezier(.65,0,.25,1),opacity .8s}
+#intro.zooming .room{opacity:0;filter:brightness(0);transition:opacity .9s,filter .9s}
+#intro.zooming .choice,#intro.zooming #enter{opacity:0;transition:opacity .35s}
+.theatre-track{height:820vh!important}
+.theatre-stage{background:#050405;isolation:isolate}
+.theatre-stage:before{inset:-10%;background:radial-gradient(ellipse at 50% 54%,#4b251b 0%,#1a0d0c 38%,#050405 76%);opacity:.9}
+.theatre-stage:after{opacity:.055}
+.stage-floor{position:absolute;z-index:0;left:0;right:0;bottom:-2%;height:28%;background:linear-gradient(180deg,transparent,#170c0a 55%,#050405);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.stage-light{position:absolute;z-index:0;inset:-12% 15% 8%;background:radial-gradient(ellipse at 50% 42%,#ffbd7840,transparent 58%);filter:blur(18px);pointer-events:none}
+.theatre-title{position:absolute;z-index:3;top:15%;left:5%;right:5%;text-align:center;font-size:clamp(36px,6.5vw,88px);font-weight:800;line-height:.95;letter-spacing:-.065em;text-wrap:balance;opacity:0;transform:translate3d(0,-120px,0);will-change:transform,opacity;text-shadow:0 8px 35px #000}
+.theatre-title em{font-style:normal;color:#ff9a59}
+.act-title{position:absolute;z-index:4;top:12%;left:5%;right:5%;text-align:center;font-size:clamp(34px,5.4vw,72px);font-weight:850;letter-spacing:-.06em;line-height:1.02;opacity:0;transform:translate3d(0,-115px,0);will-change:transform,opacity;text-shadow:0 8px 35px #000}
+.act-title span{color:#ff9a59}
+.parade{position:absolute;z-index:3;left:50%;top:51%;display:flex;align-items:center;gap:clamp(12px,3vw,42px);width:max-content;max-width:94vw;will-change:transform,opacity}
+.bear-wrap{width:clamp(180px,22vw,310px);height:clamp(220px,35vw,410px);display:grid;place-items:center;flex:none}
+.bear-wrap img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 28px #000b)}
+.media-grid{display:grid;grid-template-columns:repeat(2,clamp(105px,12vw,168px));gap:12px;transform:perspective(900px) rotateY(-8deg)}
+.media-card{position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid #ffb47c88;background:#17110f;box-shadow:0 14px 38px #0009}
+.media-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.media-card span{position:absolute;left:0;right:0;bottom:0;padding:7px 9px;background:linear-gradient(transparent,#080606e8);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.curtain{position:absolute;z-index:8;top:-2%;bottom:-2%;width:53%;pointer-events:none;will-change:transform;background-color:#451016;background-image:repeating-linear-gradient(90deg,#26070c 0,#6b1821 9%,#3c0c13 17%,#741d26 25%,#310910 34%);box-shadow:inset -22px 0 35px #12040788,inset 12px 0 25px #b43d4633,0 0 55px #000}
+.curtain.left{left:0;clip-path:polygon(0 0,100% 0,91% 100%,0 100%);transform:translateX(0)}
+.curtain.right{right:0;clip-path:polygon(0 0,100% 0,100% 100%,9% 100%);transform:translateX(0)}
+.curtain:after{content:"";position:absolute;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#d39b4b,#6f3b1b,#e3b76d);opacity:.8}
+.curtain.left:after{right:2%}.curtain.right:after{left:2%}
+.credits-scene{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,70px);padding:8vw;opacity:0;will-change:opacity,transform}
+.credits-bear{width:clamp(180px,24vw,330px);height:clamp(230px,38vw,440px);object-fit:contain;filter:drop-shadow(0 22px 30px #000b);transform:translate3d(100px,35px,0)}
+.credits-copy{max-width:650px;text-align:left;transform:translate3d(0,45px,0)}
+.credits-copy .eyebrow{font-size:10px;letter-spacing:.28em;color:#ff9a59;text-transform:uppercase}
+.credits-copy h2{font-size:clamp(42px,7vw,90px);line-height:.9;letter-spacing:-.075em;margin:16px 0}
+.credits-copy p{font-size:clamp(13px,1.3vw,17px);line-height:1.7;color:#d1c4bf}
+.credits-copy strong{color:#fff}
+.theatre-hint{position:absolute;z-index:12;bottom:24px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.2em;color:#ffffff70;pointer-events:none}
+body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)}
+@media(max-width:780px){
+ .theatre-stage{min-height:560px}
+ .theatre-title{top:16%;font-size:clamp(36px,10vw,58px)}
+ .act-title{top:11%;font-size:clamp(32px,8.5vw,52px)}
+ .parade{top:55%;gap:8px;max-width:98vw}
+ .bear-wrap{width:34vw;height:42vh;max-height:310px}
+ .media-grid{grid-template-columns:repeat(2,minmax(72px,22vw));gap:7px}
+ .media-card span{font-size:7px;padding:5px}
+ .credits-scene{flex-direction:column;gap:0;padding:12vw 8vw 18vw;text-align:center}
+ .credits-bear{width:42vw;height:34vh;max-height:250px;transform:translate3d(0,35px,0)}
+ .credits-copy{text-align:center}
+ .credits-copy h2{font-size:clamp(40px,10vw,64px)}
+ .theatre-hint{bottom:12px;font-size:8px}
+ .curtain{width:56%}
+}
+
 @media(max-width:780px){
  .room{width:100%;height:50%}.room.creative{top:0}.room.ia{top:50%}.seam{left:0;top:50%;width:100%;height:1px}
  .monitor{top:44%;width:85vw;height:45vh}.choice{top:auto;bottom:5%;width:44%;padding:13px 7px}.choice strong{font-size:9px}.choice small{font-size:8px}
@@ -121,7 +174,7 @@ footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#
  const intro=document.getElementById('intro'),exp=document.getElementById('experience');
  const choices=[...document.querySelectorAll('[data-choice]')];
  const exhibition=document.getElementById('exhibition');
- let world='creative',raf=0,scenes=[],dots=[],track=null,stage=null;
+ let world='creative',raf=0,scenes=[],dots=[],track=null,stage=null,theatre=false;
  const data={
  creative:[
  ['hero','01 · ENTRADA AL ESTUDIO','Las ideas no se quedan quietas.','Un espacio donde las imágenes, las historias y la tecnología se encuentran. Desplázate para recorrer el estudio.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png.png','CREATE'],
@@ -138,8 +191,44 @@ footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#
  ['end','05 · FIN DEL RECORRIDO','Hagamos que la tecnología trabaje a tu favor.','Cada proceso tiene una oportunidad de mejorar. Hablemos de lo que necesitas resolver y construyamos una solución.']
  ]};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function renderTheatre(){
+  theatre=true;
+  exhibition.innerHTML='<div id="scroll-track" class="theatre-track"><div class="stage theatre-stage" id="theatre-stage">'+
+   '<div class="stage-light"></div><div class="stage-floor"></div>'+
+   '<div class="theatre-title" id="opening-title">Puedo hacer <em>lo siguiente</em></div>'+
+   '<div class="act-title" id="act-title-one">Puedo editar sus <span>videos</span></div>'+
+   '<div class="parade" id="parade-one"><div class="bear-wrap"><img src="imagenes/oso polar 252.png" alt="Oso polar guía"></div><div class="media-grid">'+
+    '<div class="media-card"><img src="imagenes/ediciones.jpg" alt="Edición de video"><span>Edición</span></div>'+
+    '<div class="media-card"><img src="imagenes/edicion.jfif" alt="Proyecto de video"><span>Video</span></div>'+
+    '<div class="media-card"><img src="imagenes/creador de contenido.jpg" alt="Creación de contenido"><span>Contenido</span></div>'+
+    '<div class="media-card"><img src="imagenes/professionally edit your youtube video.jpg" alt="Edición para YouTube"><span>YouTube</span></div>'+
+   '</div></div>'+
+   '<div class="act-title" id="act-title-two">Puedo diseñar <span>experiencias digitales</span></div>'+
+   '<div class="parade" id="parade-two"><div class="bear-wrap"><img src="imagenes/oso polar 252.png" alt="Oso polar guía"></div><div class="media-grid">'+
+    '<div class="media-card"><img src="imagenes/asesoria.jpg" alt="Proyecto creativo"><span>Diseño</span></div>'+
+    '<div class="media-card"><img src="imagenes/asesor.jpg" alt="Proyecto visual"><span>Ideas</span></div>'+
+    '<div class="media-card"><img src="imagenes/mitiktok.png" alt="Contenido digital"><span>Digital</span></div>'+
+    '<div class="media-card"><img src="imagenes/muypronto.png" alt="Experimento creativo"><span>Experimentos</span></div>'+
+   '</div></div>'+
+   '<div class="credits-scene" id="credits-scene"><img class="credits-bear" src="imagenes/oso polar 252.png" alt="Oso polar"><div class="credits-copy"><div class="eyebrow">FIN DE LA PRESENTACIÓN</div><h2>Gracias por<br>estar aquí.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia Creativa · Ideas que toman forma.</p></div></div>'+
+   '<div class="curtain left" id="curtain-left"></div><div class="curtain right" id="curtain-right"></div>'+
+   '<div class="theatre-hint">DESLIZA PARA CONTINUAR · EL ESCENARIO SIGUE TU MOVIMIENTO</div>'+
+  '</div></div>';
+  track=document.getElementById('scroll-track');stage=document.getElementById('theatre-stage');
+  scenes=[];dots=[];
+  document.getElementById('rail').innerHTML=['Inicio','Edición','Diseño','Créditos'].map((v,i)=>'<button type="button" aria-label="'+v+'" data-theatre-dot="'+i+'"></button>').join('');
+  dots=[...document.querySelectorAll('.rail button')];
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{
+   const stops=[.02,.25,.62,.94],travel=track.offsetHeight-innerHeight;
+   window.scrollTo({top:track.offsetTop+travel*stops[i],behavior:'smooth'});
+  }));
+  track.style.height='820vh';
+  updateScroll();
+ }
  function render(){
   document.body.dataset.world=world;
+  if(world==='creative'){renderTheatre();return;}
+  theatre=false;
   const chapters=data[world];
   const sectionHTML=chapters.map((c,i)=>{
    const copy='<div class="copy"><p class="tag">'+esc(c[1])+'</p><h'+(i===0?'1':'2')+'>'+esc(c[2])+'</h'+(i===0?'1':'2')+'><p>'+esc(c[3])+'</p><div class="hint">DESPLAZA PARA EXPLORAR　 ↓</div></div>';
@@ -158,8 +247,56 @@ footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#
  }
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+ function updateTheatre(){
+  if(!track||!stage)return;
+  const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
+  const p=clamp(-rect.top/travel,0,1);
+  const opening=document.getElementById('opening-title');
+  const title1=document.getElementById('act-title-one'),title2=document.getElementById('act-title-two');
+  const parade1=document.getElementById('parade-one'),parade2=document.getElementById('parade-two');
+  const left=document.getElementById('curtain-left'),right=document.getElementById('curtain-right');
+  const credits=document.getElementById('credits-scene');
+  const creditsBear=credits.querySelector('.credits-bear'),creditsCopy=credits.querySelector('.credits-copy');
+  const openA=smooth(.035,.14,p)*(1-smooth(.43,.51,p));
+  const openB=smooth(.515,.60,p)*(1-smooth(.82,.90,p));
+  const curtainOpen=Math.max(openA,openB);
+  left.style.transform='translate3d('+(-curtainOpen*102)+'%,0,0)';
+  right.style.transform='translate3d('+(curtainOpen*102)+'%,0,0)';
+  const introIn=smooth(.005,.075,p)*(1-smooth(.13,.19,p));
+  opening.style.opacity=introIn;
+  opening.style.transform='translate3d(0,'+(-120+120*smooth(.005,.075,p))+'px,0)';
+  function setTitle(el,start,finish){
+   const enter=smooth(start,start+.075,p),leave=1-smooth(finish-.055,finish,p);
+   el.style.opacity=enter*leave;
+   el.style.transform='translate3d(0,'+(-115+115*enter)+'px,0)';
+  }
+  setTitle(title1,.145,.455);
+  setTitle(title2,.535,.845);
+  function paradeX(el,start,holdEnd,exitEnd){
+   let x,opacity;
+   if(p<start)x=112;
+   else if(p<start+.09)x=112+(4-112)*smooth(start,start+.09,p);
+   else if(p<holdEnd)x=4;
+   else if(p<exitEnd)x=4+(-145-4)*smooth(holdEnd,exitEnd,p);
+   else x=-145;
+   opacity=p<start+.02?0:(p>exitEnd-.025?1-smooth(exitEnd-.025,exitEnd,p):1);
+   el.style.opacity=opacity;
+   el.style.transform='translate3d('+x+'vw,-50%,0)';
+  }
+  paradeX(parade1,.225,.355,.465);
+  paradeX(parade2,.615,.735,.855);
+  const creditsIn=smooth(.895,.975,p);
+  credits.style.opacity=creditsIn;
+  credits.style.transform='translate3d(0,'+((1-creditsIn)*55)+'px,0)';
+  creditsBear.style.transform='translate3d('+(100*(1-creditsIn))+'px,'+(35*(1-creditsIn))+'px,0)';
+  creditsCopy.style.transform='translate3d(0,'+(45*(1-creditsIn))+'px,0)';
+  document.getElementById('progress').style.width=(p*100)+'%';
+  const active=p<.20?0:p<.51?1:p<.90?2:3;
+  dots.forEach((d,i)=>d.classList.toggle('active',i===active));
+ }
  function updateScroll(){
   raf=0;if(!track||!stage)return;
+  if(theatre){updateTheatre();return;}
   const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
   const p=clamp(-rect.top/travel,0,1),position=p*(scenes.length-1);
   const current=Math.min(scenes.length-1,Math.round(position));
@@ -194,13 +331,16 @@ footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#
  function onScroll(){if(!raf)raf=requestAnimationFrame(updateScroll)}
  choices.forEach(b=>b.addEventListener('click',()=>{world=b.dataset.choice;intro.dataset.selected=world;choices.forEach(x=>x.classList.toggle('chosen',x===b))}));
  document.getElementById('enter').addEventListener('click',()=>{
-  render();intro.classList.add('out');exp.classList.add('ready');
-  setTimeout(()=>{intro.style.display='none';window.scrollTo(0,0);updateScroll()},950);
+  render();intro.classList.add('zooming');
+  setTimeout(()=>{
+   intro.classList.add('out');exp.classList.add('ready');
+   setTimeout(()=>{intro.style.display='none';intro.classList.remove('zooming');window.scrollTo(0,0);updateScroll()},850);
+  },900);
  });
  document.getElementById('switch').addEventListener('click',()=>{
   window.removeEventListener('scroll',onScroll);window.scrollTo(0,0);exp.classList.remove('ready');
   intro.style.display='block';intro.classList.remove('out');delete intro.dataset.selected;
-  choices.forEach(b=>b.classList.remove('chosen'));track=null;stage=null;
+  choices.forEach(b=>b.classList.remove('chosen'));track=null;stage=null;theatre=false;
  });
  window.addEventListener('scroll',onScroll,{passive:true});
  window.addEventListener('resize',onScroll);
