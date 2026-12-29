@@ -150,6 +150,92 @@ body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)
 }
 @media(max-height:700px) and (min-width:781px){.visual{min-height:360px}.visual>img{max-height:54vh}.scene{padding-top:80px;padding-bottom:40px}.scene h1,.scene h2{font-size:clamp(42px,5.5vw,70px)}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* CIERRE Y CENTRO DE ACCIONES */
+.next-actions{position:absolute;z-index:6;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7vw;text-align:center;opacity:0;transform:translate3d(0,45px,0);will-change:opacity,transform;background:radial-gradient(ellipse at 50% 45%,#2c1712,#080607 70%)}
+.next-actions .eyebrow{font-size:10px;letter-spacing:.28em;color:#ff9a59}
+.next-actions h2{font-size:clamp(36px,6vw,76px);line-height:.95;letter-spacing:-.065em;margin:18px 0 12px}
+.next-actions>p{max-width:570px;color:#c9bbb5;line-height:1.7;font-size:14px}
+.action-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.action-buttons button{min-width:155px;padding:16px 20px;border:1px solid #ff9a59;background:#170c0b;color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;transition:transform .2s,background .2s}
+.action-buttons button:hover{transform:translateY(-4px);background:#4a2018}
+.action-modal{position:fixed;z-index:60;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#030305eF;backdrop-filter:blur(12px)}
+.action-modal.active{display:flex}
+.modal-shell{position:relative;width:min(720px,100%);max-height:min(86vh,850px);overflow:auto;padding:clamp(24px,5vw,48px);background:#101116;border:1px solid #ffffff30;box-shadow:0 25px 90px #000b}
+.modal-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border:1px solid #ffffff55;background:#171920;font-size:22px}
+.modal-panel{display:none}.modal-panel.active{display:block}
+.modal-panel .eyebrow{font-size:9px;letter-spacing:.22em;color:var(--a);text-transform:uppercase}
+.modal-panel h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.06em;line-height:1;margin:12px 0}
+.modal-panel>p{color:#bfc1ca;line-height:1.7;font-size:13px}
+.modal-form{display:grid;gap:14px;margin-top:22px}
+.modal-form label{display:grid;gap:7px;color:#d9dbe2;font-size:11px;letter-spacing:.06em}
+.modal-form input,.modal-form select,.modal-form textarea{width:100%;padding:13px 14px;border:1px solid #ffffff30;background:#080a10;color:#fff;border-radius:0;font:inherit;font-size:13px}
+.modal-form textarea{min-height:100px;resize:vertical}
+.modal-form button,.modal-primary{padding:14px 18px;border:0;background:var(--a);color:#090a0d;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.form-result{display:none;margin-top:16px;padding:14px;border:1px solid #ffffff2d;background:#080a10;color:#dce0e9;font-size:12px;line-height:1.7;white-space:pre-wrap}
+.form-result.active{display:block}
+.guide-list{display:grid;gap:12px;margin-top:24px}
+.guide-step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:15px;border:1px solid #ffffff20;background:#ffffff08}
+.guide-step b{color:var(--a);font-size:13px}.guide-step strong{display:block;font-size:13px;margin-bottom:5px}.guide-step p{margin:0;color:#bfc1ca;font-size:12px;line-height:1.6}
+.price-note{font-size:11px;color:#aeb2bd;line-height:1.6;margin-top:12px}
+body[data-world=ia] .next-actions{background:radial-gradient(ellipse at 50% 45%,#0d314b,#050b16 70%)}
+body[data-world=ia] .next-actions .eyebrow{color:#65d9ff}
+body[data-world=ia] .action-buttons button{border-color:#42caff;background:#081a2b}
+body[data-world=ia] .action-buttons button:hover{background:#123c56}
+body[data-world=ia] .modal-panel .eyebrow{color:#42caff}
+body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{background:#42caff}
+.ia-track{height:1000vh!important}
+.mission-stage{background:#07101e;color:#e7f7ff;font-family:ui-monospace,Consolas,monospace;image-rendering:pixelated}
+.mission-stage:before{inset:0;background:linear-gradient(180deg,#071326,#102c46 55%,#07101e)}
+.mission-stage:after{opacity:.16;background-image:linear-gradient(#7bdcff18 1px,transparent 1px),linear-gradient(90deg,#7bdcff18 1px,transparent 1px);background-size:24px 24px;mask-image:none}
+.pixel-sun{position:absolute;right:13%;top:13%;width:clamp(70px,11vw,150px);aspect-ratio:1;background:#f7cf76;box-shadow:0 0 0 12px #f7cf7618,0 0 55px #f7cf7640;clip-path:polygon(25% 0,75% 0,75% 12%,88% 12%,88% 25%,100% 25%,100% 75%,88% 75%,88% 88%,75% 88%,75% 100%,25% 100%,25% 88%,12% 88%,12% 75%,0 75%,0 25%,12% 25%,12% 12%,25% 12%)}
+.mission-heading{position:absolute;top:8%;left:7%;z-index:3;font-size:clamp(12px,1.3vw,17px);letter-spacing:.15em;color:#7ce0ff}
+.mission-heading strong{display:block;margin-top:10px;font-size:clamp(27px,4.8vw,58px);line-height:1.05;letter-spacing:-.05em;color:#fff}
+.mission-bear{position:absolute;z-index:3;left:5%;bottom:19%;width:clamp(175px,22vw,300px);height:clamp(210px,37vh,370px);object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(8px 10px 0 #020813);will-change:transform}
+.pixel-desk{position:absolute;z-index:4;left:19%;bottom:18%;width:clamp(240px,33vw,430px);height:clamp(105px,17vh,160px);background:#653e2b;border:7px solid #2c1d20;box-shadow:inset 0 8px #a46a43,0 15px 0 #07101e}
+.pixel-desk:before{content:"";position:absolute;left:14%;right:14%;top:-90%;height:90%;border:8px solid #26384a;background:#07101b;box-shadow:inset 0 0 0 4px #65c7ed}
+.pixel-desk:after{content:"";position:absolute;left:42%;bottom:-65%;width:17%;height:65%;background:#382b2a}
+.pixel-screen{position:absolute;z-index:5;left:26%;bottom:36%;width:clamp(155px,20vw,260px);height:clamp(90px,15vh,135px);padding:10px;background:#07101b;border:5px solid #3e6477;box-shadow:inset 0 0 0 2px #1b394a;color:#77f2ba;font-size:clamp(7px,.75vw,10px);line-height:1.5;overflow:hidden;will-change:transform}
+.pixel-screen .screen-top{display:flex;justify-content:space-between;color:#7bdcff;border-bottom:1px solid #315166;padding-bottom:5px;margin-bottom:5px}
+.code-lines{color:#86e6b8;white-space:pre;overflow:hidden}
+.mission-outputs{position:absolute;z-index:5;right:5%;top:25%;width:min(39vw,520px);display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.output-card{min-height:clamp(95px,15vh,155px);padding:15px;border:4px solid #5a9cb7;background:#102b42;box-shadow:6px 6px 0 #020914;opacity:0;transform:translate3d(90px,20px,0);will-change:opacity,transform}
+.output-card .pixel-icon{font-size:26px;color:#8deaff}.output-card strong{display:block;font-size:clamp(10px,1.1vw,14px);margin:7px 0}.output-card small{font-size:9px;color:#b7d4e4;line-height:1.5}
+.dialogue-box{position:absolute;z-index:8;left:5%;right:5%;bottom:4%;min-height:90px;padding:16px 20px;border:4px solid #d7f5ff;background:#07101e;box-shadow:0 0 0 5px #1b3e5b,8px 8px 0 #020914;display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center}
+.dialogue-box .speaker{color:#7ce0ff;font-size:10px;letter-spacing:.15em}
+.dialogue-box p{margin:0;font-size:clamp(12px,1.4vw,17px);line-height:1.5;color:#fff}
+.dialogue-box p:after{content:" ▌";color:#7ce0ff;animation:pixelBlink 1s steps(2,end) infinite}
+@keyframes pixelBlink{50%{opacity:0}}
+.mission-credits{position:absolute;z-index:6;inset:0;display:flex;align-items:center;justify-content:center;gap:4vw;padding:8vw;background:#06101e;opacity:0;transform:translateY(35px);will-change:opacity,transform}
+.mission-credits img{width:clamp(160px,22vw,280px);height:clamp(210px,36vh,350px);object-fit:contain;image-rendering:pixelated;filter:drop-shadow(8px 8px 0 #020914)}
+.mission-credits h2{font-size:clamp(34px,6vw,76px);line-height:.95;letter-spacing:-.07em;margin:12px 0}
+.mission-credits p{font-size:12px;color:#b6d5e7;line-height:1.7}
+.mission-credits strong{color:#7ce0ff}
+.mission-actions{background:radial-gradient(ellipse at 50% 45%,#0d314b,#050b16 70%)}
+.mission-actions .eyebrow{color:#65d9ff}
+.mission-actions .action-buttons button{border-color:#42caff;background:#081a2b}
+.mission-actions .action-buttons button:hover{background:#123c56}
+@media(max-width:780px){
+ .next-actions{padding:12vw 7vw}
+ .action-buttons{width:100%;display:grid;grid-template-columns:1fr;max-width:320px}
+ .action-buttons button{width:100%}
+ .modal-shell{padding:55px 22px 25px}
+ .mission-heading{top:9%;left:6%}
+ .mission-heading strong{font-size:clamp(25px,7vw,42px);max-width:80vw}
+ .pixel-sun{right:8%;top:20%;width:55px}
+ .mission-bear{left:1%;bottom:24%;width:39vw;height:28vh}
+ .pixel-desk{left:20%;bottom:24%;width:42vw;height:95px}
+ .pixel-screen{left:27%;bottom:43%;width:30vw;height:85px;padding:6px;font-size:6px}
+ .mission-outputs{right:4%;top:36%;width:48vw;gap:7px}
+ .output-card{min-height:90px;padding:8px;border-width:3px;box-shadow:4px 4px 0 #020914}
+ .output-card .pixel-icon{font-size:18px}.output-card strong{font-size:9px;margin:4px 0}.output-card small{font-size:7px}
+ .dialogue-box{left:5%;right:5%;bottom:4%;min-height:78px;padding:10px;grid-template-columns:1fr;gap:5px}
+ .dialogue-box .speaker{font-size:8px}.dialogue-box p{font-size:11px}
+ .mission-credits{flex-direction:column;gap:0;text-align:center;padding:10vw}
+ .mission-credits img{height:28vh;width:42vw}
+ .mission-credits h2{font-size:clamp(35px,10vw,58px)}
+}
+
 </style>
 </head>
 <body>
@@ -167,6 +253,7 @@ body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)
  <nav class="nav"><b>ALBERTO · PORTAFOLIO</b><span><button id="switch">Cambiar mundo</button></span></nav>
  <div class="rail" id="rail"></div>
  <main id="exhibition"></main>
+ <div class="action-modal" id="action-modal" aria-hidden="true"><div class="modal-shell"><button class="modal-close" type="button" data-close aria-label="Cerrar">×</button><section class="modal-panel" data-panel="contact"><div class="eyebrow">SIGUIENTE PASO · CONTACTO</div><h2>Hablemos de tu proyecto.</h2><p>Cuéntame qué necesitas y cómo prefieres que nos pongamos en contacto. Este formulario prepara tu mensaje; los datos definitivos de contacto se añadirán cuando los confirmemos.</p><form class="modal-form" id="contact-form"><label>Tu nombre<input name="name" required placeholder="¿Cómo te llamas?"></label><label>Canal preferido<select name="channel"><option>Correo electrónico</option><option>WhatsApp</option><option>Telegram</option></select></label><label>Tu correo o número de contacto<input name="reply" required placeholder="Dónde puedo responderte"></label><label>¿Qué tienes en mente?<textarea name="message" required placeholder="Describe brevemente tu proyecto..."></textarea></label><button type="submit">Preparar mensaje</button></form><div class="form-result" id="contact-result"></div></section><section class="modal-panel" data-panel="prices"><div class="eyebrow">PRESUPUESTO · PRECIOS</div><h2>¿Qué necesitas realizar?</h2><p>Selecciona el servicio y describe el alcance. El presupuesto se ajustará al tipo de trabajo, duración, complejidad y entregables. No mostraremos importes inventados: aquí conectaremos la tabla de precios definitiva.</p><form class="modal-form" id="price-form"><label>Servicio<select name="service"><option>Edición de video</option><option>Diseño gráfico y contenido</option><option>Diseño y desarrollo web</option><option>Automatización de procesos</option><option>Asistente de inteligencia artificial</option><option>Sistemas, inventarios y dashboards</option><option>Otro proyecto</option></select></label><label>Tipo de proyecto<select name="level"><option>Simple / básico</option><option>Intermedio</option><option>Avanzado / personalizado</option></select></label><label>¿Qué necesitas exactamente?<textarea name="details" required placeholder="Duración, cantidad de piezas, funciones, referencias o requisitos..."></textarea></label><button type="submit">Calcular solicitud</button></form><div class="form-result" id="price-result"></div><p class="price-note">Los precios finales se confirmarán antes de iniciar el trabajo. El formulario no realiza ningún cobro.</p></section><section class="modal-panel" data-panel="guide"><div class="eyebrow">GUÍA · CÓMO TRABAJAMOS</div><h2>Del primer mensaje a la entrega.</h2><p>Un proceso claro evita confusiones y ayuda a que cada proyecto avance con orden.</p><div class="guide-list"><div class="guide-step"><b>01</b><div><strong>Cuéntame qué necesitas</strong><p>Envíame la idea, referencias, formato y fecha deseada por correo o mensajería.</p></div></div><div class="guide-step"><b>02</b><div><strong>Envía tus archivos</strong><p>Comparte videos, imágenes, documentos y recursos mediante Gmail o un enlace de Google Drive. Si son archivos pesados, es mejor usar Drive.</p></div></div><div class="guide-step"><b>03</b><div><strong>Revisamos el alcance y el precio</strong><p>Confirmamos qué incluye el servicio, el plazo, los formatos de entrega y las revisiones contempladas.</p></div></div><div class="guide-step"><b>04</b><div><strong>Reserva del proyecto</strong><p>Para comenzar, se realiza un anticipo del 50%. El trabajo empieza cuando el alcance y el anticipo están confirmados.</p></div></div><div class="guide-step"><b>05</b><div><strong>Producción y revisión</strong><p>Preparo una primera versión o avance para que puedas revisarlo y solicitar los ajustes acordados.</p></div></div><div class="guide-step"><b>06</b><div><strong>Pago final y entrega</strong><p>Con la aprobación, se completa el 50% restante y entrego los archivos finales por el medio acordado.</p></div></div></div></section></div></div>
  <footer><span>© 2026 · ALBERTO ALEMAN VALDEZ</span><span>UNA EXPERIENCIA PARA EXPLORAR · NO SOLO NAVEGAR</span></footer>
 </div>
 <script>
@@ -211,6 +298,7 @@ body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)
     '<div class="media-card"><img src="imagenes/muypronto.png" alt="Experimento creativo"><span>Experimentos</span></div>'+
    '</div></div>'+
    '<div class="credits-scene" id="credits-scene"><img class="credits-bear" src="imagenes/oso polar 252.png" alt="Oso polar"><div class="credits-copy"><div class="eyebrow">FIN DE LA PRESENTACIÓN</div><h2>Gracias por<br>estar aquí.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia Creativa · Ideas que toman forma.</p></div></div>'+
+   '<div class="next-actions" id="next-actions"><div class="eyebrow">¿QUÉ HACEMOS AHORA?</div><h2>La próxima idea<br>puede ser tuya.</h2><p>Elige cómo quieres continuar.</p><div class="action-buttons"><button type="button" data-open="contact">Contacto ↗</button><button type="button" data-open="prices">Precios</button><button type="button" data-open="guide">Cómo trabajo</button></div></div>'+
    '<div class="curtain left" id="curtain-left"></div><div class="curtain right" id="curtain-right"></div>'+
    '<div class="theatre-hint">DESLIZA PARA CONTINUAR · EL ESCENARIO SIGUE TU MOVIMIENTO</div>'+
   '</div></div>';
@@ -222,12 +310,40 @@ body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)
    const stops=[.02,.25,.62,.94],travel=track.offsetHeight-innerHeight;
    window.scrollTo({top:track.offsetTop+travel*stops[i],behavior:'smooth'});
   }));
-  track.style.height='820vh';
+  track.style.height='1000vh';
+  updateScroll();
+ }
+ function renderMission(){
+  theatre=false;
+  exhibition.innerHTML='<div id="scroll-track" class="ia-track"><div class="stage mission-stage" id="mission-stage">'+
+   '<div class="pixel-sun"></div><div class="mission-heading">PIXEL QUEST · AGENCIA IA<strong>Una misión: resolver<br>lo imposible.</strong></div>'+
+   '<img class="mission-bear" id="mission-bear" src="imagenes/oso polar 252.png" alt="Oso polar programando">'+
+   '<div class="pixel-desk"></div><div class="pixel-screen" id="pixel-screen"><div class="screen-top"><span>DEV_TERMINAL</span><span>● ONLINE</span></div><div class="code-lines">const mission = async () => {<br>  buildIdeas();<br>  automateWork();<br>  return "READY";<br>};<br><span style="color:#7bdcff">_</span></div></div>'+
+   '<div class="mission-outputs">'+
+    '<article class="output-card" data-output="0"><div class="pixel-icon">▣</div><strong>Asistentes IA</strong><small>Agentes que responden y ayudan.</small></article>'+
+    '<article class="output-card" data-output="1"><div class="pixel-icon">⌘</div><strong>Automatizaciones</strong><small>Procesos conectados y eficientes.</small></article>'+
+    '<article class="output-card" data-output="2"><div class="pixel-icon">▤</div><strong>Sistemas y datos</strong><small>Inventarios, registros y dashboards.</small></article>'+
+    '<article class="output-card" data-output="3"><div class="pixel-icon">◇</div><strong>Web y herramientas</strong><small>Soluciones digitales a medida.</small></article>'+
+   '</div>'+
+   '<div class="dialogue-box"><div class="speaker">OSO.EXE · MENSAJE</div><p id="mission-dialogue">Iniciando misión... Desplázate para ver lo que puedo construir.</p></div>'+
+   '<div class="mission-credits" id="mission-credits"><img src="imagenes/oso polar 252.png" alt="Oso polar"><div><div class="eyebrow">MISIÓN COMPLETADA</div><h2>Gracias por<br>jugar.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia IA · Tecnología en movimiento.</p></div></div>'+
+   '<div class="next-actions mission-actions" id="mission-actions"><div class="eyebrow">NUEVA MISIÓN DISPONIBLE</div><h2>¿Qué construimos<br>ahora?</h2><p>Elige tu siguiente paso.</p><div class="action-buttons"><button type="button" data-open="contact">Contacto ↗</button><button type="button" data-open="prices">Precios</button><button type="button" data-open="guide">Cómo trabajo</button></div></div>'+
+   '<div class="theatre-hint">SCROLL = PROGRESO DE MISIÓN</div>'+
+  '</div></div>';
+  track=document.getElementById('scroll-track');stage=document.getElementById('mission-stage');
+  scenes=[];dots=[];
+  document.getElementById('rail').innerHTML=['Misión','Servicios','Créditos','Siguiente'].map((v,i)=>'<button type="button" aria-label="'+v+'" data-mission-dot="'+i+'"></button>').join('');
+  dots=[...document.querySelectorAll('.rail button')];
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{
+   const stops=[.03,.43,.87,.98],travel=track.offsetHeight-innerHeight;
+   window.scrollTo({top:track.offsetTop+travel*stops[i],behavior:'smooth'});
+  }));
   updateScroll();
  }
  function render(){
   document.body.dataset.world=world;
   if(world==='creative'){renderTheatre();return;}
+  if(world==='ia'){renderMission();return;}
   theatre=false;
   const chapters=data[world];
   const sectionHTML=chapters.map((c,i)=>{
@@ -285,18 +401,58 @@ body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)
   }
   paradeX(parade1,.225,.355,.465);
   paradeX(parade2,.615,.735,.855);
-  const creditsIn=smooth(.895,.975,p);
+  const creditsIn=smooth(.895,.945,p)*(1-smooth(.955,.98,p));
   credits.style.opacity=creditsIn;
   credits.style.transform='translate3d(0,'+((1-creditsIn)*55)+'px,0)';
   creditsBear.style.transform='translate3d('+(100*(1-creditsIn))+'px,'+(35*(1-creditsIn))+'px,0)';
   creditsCopy.style.transform='translate3d(0,'+(45*(1-creditsIn))+'px,0)';
+  const actions=document.getElementById('next-actions');
+  const actionsIn=smooth(.96,.995,p);
+  actions.style.opacity=actionsIn;
+  actions.style.transform='translate3d(0,'+((1-actionsIn)*45)+'px,0)';
   document.getElementById('progress').style.width=(p*100)+'%';
   const active=p<.20?0:p<.51?1:p<.90?2:3;
+  dots.forEach((d,i)=>d.classList.toggle('active',i===active));
+ }
+ function updateMission(){
+  if(!track||!stage)return;
+  const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
+  const p=clamp(-rect.top/travel,0,1);
+  const bear=document.getElementById('mission-bear'),screen=document.getElementById('pixel-screen');
+  const dialogue=document.getElementById('mission-dialogue');
+  const outputs=[...stage.querySelectorAll('[data-output]')];
+  const lines=[
+   'Sistema iniciado. Estoy preparando algunas soluciones para tu proyecto.',
+   'Puedo crear asistentes de inteligencia artificial que te ayuden a responder y organizar tareas.',
+   'También puedo conectar aplicaciones y automatizar procesos repetitivos.',
+   'Puedo desarrollar sistemas, inventarios y paneles para ordenar tus datos.',
+   'Y crear páginas web y herramientas digitales adaptadas a lo que necesitas.'
+  ];
+  const idx=p<.20?0:p<.38?1:p<.56?2:p<.74?3:4;
+  dialogue.textContent=lines[idx];
+  bear.style.transform='translate3d(0,'+(Math.sin(p*28)*3)+'px,0)';
+  screen.style.transform='translate3d(0,'+(Math.sin(p*24)*2)+'px,0)';
+  outputs.forEach((card,i)=>{
+   const start=.16+i*.16,enter=smooth(start,start+.10,p),leave=1-smooth(.82,.91,p);
+   card.style.opacity=enter*leave;
+   card.style.transform='translate3d('+(90*(1-enter))+'px,'+(18*(1-enter))+'px,0)';
+  });
+  const credits=document.getElementById('mission-credits');
+  const creditsIn=smooth(.79,.87,p)*(1-smooth(.92,.95,p));
+  credits.style.opacity=creditsIn;
+  credits.style.transform='translate3d(0,'+((1-creditsIn)*40)+'px,0)';
+  const actions=document.getElementById('mission-actions');
+  const actionsIn=smooth(.93,.98,p);
+  actions.style.opacity=actionsIn;
+  actions.style.transform='translate3d(0,'+((1-actionsIn)*45)+'px,0)';
+  document.getElementById('progress').style.width=(p*100)+'%';
+  const active=p<.35?0:p<.78?1:p<.93?2:3;
   dots.forEach((d,i)=>d.classList.toggle('active',i===active));
  }
  function updateScroll(){
   raf=0;if(!track||!stage)return;
   if(theatre){updateTheatre();return;}
+  if(world==='ia'){updateMission();return;}
   const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
   const p=clamp(-rect.top/travel,0,1),position=p*(scenes.length-1);
   const current=Math.min(scenes.length-1,Math.round(position));
@@ -342,6 +498,30 @@ body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)
   intro.style.display='block';intro.classList.remove('out');delete intro.dataset.selected;
   choices.forEach(b=>b.classList.remove('chosen'));track=null;stage=null;theatre=false;
  });
+
+ const modal=document.getElementById('action-modal');
+ function openPanel(name){
+  modal.classList.add('active');modal.setAttribute('aria-hidden','false');
+  modal.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===name));
+ }
+ function closePanel(){modal.classList.remove('active');modal.setAttribute('aria-hidden','true')}
+ exp.addEventListener('click',e=>{
+  const open=e.target.closest('[data-open]'),close=e.target.closest('[data-close]');
+  if(open)openPanel(open.dataset.open);
+  if(close||e.target===modal)closePanel();
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
+ document.getElementById('contact-form').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.currentTarget);
+  const summary='CONTACTO\\nNombre: '+d.get('name')+'\\nCanal: '+d.get('channel')+'\\nRespuesta: '+d.get('reply')+'\\nProyecto: '+d.get('message');
+  const out=document.getElementById('contact-result');out.textContent='Mensaje preparado. Cuando definamos el correo o WhatsApp de contacto, conectaremos aquí el envío.\\n\\n'+summary;out.classList.add('active');
+ });
+ document.getElementById('price-form').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.currentTarget);
+  const summary='SOLICITUD DE PRESUPUESTO\\nServicio: '+d.get('service')+'\\nNivel: '+d.get('level')+'\\nDetalles: '+d.get('details');
+  const out=document.getElementById('price-result');out.textContent='Solicitud preparada. El precio se calculará con la tabla definitiva de cada servicio; no se muestra una cifra hasta confirmar esos importes.\\n\\n'+summary;out.classList.add('active');
+ });
+
  window.addEventListener('scroll',onScroll,{passive:true});
  window.addEventListener('resize',onScroll);
 })();
