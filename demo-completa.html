@@ -1,35 +1,209 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portafolio | Exposición interactiva</title><style>
-:root{--a:#ff792f;--bg:#08090d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f7f7f8;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}button,a{font:inherit;color:inherit}button{cursor:pointer}
-#intro{position:fixed;inset:0;z-index:30;background:#08090d;overflow:hidden;transition:opacity 1s,visibility 1s}#intro.out{opacity:0;visibility:hidden;pointer-events:none}.room{position:absolute;inset:0 auto 0 0;width:50%;overflow:hidden;transition:width 1.2s,opacity .8s}.room.ia{left:auto;right:0}.room img{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.65);transform:scale(1.06);transition:filter 1s}.room:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070a22,#05070a88)}.room.ia:after{background:linear-gradient(270deg,#05070a22,#05070a88)}.seam{position:absolute;left:50%;height:100%;width:1px;background:#ffffff55}.intro-kicker{position:absolute;top:5%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:#ffffffb8;white-space:nowrap}.monitor{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:min(43vw,650px);height:min(66vh,640px);pointer-events:none}.monitor img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 45px #000b)}.choice{position:absolute;z-index:5;top:51%;transform:translateY(-50%);width:clamp(185px,17vw,245px);padding:17px;border:1px solid #ffffff88;border-radius:99px;background:#080a10d9;backdrop-filter:blur(15px);text-align:center}.choice strong{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.choice small{display:block;margin-top:7px;color:#ffffffaa;font-size:10px}.choice.creative{left:5%;border-color:#ff792f}.choice.ia{right:5%;border-color:#42caff}#enter{position:absolute;z-index:8;left:50%;bottom:13%;transform:translateX(-50%);opacity:0;pointer-events:none;border:1px solid #ffffff80;border-radius:99px;background:#080a10;padding:13px 22px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;transition:.5s}#intro[data-selected] #enter{opacity:1;pointer-events:auto}#intro[data-selected] .room{left:0;right:auto;width:100%}#intro[data-selected] .room img{filter:brightness(.88);transform:scale(1.03)}#intro[data-selected=creative] .room.ia,#intro[data-selected=ia] .room.creative{opacity:0}#intro[data-selected] .seam,#intro[data-selected] .intro-kicker{opacity:0}#intro[data-selected] .choice:not(.chosen){opacity:0;pointer-events:none}#intro[data-selected] .choice.chosen{top:auto;left:50%;right:auto;bottom:3%;transform:translateX(-50%);width:auto}
-#experience{opacity:0;visibility:hidden;transition:opacity .8s}#experience.ready{opacity:1;visibility:visible}.progress{position:fixed;z-index:25;top:0;left:0;width:100%;height:2px;background:#ffffff18}.progress i{display:block;height:100%;width:0;background:var(--a)}.nav{position:fixed;z-index:20;top:0;left:0;right:0;padding:20px 5vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#08090ded,transparent);font-size:10px;letter-spacing:.18em}.nav b{font-size:11px}.nav button{background:#11131b;border:1px solid #ffffff55;border-radius:30px;padding:10px 14px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.rail{position:fixed;z-index:18;right:3vw;top:50%;transform:translateY(-50%);display:grid;gap:14px}.rail a{width:7px;height:7px;border:1px solid #ffffff99;border-radius:50%}.rail a.active{background:var(--a);border-color:var(--a);transform:scale(1.5)}
-.scene{min-height:100svh;position:relative;display:flex;align-items:center;padding:110px 9vw;overflow:hidden;isolation:isolate;border-bottom:1px solid #ffffff12}.scene:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 75% 50%,color-mix(in srgb,var(--a) 20%,transparent),transparent 48%),linear-gradient(115deg,#090a0f,#12141d 60%,#08090d)}.scene:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.1;background-image:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:65px 65px;mask-image:linear-gradient(90deg,transparent,#000,transparent)}.inner{width:100%;max-width:1250px;margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:5vw}.copy{max-width:560px;opacity:0;transform:translateY(32px);transition:.8s}.scene.active .copy,.scene.active .visual{opacity:1;transform:none}.tag{font-size:10px;letter-spacing:.25em;color:var(--a);text-transform:uppercase;margin:0 0 22px}.scene h1,.scene h2{font-size:clamp(46px,6.5vw,86px);line-height:.92;letter-spacing:-.075em;margin:0 0 24px}.copy>p:not(.tag){font-size:clamp(14px,1.25vw,17px);line-height:1.8;color:#bfc1ca;max-width:490px}.hint{font-size:9px;letter-spacing:.2em;color:#ffffff70;margin-top:35px}.visual{position:relative;min-height:480px;display:grid;place-items:center;opacity:0;transform:translateY(30px) scale(.96);transition:1s .12s;perspective:900px}.glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--a);filter:blur(110px);opacity:.16}.visual>img{position:relative;z-index:2;max-width:100%;max-height:65vh;object-fit:contain;filter:drop-shadow(0 25px 40px #0009)}.word{position:absolute;z-index:1;font-size:clamp(90px,16vw,210px);font-weight:900;letter-spacing:-.1em;color:#ffffff09;transform:rotate(-9deg)}.panel{position:absolute;z-index:4;right:0;bottom:7%;width:min(260px,55%);padding:18px;background:#10131bdf;border:1px solid #ffffff35;backdrop-filter:blur(12px);transform:rotateY(-9deg)}.panel header{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.13em;color:#bdc2cf}.bar{height:5px;background:#ffffff18;margin-top:14px;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}.metrics{display:flex;gap:7px;margin-top:15px}.metrics i{height:38px;flex:1;background:linear-gradient(var(--a)33,#171a22);border:1px solid #ffffff16}
-.scene.gallery{display:block;padding-top:140px}.scene.gallery .inner{display:block}.scene.gallery .copy{max-width:850px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:45px}.card{min-height:190px;padding:20px;border:1px solid #ffffff28;background:linear-gradient(145deg,#ffffff12,#ffffff04);display:flex;flex-direction:column;justify-content:space-between}.card span{font-size:9px;letter-spacing:.17em;color:var(--a)}.card b{font-size:clamp(17px,2vw,25px)}.card small{font-size:10px;line-height:1.6;color:#b7bac4}
-.scene.end{background:var(--a);color:#08090d;text-align:center}.scene.end:before{background:radial-gradient(circle at 50% 40%,#ffffff55,transparent 45%),var(--a)}.scene.end .inner{display:block}.scene.end .copy{max-width:900px;margin:auto}.scene.end .tag{color:#17191d}.scene.end h2{font-size:clamp(52px,9vw,110px)}.scene.end .copy>p:not(.tag){color:#17191d;margin:0 auto 25px}.cta{display:inline-block;margin-top:15px;padding:15px 22px;border-radius:30px;background:#08090d;color:white;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-footer{padding:26px 6vw;border-top:1px solid #ffffff22;color:#ffffff78;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:20px}
-body[data-world=ia]{--a:#42caff}body[data-world=ia] .scene.end{background:#123345;color:#f5fbff}body[data-world=ia] .scene.end:before{background:radial-gradient(circle at 50% 40%,#42caff66,transparent 45%),#123345}body[data-world=ia] .scene.end .tag{color:#42caff}body[data-world=ia] .scene.end .copy>p:not(.tag){color:#d1edf7}
-@media(max-width:780px){.room{width:100%;height:50%}.room.creative{top:0}.room.ia{top:50%}.seam{left:0;top:50%;width:100%;height:1px}.monitor{top:44%;width:85vw;height:45vh}.choice{top:auto;bottom:5%;width:44%;padding:13px 7px}.choice strong{font-size:9px}.choice small{font-size:8px}#intro[data-selected] .room{height:100%;top:0}#enter{bottom:15%}.nav{padding:16px 6vw}.scene{padding:105px 8vw 70px}.inner{grid-template-columns:1fr;gap:5px}.scene h1,.scene h2{font-size:clamp(44px,12vw,68px)}.visual{min-height:300px;max-height:40vh}.visual>img{max-height:38vh;max-width:94%}.panel{right:-3%;bottom:0;width:48%;padding:12px}.word{font-size:27vw}.scene.gallery{padding-top:115px}.cards{grid-template-columns:1fr;margin-top:25px}.card{min-height:105px}.scene.end{min-height:85svh}.rail{right:13px}footer{display:block;line-height:2.2;padding:22px 8vw}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style></head><body>
-<div id="intro"><div class="room creative"><img src="imagenes/experiencia/agencia-creativa/ambiente-creativo.png.jpg"></div><div class="room ia"><img src="imagenes/experiencia/agencia-ia/ambiente-tecnologico.png.jpg"></div><div class="seam"></div><p class="intro-kicker">DOS MUNDOS · UNA EXPERIENCIA</p><div class="monitor"><img src="imagenes/experiencia/computadoras/monitor-principal.png.png"></div><button class="choice creative" data-choice="creative"><strong>Agencia Creativa</strong><small>Ideas que toman forma</small></button><button class="choice ia" data-choice="ia"><strong>Agencia IA</strong><small>Tecnología en movimiento</small></button><button id="enter">Entrar a la experiencia ↗</button></div>
-<div id="experience"><div class="progress"><i id="progress"></i></div><nav class="nav"><b>ALBERTO · PORTAFOLIO</b><span><button id="switch">Cambiar mundo</button></span></nav><div class="rail" id="rail"></div><main id="exhibition"></main><footer><span>© 2026 · ALBERTO ALEMAN VALDEZ</span><span>UNA EXPERIENCIA PARA EXPLORAR · NO SOLO NAVEGAR</span></footer></div>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio | Experiencia inmersiva</title>
+<style>
+:root{--a:#ff792f;--bg:#08090d;--vh:100svh}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;background:var(--bg)}
+body{margin:0;background:var(--bg);color:#f7f7f8;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+button,a{font:inherit;color:inherit}button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:30;background:#08090d;overflow:hidden;transition:opacity 1s,visibility 1s}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+.room{position:absolute;inset:0 auto 0 0;width:50%;overflow:hidden;transition:width 1.2s,opacity .8s}
+.room.ia{left:auto;right:0}
+.room img{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.65);transform:scale(1.06);transition:filter 1s,transform 1.2s}
+.room:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070a22,#05070a88)}
+.room.ia:after{background:linear-gradient(270deg,#05070a22,#05070a88)}
+.seam{position:absolute;left:50%;height:100%;width:1px;background:#ffffff55}
+.intro-kicker{position:absolute;top:5%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:#ffffffb8;white-space:nowrap}
+.monitor{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:min(43vw,650px);height:min(66vh,640px);pointer-events:none}
+.monitor img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 45px #000b)}
+.choice{position:absolute;z-index:5;top:51%;transform:translateY(-50%);width:clamp(185px,17vw,245px);padding:17px;border:1px solid #ffffff88;border-radius:99px;background:#080a10d9;backdrop-filter:blur(15px);text-align:center;transition:opacity .5s,transform .5s}
+.choice strong{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.choice small{display:block;margin-top:7px;color:#ffffffaa;font-size:10px}
+.choice.creative{left:5%;border-color:#ff792f}.choice.ia{right:5%;border-color:#42caff}
+#enter{position:absolute;z-index:8;left:50%;bottom:13%;transform:translateX(-50%);opacity:0;pointer-events:none;border:1px solid #ffffff80;border-radius:99px;background:#080a10;padding:13px 22px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;transition:.5s}
+#intro[data-selected] #enter{opacity:1;pointer-events:auto}
+#intro[data-selected] .room{left:0;right:auto;width:100%}
+#intro[data-selected] .room img{filter:brightness(.88);transform:scale(1.03)}
+#intro[data-selected=creative] .room.ia,#intro[data-selected=ia] .room.creative{opacity:0}
+#intro[data-selected] .seam,#intro[data-selected] .intro-kicker{opacity:0}
+#intro[data-selected] .choice:not(.chosen){opacity:0;pointer-events:none}
+#intro[data-selected] .choice.chosen{top:auto;left:50%;right:auto;bottom:3%;transform:translateX(-50%);width:auto}
+#experience{opacity:0;visibility:hidden;transition:opacity .8s}
+#experience.ready{opacity:1;visibility:visible}
+.progress{position:fixed;z-index:25;top:0;left:0;width:100%;height:2px;background:#ffffff18}
+.progress i{display:block;height:100%;width:0;background:var(--a);will-change:width}
+.nav{position:fixed;z-index:20;top:0;left:0;right:0;padding:20px 5vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#08090ded,transparent);font-size:10px;letter-spacing:.18em;pointer-events:none}
+.nav>*{pointer-events:auto}.nav b{font-size:11px}
+.nav button{background:#11131b;border:1px solid #ffffff55;border-radius:30px;padding:10px 14px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.rail{position:fixed;z-index:18;right:3vw;top:50%;transform:translateY(-50%);display:grid;gap:14px}
+.rail button{width:8px;height:8px;padding:0;border:1px solid #ffffff99;border-radius:50%;background:transparent;transition:.25s}
+.rail button.active{background:var(--a);border-color:var(--a);transform:scale(1.5)}
+#scroll-track{position:relative;height:600vh}
+.stage{position:sticky;top:0;width:100%;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:#08090d;perspective:1200px}
+.stage:before{content:"";position:absolute;inset:-15%;z-index:-3;background:radial-gradient(ellipse at 72% 46%,color-mix(in srgb,var(--a) 22%,transparent),transparent 48%),linear-gradient(115deg,#090a0f,#12141d 60%,#08090d);will-change:transform}
+.stage:after{content:"";position:absolute;inset:-20%;z-index:-2;opacity:.11;background-image:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:65px 65px;mask-image:linear-gradient(90deg,transparent,#000,transparent);will-change:transform}
+.scene{position:absolute;inset:0;display:flex;align-items:center;padding:100px 9vw 70px;opacity:0;visibility:hidden;will-change:opacity,transform;transform-style:preserve-3d}
+.scene .inner{width:100%;max-width:1250px;margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:5vw}
+.copy{max-width:560px;position:relative;z-index:3;will-change:transform,opacity}
+.tag{font-size:10px;letter-spacing:.25em;color:var(--a);text-transform:uppercase;margin:0 0 22px}
+.scene h1,.scene h2{font-size:clamp(46px,6.5vw,86px);line-height:.92;letter-spacing:-.075em;margin:0 0 24px}
+.copy>p:not(.tag){font-size:clamp(14px,1.25vw,17px);line-height:1.8;color:#bfc1ca;max-width:490px}
+.hint{font-size:9px;letter-spacing:.2em;color:#ffffff70;margin-top:35px}
+.visual{position:relative;min-height:480px;display:grid;place-items:center;perspective:900px;will-change:transform}
+.glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--a);filter:blur(110px);opacity:.18}
+.visual>img{position:relative;z-index:2;max-width:100%;max-height:65vh;object-fit:contain;filter:drop-shadow(0 25px 40px #0009);will-change:transform}
+.word{position:absolute;z-index:1;font-size:clamp(90px,16vw,210px);font-weight:900;letter-spacing:-.1em;color:#ffffff09;transform:rotate(-9deg);white-space:nowrap}
+.panel{position:absolute;z-index:4;right:0;bottom:7%;width:min(260px,55%);padding:18px;background:#10131bdf;border:1px solid #ffffff35;backdrop-filter:blur(12px);transform:rotateY(-9deg)}
+.panel header{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.13em;color:#bdc2cf}
+.bar{height:5px;background:#ffffff18;margin-top:14px;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}
+.metrics{display:flex;gap:7px;margin-top:15px}.metrics i{height:38px;flex:1;background:linear-gradient(var(--a)33,#171a22);border:1px solid #ffffff16}
+.scene.gallery{display:block;padding-top:125px}
+.scene.gallery .inner{display:block;max-width:1250px}
+.scene.gallery .copy{max-width:850px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:38px;will-change:transform}
+.card{min-height:190px;padding:20px;border:1px solid #ffffff28;background:linear-gradient(145deg,#ffffff12,#ffffff04);display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(8px)}
+.card span{font-size:9px;letter-spacing:.17em;color:var(--a)}.card b{font-size:clamp(17px,2vw,25px)}.card small{font-size:10px;line-height:1.6;color:#b7bac4}
+.scene.end{background:var(--a);color:#08090d;text-align:center}
+.scene.end:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#ffffff55,transparent 45%),var(--a);z-index:-1}
+.scene.end .inner{display:block}.scene.end .copy{max-width:900px;margin:auto}
+.scene.end .tag{color:#17191d}.scene.end h2{font-size:clamp(52px,9vw,110px)}
+.scene.end .copy>p:not(.tag){color:#17191d;margin:0 auto 25px}
+.cta{display:inline-block;margin-top:15px;padding:15px 22px;border-radius:30px;background:#08090d;color:white;font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.scene.gallery .tag,.scene.end .tag{transition:color .2s}
+body[data-world=ia]{--a:#42caff}
+body[data-world=ia] .scene.end{background:#123345;color:#f5fbff}
+body[data-world=ia] .scene.end:before{background:radial-gradient(circle at 50% 40%,#42caff66,transparent 45%),#123345}
+body[data-world=ia] .scene.end .tag{color:#42caff}
+body[data-world=ia] .scene.end .copy>p:not(.tag){color:#d1edf7}
+footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#ffffff78;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:20px;background:#08090d}
+@media(max-width:780px){
+ .room{width:100%;height:50%}.room.creative{top:0}.room.ia{top:50%}.seam{left:0;top:50%;width:100%;height:1px}
+ .monitor{top:44%;width:85vw;height:45vh}.choice{top:auto;bottom:5%;width:44%;padding:13px 7px}.choice strong{font-size:9px}.choice small{font-size:8px}
+ #intro[data-selected] .room{height:100%;top:0}#enter{bottom:15%}
+ .nav{padding:16px 6vw}.stage{min-height:560px}
+ .scene{padding:95px 8vw 55px}.scene .inner{grid-template-columns:1fr;gap:0}
+ .scene h1,.scene h2{font-size:clamp(43px,11vw,66px)}
+ .copy>p:not(.tag){font-size:13px;line-height:1.65}
+ .hint{margin-top:18px}.visual{min-height:260px;max-height:35vh}
+ .visual>img{max-height:34vh;max-width:94%}.panel{right:-3%;bottom:0;width:48%;padding:12px}
+ .word{font-size:27vw}.scene.gallery{padding-top:100px}.cards{grid-template-columns:1fr;gap:8px;margin-top:20px}
+ .card{min-height:82px;padding:12px}.card small{display:none}
+ .rail{right:13px;gap:11px}.rail button{width:7px;height:7px}
+ .scene.end{padding-top:120px}footer{display:block;line-height:2.2;padding:22px 8vw}
+}
+@media(max-height:700px) and (min-width:781px){.visual{min-height:360px}.visual>img{max-height:54vh}.scene{padding-top:80px;padding-bottom:40px}.scene h1,.scene h2{font-size:clamp(42px,5.5vw,70px)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+ <div class="room creative"><img src="imagenes/experiencia/agencia-creativa/ambiente-creativo.png.jpg" alt=""></div>
+ <div class="room ia"><img src="imagenes/experiencia/agencia-ia/ambiente-tecnologico.png.jpg" alt=""></div>
+ <div class="seam"></div><p class="intro-kicker">DOS MUNDOS · UNA EXPERIENCIA</p>
+ <div class="monitor"><img src="imagenes/experiencia/computadoras/monitor-principal.png.png" alt=""></div>
+ <button class="choice creative" data-choice="creative"><strong>Agencia Creativa</strong><small>Ideas que toman forma</small></button>
+ <button class="choice ia" data-choice="ia"><strong>Agencia IA</strong><small>Tecnología en movimiento</small></button>
+ <button id="enter">Entrar a la experiencia ↗</button>
+</div>
+<div id="experience">
+ <div class="progress"><i id="progress"></i></div>
+ <nav class="nav"><b>ALBERTO · PORTAFOLIO</b><span><button id="switch">Cambiar mundo</button></span></nav>
+ <div class="rail" id="rail"></div>
+ <main id="exhibition"></main>
+ <footer><span>© 2026 · ALBERTO ALEMAN VALDEZ</span><span>UNA EXPERIENCIA PARA EXPLORAR · NO SOLO NAVEGAR</span></footer>
+</div>
 <script>
-(()=>{const intro=document.getElementById('intro'),exp=document.getElementById('experience'),choices=[...document.querySelectorAll('[data-choice]')];let world='creative',observer;
-const data={
-creative:[['hero','01 · ENTRADA AL ESTUDIO','Las ideas no se quedan quietas.','Un espacio donde las imágenes, las historias y la tecnología se encuentran. Desplázate para recorrer el estudio.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png.png','CREATE'],
-['service','02 · CONTENIDO EN MOVIMIENTO','Historias que atrapan desde el primer segundo.','Edición de video, ritmo visual y narrativa para transformar clips en contenido que la gente quiera mirar.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png.png','VIDEO LAB'],
-['service','03 · DISEÑO Y EXPERIENCIAS','Una idea también se puede tocar con los ojos.','Diseño visual, páginas web y experiencias digitales con personalidad, movimiento y una dirección clara.','imagenes/experiencia/agencia-creativa/ambiente-creativo.png.jpg','CREATIVE TOOLS'],
-['gallery','04 · GALERÍA DE EXPERIMENTOS','Un laboratorio de ideas visuales.','Proyectos y conceptos que mezclan ilustración, contenido, animación y desarrollo web.',null,null,[['01 / VIDEO','Narrativa visual','Edición y montaje para formatos cortos.'],['02 / DISEÑO','Identidad y gráficos','Sistemas visuales con carácter propio.'],['03 / WEB','Experiencias digitales','Sitios que cuentan algo mientras exploras.']]],
-['end','05 · FIN DEL RECORRIDO','Tu próxima idea puede empezar aquí.','Cuéntame qué quieres crear. Lo que hoy es una idea puede convertirse en la próxima experiencia que alguien recuerde.']],
-ia:[['hero','01 · ENTRADA AL LABORATORIO','Imagina lo que puedes automatizar.','Un espacio donde los sistemas, los datos y la inteligencia artificial trabajan juntos. Desplázate para descubrirlo.','imagenes/experiencia/computadoras/computadora-agencia-ia.png.png','INTELLIGENCE'],
-['service','02 · ASISTENTES INTELIGENTES','Conversaciones que también hacen trabajo.','Bots y asistentes de IA que ayudan a responder, organizar información y acompañar tareas repetitivas.','imagenes/experiencia/computadoras/computadora-agencia-ia.png.png','AI ASSISTANT'],
-['service','03 · AUTOMATIZACIÓN','Conecta pasos. Elimina trabajo repetido.','Flujos que conectan aplicaciones, procesan información y ejecutan tareas sin que tengas que hacerlo todo manualmente.','imagenes/experiencia/agencia-ia/ambiente-tecnologico.png.jpg','WORKFLOW ENGINE'],
-['gallery','04 · SISTEMAS Y DATOS','Información que se convierte en decisiones.','Herramientas digitales, paneles de control y sistemas para que cada proceso tenga un lugar y cada dato tenga sentido.',null,null,[['01 / SISTEMAS','Gestión digital','Registros, inventarios y procesos organizados.'],['02 / DATOS','Paneles y reportes','Información clara para decidir mejor.'],['03 / IA','Nuevos experimentos','Prototipos y agentes para nuevas tareas.']]],
-['end','05 · FIN DEL RECORRIDO','Hagamos que la tecnología trabaje a tu favor.','Cada proceso tiene una oportunidad de mejorar. Hablemos de lo que necesitas resolver y construyamos una solución.']]};
-function render(){document.body.dataset.world=world;let chapters=data[world];document.getElementById('exhibition').innerHTML=chapters.map((c,i)=>{let copy='<div class="copy"><p class="tag">'+c[1]+'</p><h'+(i===0?'1':'2')+'>'+c[2]+'</h'+(i===0?'1':'2')+'><p>'+c[3]+'</p><div class="hint">DESLIZA PARA CONTINUAR　 ↓</div></div>';if(c[0]==='gallery')return '<section class="scene gallery" id="s'+i+'"><div class="inner">'+copy+'<div class="cards">'+c[6].map(x=>'<article class="card"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></article>').join('')+'</div></div></section>';if(c[0]==='end')return '<section class="scene end" id="s'+i+'"><div class="inner">'+copy+'<a class="cta" href="mailto:hola@tudominio.com">Hablemos de tu proyecto ↗</a></div></section>';return '<section class="scene" id="s'+i+'"><div class="inner">'+copy+'<div class="visual"><div class="glow"></div><div class="word">'+c[5]+'</div><img src="'+c[4]+'">'+(i===0?'':'<div class="panel"><header><span>'+c[5]+'</span><span>LIVE ●</span></header><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:68%"></i></div><div class="bar"><i style="width:76%"></i></div><div class="metrics"><i></i><i></i><i></i></div></div>')+'</div></div></section>'}).join('');
-document.getElementById('rail').innerHTML=chapters.map((c,i)=>'<a href="#s'+i+'" '+(!i?'class="active"':'')+'></a>').join('');if(observer)observer.disconnect();let scenes=[...document.querySelectorAll('.scene')],dots=[...document.querySelectorAll('.rail a')];observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){let i=scenes.indexOf(e.target);e.target.classList.add('active');dots.forEach((d,n)=>d.classList.toggle('active',n===i))}}),{threshold:.5});scenes.forEach(s=>observer.observe(s))}
-choices.forEach(b=>b.onclick=()=>{world=b.dataset.choice;intro.dataset.selected=world;choices.forEach(x=>x.classList.toggle('chosen',x===b))});
-document.getElementById('enter').onclick=()=>{render();intro.classList.add('out');exp.classList.add('ready');setTimeout(()=>{intro.style.display='none';scrollTo(0,0)},950)};
-document.getElementById('switch').onclick=()=>{scrollTo(0,0);exp.classList.remove('ready');intro.style.display='block';intro.classList.remove('out');delete intro.dataset.selected;choices.forEach(b=>b.classList.remove('chosen'))};
-addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%'},{passive:true});
+(()=>{
+ const intro=document.getElementById('intro'),exp=document.getElementById('experience');
+ const choices=[...document.querySelectorAll('[data-choice]')];
+ const exhibition=document.getElementById('exhibition');
+ let world='creative',raf=0,scenes=[],dots=[],track=null,stage=null;
+ const data={
+ creative:[
+ ['hero','01 · ENTRADA AL ESTUDIO','Las ideas no se quedan quietas.','Un espacio donde las imágenes, las historias y la tecnología se encuentran. Desplázate para recorrer el estudio.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png.png','CREATE'],
+ ['service','02 · CONTENIDO EN MOVIMIENTO','Historias que atrapan desde el primer segundo.','Edición de video, ritmo visual y narrativa para transformar clips en contenido que la gente quiera mirar.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png.png','VIDEO LAB'],
+ ['service','03 · DISEÑO Y EXPERIENCIAS','Una idea también se puede tocar con los ojos.','Diseño visual, páginas web y experiencias digitales con personalidad, movimiento y una dirección clara.','imagenes/experiencia/agencia-creativa/ambiente-creativo.png.jpg','CREATIVE TOOLS'],
+ ['gallery','04 · GALERÍA DE EXPERIMENTOS','Un laboratorio de ideas visuales.','Proyectos y conceptos que mezclan ilustración, contenido, animación y desarrollo web.',null,null,[['01 / VIDEO','Narrativa visual','Edición y montaje para formatos cortos.'],['02 / DISEÑO','Identidad y gráficos','Sistemas visuales con carácter propio.'],['03 / WEB','Experiencias digitales','Sitios que cuentan algo mientras exploras.']]],
+ ['end','05 · FIN DEL RECORRIDO','Tu próxima idea puede empezar aquí.','Cuéntame qué quieres crear. Lo que hoy es una idea puede convertirse en la próxima experiencia que alguien recuerde.']
+ ],
+ ia:[
+ ['hero','01 · ENTRADA AL LABORATORIO','Imagina lo que puedes automatizar.','Un espacio donde los sistemas, los datos y la inteligencia artificial trabajan juntos. Desplázate para descubrirlo.','imagenes/experiencia/computadoras/computadora-agencia-ia.png.png','INTELLIGENCE'],
+ ['service','02 · ASISTENTES INTELIGENTES','Conversaciones que también hacen trabajo.','Bots y asistentes de IA que ayudan a responder, organizar información y acompañar tareas repetitivas.','imagenes/experiencia/computadoras/computadora-agencia-ia.png.png','AI ASSISTANT'],
+ ['service','03 · AUTOMATIZACIÓN','Conecta pasos. Elimina trabajo repetido.','Flujos que conectan aplicaciones, procesan información y ejecutan tareas sin que tengas que hacerlo todo manualmente.','imagenes/experiencia/agencia-ia/ambiente-tecnologico.png.jpg','WORKFLOW ENGINE'],
+ ['gallery','04 · SISTEMAS Y DATOS','Información que se convierte en decisiones.','Herramientas digitales, paneles de control y sistemas para que cada proceso tenga un lugar y cada dato tenga sentido.',null,null,[['01 / SISTEMAS','Gestión digital','Registros, inventarios y procesos organizados.'],['02 / DATOS','Paneles y reportes','Información clara para decidir mejor.'],['03 / IA','Nuevos experimentos','Prototipos y agentes para nuevas tareas.']]],
+ ['end','05 · FIN DEL RECORRIDO','Hagamos que la tecnología trabaje a tu favor.','Cada proceso tiene una oportunidad de mejorar. Hablemos de lo que necesitas resolver y construyamos una solución.']
+ ]};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){
+  document.body.dataset.world=world;
+  const chapters=data[world];
+  const sectionHTML=chapters.map((c,i)=>{
+   const copy='<div class="copy"><p class="tag">'+esc(c[1])+'</p><h'+(i===0?'1':'2')+'>'+esc(c[2])+'</h'+(i===0?'1':'2')+'><p>'+esc(c[3])+'</p><div class="hint">DESPLAZA PARA EXPLORAR　 ↓</div></div>';
+   if(c[0]==='gallery')return '<section class="scene gallery" data-scene="'+i+'"><div class="inner">'+copy+'<div class="cards">'+c[6].map(x=>'<article class="card"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></article>').join('')+'</div></div></section>';
+   if(c[0]==='end')return '<section class="scene end" data-scene="'+i+'"><div class="inner">'+copy+'<a class="cta" href="mailto:hola@tudominio.com">Hablemos de tu proyecto ↗</a></div></section>';
+   return '<section class="scene" data-scene="'+i+'"><div class="inner">'+copy+'<div class="visual"><div class="glow"></div><div class="word">'+esc(c[5])+'</div><img src="'+esc(c[4])+'" alt="">'+(i===0?'':'<div class="panel"><header><span>'+esc(c[5])+'</span><span>LIVE ●</span></header><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:68%"></i></div><div class="bar"><i style="width:76%"></i></div><div class="metrics"><i></i><i></i><i></i></div></div>')+'</div></div></section>';
+  }).join('');
+  exhibition.innerHTML='<div id="scroll-track"><div class="stage">'+sectionHTML+'</div></div>';
+  track=document.getElementById('scroll-track');stage=track.querySelector('.stage');
+  scenes=[...stage.querySelectorAll('.scene')];
+  document.getElementById('rail').innerHTML=chapters.map((c,i)=>'<button type="button" aria-label="Ir a escena '+(i+1)+'" data-dot="'+i+'" '+(!i?'class="active"':'')+'></button>').join('');
+  dots=[...document.querySelectorAll('.rail button')];
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{const y=track.offsetTop+(track.offsetHeight-innerHeight)*(i/(scenes.length-1));window.scrollTo({top:y,behavior:'smooth'})}));
+  track.style.height=(scenes.length*120)+'vh';
+  updateScroll();
+ }
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+ function updateScroll(){
+  raf=0;if(!track||!stage)return;
+  const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
+  const p=clamp(-rect.top/travel,0,1),position=p*(scenes.length-1);
+  const current=Math.min(scenes.length-1,Math.round(position));
+  document.getElementById('progress').style.width=(p*100)+'%';
+  const bgShift=(p-.5)*-90;
+  stage.style.setProperty('--scroll-progress',p);
+  stage.style.backgroundPosition='center '+(50+p*25)+'%';
+  stage.style.setProperty('--bg-shift',bgShift+'px');
+  scenes.forEach((scene,i)=>{
+   const delta=position-i,dist=Math.abs(delta);
+   const opacity=clamp(1-dist,0,1);
+   const local=clamp(delta+0.5,0,1);
+   const copy=scene.querySelector('.copy'),visual=scene.querySelector('.visual'),cards=scene.querySelector('.cards');
+   scene.style.visibility=opacity>.005?'visible':'hidden';
+   scene.style.opacity=opacity.toFixed(3);
+   scene.style.transform='translate3d(0,'+((-delta*7))+'vh,0) scale('+(1+Math.max(0,1-dist)*.035)+')';
+   if(copy){
+    copy.style.opacity=clamp(1-Math.max(0,delta)*.9,0,1);
+    copy.style.transform='translate3d('+(-delta*38)+'px,'+(delta*34)+'px,0)';
+   }
+   if(visual){
+    visual.style.transform='translate3d('+(delta*-54)+'px,'+(delta*25)+'px,0) rotateY('+(delta*-5)+'deg) scale('+(1+local*.12)+')';
+    const img=visual.querySelector('img');if(img)img.style.transform='translate3d('+(delta*-24)+'px,'+(delta*-18)+'px,65px) scale('+(1+local*.06)+')';
+    const glow=visual.querySelector('.glow');if(glow)glow.style.transform='translate3d('+(delta*35)+'px,'+(delta*-22)+'px,-50px) scale('+(1+local*.2)+')';
+   }
+   if(cards)cards.style.transform='translate3d(0,'+(delta*45)+'px,0)';
+  });
+  dots.forEach((d,i)=>d.classList.toggle('active',i===current));
+  const bg=stage.querySelector(':before');
+  stage.style.setProperty('--parallax-x',(p*80-40)+'px');
+ }
+ function onScroll(){if(!raf)raf=requestAnimationFrame(updateScroll)}
+ choices.forEach(b=>b.addEventListener('click',()=>{world=b.dataset.choice;intro.dataset.selected=world;choices.forEach(x=>x.classList.toggle('chosen',x===b))}));
+ document.getElementById('enter').addEventListener('click',()=>{
+  render();intro.classList.add('out');exp.classList.add('ready');
+  setTimeout(()=>{intro.style.display='none';window.scrollTo(0,0);updateScroll()},950);
+ });
+ document.getElementById('switch').addEventListener('click',()=>{
+  window.removeEventListener('scroll',onScroll);window.scrollTo(0,0);exp.classList.remove('ready');
+  intro.style.display='block';intro.classList.remove('out');delete intro.dataset.selected;
+  choices.forEach(b=>b.classList.remove('chosen'));track=null;stage=null;
+ });
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll);
 })();
-</script></body></html>
+</script>
+</body></html>
