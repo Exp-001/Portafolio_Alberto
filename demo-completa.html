@@ -2,36 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portafolio | Experiencia inmersiva</title>
+<title>Agencia Creativa | Alberto Aleman Valdez</title>
 <style>
 :root{--a:#ff792f;--bg:#08090d;--vh:100svh}
 *{box-sizing:border-box}
 html{scroll-behavior:auto;background:var(--bg)}
 body{margin:0;background:var(--bg);color:#f7f7f8;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
 button,a{font:inherit;color:inherit}button{cursor:pointer}
-#intro{position:fixed;inset:0;z-index:30;background:#08090d;overflow:hidden;transition:opacity 1s,visibility 1s}
-#intro.out{opacity:0;visibility:hidden;pointer-events:none}
-.room{position:absolute;inset:0 auto 0 0;width:50%;overflow:hidden;transition:width 1.2s,opacity .8s}
-.room.ia{left:auto;right:0}
-.room img{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.65);transform:scale(1.06);transition:filter 1s,transform 1.2s}
-.room:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070a22,#05070a88)}
-.room.ia:after{background:linear-gradient(270deg,#05070a22,#05070a88)}
-.seam{position:absolute;left:50%;height:100%;width:1px;background:#ffffff55}
-.intro-kicker{position:absolute;top:5%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:#ffffffb8;white-space:nowrap}
-.monitor{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:min(43vw,650px);height:min(66vh,640px);pointer-events:none}
-.monitor img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 45px #000b)}
-.choice{position:absolute;z-index:5;top:51%;transform:translateY(-50%);width:clamp(185px,17vw,245px);padding:17px;border:1px solid #ffffff88;border-radius:99px;background:#080a10d9;backdrop-filter:blur(15px);text-align:center;transition:opacity .5s,transform .5s}
-.choice strong{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.choice small{display:block;margin-top:7px;color:#ffffffaa;font-size:10px}
-.choice.creative{left:5%;border-color:#ff792f}.choice.ia{right:5%;border-color:#42caff}
-#enter{position:absolute;z-index:8;left:50%;bottom:13%;transform:translateX(-50%);opacity:0;pointer-events:none;border:1px solid #ffffff80;border-radius:99px;background:#080a10;padding:13px 22px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;transition:.5s}
-#intro[data-selected] #enter{opacity:1;pointer-events:auto}
-#intro[data-selected] .room{left:0;right:auto;width:100%}
-#intro[data-selected] .room img{filter:brightness(.88);transform:scale(1.03)}
-#intro[data-selected=creative] .room.ia,#intro[data-selected=ia] .room.creative{opacity:0}
-#intro[data-selected] .seam,#intro[data-selected] .intro-kicker{opacity:0}
-#intro[data-selected] .choice:not(.chosen){opacity:0;pointer-events:none}
-#intro[data-selected] .choice.chosen{top:auto;left:50%;right:auto;bottom:3%;transform:translateX(-50%);width:auto}
 #experience{opacity:0;visibility:hidden;transition:opacity .8s}
 #experience.ready{opacity:1;visibility:visible}
 .progress{position:fixed;z-index:25;top:0;left:0;width:100%;height:2px;background:#ffffff18}
@@ -82,11 +59,7 @@ body[data-world=ia] .scene.end .copy>p:not(.tag){color:#d1edf7}
 footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#ffffff78;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:20px;background:#08090d}
 
 /* ESCENARIO TEATRAL · AGENCIA CREATIVA */
-#intro.zooming{background:#000}
-#intro.zooming .monitor{transform:translate(-50%,-50%) scale(9);opacity:0;transition:transform 1.05s cubic-bezier(.65,0,.25,1),opacity .8s}
-#intro.zooming .room{opacity:0;filter:brightness(0);transition:opacity .9s,filter .9s}
-#intro.zooming .choice,#intro.zooming #enter{opacity:0;transition:opacity .35s}
-.theatre-track{height:820vh!important}
+.theatre-track{height:900vh!important}
 .theatre-stage{background:#050405;isolation:isolate}
 .theatre-stage:before{inset:-10%;background:radial-gradient(ellipse at 50% 54%,#4b251b 0%,#1a0d0c 38%,#050405 76%);opacity:.9}
 .theatre-stage:after{opacity:.055}
@@ -134,9 +107,6 @@ body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)
 }
 
 @media(max-width:780px){
- .room{width:100%;height:50%}.room.creative{top:0}.room.ia{top:50%}.seam{left:0;top:50%;width:100%;height:1px}
- .monitor{top:44%;width:85vw;height:45vh}.choice{top:auto;bottom:5%;width:44%;padding:13px 7px}.choice strong{font-size:9px}.choice small{font-size:8px}
- #intro[data-selected] .room{height:100%;top:0}#enter{bottom:15%}
  .nav{padding:16px 6vw}.stage{min-height:560px}
  .scene{padding:95px 8vw 55px}.scene .inner{grid-template-columns:1fr;gap:0}
  .scene h1,.scene h2{font-size:clamp(43px,11vw,66px)}
@@ -238,11 +208,6 @@ body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{backgr
 
 
 /* EXPERIENCIA TEATRAL CON RECURSOS REALES */
-#intro{background:#08090d url('imagenes/experiencia/inicio/fondo-inicio.jpg') center/cover no-repeat}
-#intro:before{content:"";position:absolute;inset:0;background:#08090d88;pointer-events:none}
-#intro .room{z-index:1}
-#intro .monitor,#intro .choice,#intro .seam,#intro .intro-kicker,#intro #enter{z-index:4}
-.room img{filter:blur(1px) brightness(.62)}
 .theatre-stage{background:#111!important}
 .theatre-stage:before,.theatre-stage:after{display:none}
 .theatre-stage .set-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -302,18 +267,9 @@ body[data-world=ia] .mission-stage{background-image:linear-gradient(#071326aa,#0
 </style>
 </head>
 <body>
-<div id="intro">
- <div class="room creative"><img src="imagenes/experiencia/agencia-creativa/fondo-agencia-creativa.jpg" alt=""></div>
- <div class="room ia"><img src="imagenes/experiencia/agencia-ia/fondo-agencia-ia.jpg" alt=""></div>
- <div class="seam"></div><p class="intro-kicker">DOS MUNDOS · UNA EXPERIENCIA</p>
- <div class="monitor"><img src="imagenes/experiencia/computadoras/monitor-principal.png" alt=""></div>
- <button class="choice creative" data-choice="creative"><strong>Agencia Creativa</strong><small>Ideas que toman forma</small></button>
- <button class="choice ia" data-choice="ia"><strong>Agencia IA</strong><small>Tecnología en movimiento</small></button>
- <button id="enter">Entrar a la experiencia ↗</button>
-</div>
-<div id="experience">
+<div id="experience" class="ready">
  <div class="progress"><i id="progress"></i></div>
- <nav class="nav"><b>ALBERTO · PORTAFOLIO</b><span><button id="switch">Cambiar mundo</button></span></nav>
+ <nav class="nav"><b>ALBERTO · PORTAFOLIO</b><span>AGENCIA CREATIVA · ESCENARIO INTERACTIVO</span></nav>
  <div class="rail" id="rail"></div>
  <main id="exhibition"></main>
  <div class="action-modal" id="action-modal" aria-hidden="true"><div class="modal-shell"><button class="modal-close" type="button" data-close aria-label="Cerrar">×</button><section class="modal-panel" data-panel="contact"><div class="eyebrow">SIGUIENTE PASO · CONTACTO</div><h2>Hablemos de tu proyecto.</h2><p>Cuéntame qué necesitas y cómo prefieres que nos pongamos en contacto. Este formulario prepara tu mensaje; los datos definitivos de contacto se añadirán cuando los confirmemos.</p><form class="modal-form" id="contact-form"><label>Tu nombre<input name="name" required placeholder="¿Cómo te llamas?"></label><label>Canal preferido<select name="channel"><option>Correo electrónico</option><option>WhatsApp</option><option>Telegram</option></select></label><label>Tu correo o número de contacto<input name="reply" required placeholder="Dónde puedo responderte"></label><label>¿Qué tienes en mente?<textarea name="message" required placeholder="Describe brevemente tu proyecto..."></textarea></label><button type="submit">Preparar mensaje</button></form><div class="form-result" id="contact-result"></div></section><section class="modal-panel" data-panel="prices"><div class="eyebrow">PRESUPUESTO · PRECIOS</div><h2>¿Qué necesitas realizar?</h2><p>Selecciona el servicio y describe el alcance. El presupuesto se ajustará al tipo de trabajo, duración, complejidad y entregables. No mostraremos importes inventados: aquí conectaremos la tabla de precios definitiva.</p><form class="modal-form" id="price-form"><label>Servicio<select name="service"><option>Edición de video</option><option>Diseño gráfico y contenido</option><option>Diseño y desarrollo web</option><option>Automatización de procesos</option><option>Asistente de inteligencia artificial</option><option>Sistemas, inventarios y dashboards</option><option>Otro proyecto</option></select></label><label>Tipo de proyecto<select name="level"><option>Simple / básico</option><option>Intermedio</option><option>Avanzado / personalizado</option></select></label><label>¿Qué necesitas exactamente?<textarea name="details" required placeholder="Duración, cantidad de piezas, funciones, referencias o requisitos..."></textarea></label><button type="submit">Calcular solicitud</button></form><div class="form-result" id="price-result"></div><p class="price-note">Los precios finales se confirmarán antes de iniciar el trabajo. El formulario no realiza ningún cobro.</p></section><section class="modal-panel" data-panel="guide"><div class="eyebrow">GUÍA · CÓMO TRABAJAMOS</div><h2>Del primer mensaje a la entrega.</h2><p>Un proceso claro evita confusiones y ayuda a que cada proyecto avance con orden.</p><div class="guide-list"><div class="guide-step"><b>01</b><div><strong>Cuéntame qué necesitas</strong><p>Envíame la idea, referencias, formato y fecha deseada por correo o mensajería.</p></div></div><div class="guide-step"><b>02</b><div><strong>Envía tus archivos</strong><p>Comparte videos, imágenes, documentos y recursos mediante Gmail o un enlace de Google Drive. Si son archivos pesados, es mejor usar Drive.</p></div></div><div class="guide-step"><b>03</b><div><strong>Revisamos el alcance y el precio</strong><p>Confirmamos qué incluye el servicio, el plazo, los formatos de entrega y las revisiones contempladas.</p></div></div><div class="guide-step"><b>04</b><div><strong>Reserva del proyecto</strong><p>Para comenzar, se realiza un anticipo del 50%. El trabajo empieza cuando el alcance y el anticipo están confirmados.</p></div></div><div class="guide-step"><b>05</b><div><strong>Producción y revisión</strong><p>Preparo una primera versión o avance para que puedas revisarlo y solicitar los ajustes acordados.</p></div></div><div class="guide-step"><b>06</b><div><strong>Pago final y entrega</strong><p>Con la aprobación, se completa el 50% restante y entrego los archivos finales por el medio acordado.</p></div></div></div></section></div></div>
@@ -321,8 +277,7 @@ body[data-world=ia] .mission-stage{background-image:linear-gradient(#071326aa,#0
 </div>
 <script>
 (()=>{
- const intro=document.getElementById('intro'),exp=document.getElementById('experience');
- const choices=[...document.querySelectorAll('[data-choice]')];
+ const exp=document.getElementById('experience');
  const exhibition=document.getElementById('exhibition');
  let world='creative',raf=0,scenes=[],dots=[],track=null,stage=null,theatre=false;
  const data={
@@ -448,8 +403,8 @@ body[data-world=ia] .mission-stage{background-image:linear-gradient(#071326aa,#0
   const note=document.querySelector('.sample-note');
   const openA=smooth(.025,.10,p)*(1-smooth(.43,.49,p));
   const openB=smooth(.49,.56,p)*(1-smooth(.82,.88,p));
-  opening.style.opacity=smooth(.005,.07,p)*(1-smooth(.15,.20,p));
-  opening.style.transform='translate3d(0,'+(-80+80*smooth(.005,.07,p))+'px,0)';
+  opening.style.opacity=1-smooth(.12,.20,p);
+  opening.style.transform='translate3d(0,'+(-24+24*smooth(.02,.10,p))+'px,0)';
   function setTitle(el,start,end){
    const enter=smooth(start,start+.065,p),leave=1-smooth(end-.05,end,p);
    el.style.opacity=enter*leave;
@@ -551,19 +506,7 @@ body[data-world=ia] .mission-stage{background-image:linear-gradient(#071326aa,#0
   stage.style.setProperty('--parallax-x',(p*80-40)+'px');
  }
  function onScroll(){if(!raf)raf=requestAnimationFrame(updateScroll)}
- choices.forEach(b=>b.addEventListener('click',()=>{world=b.dataset.choice;intro.dataset.selected=world;choices.forEach(x=>x.classList.toggle('chosen',x===b))}));
- document.getElementById('enter').addEventListener('click',()=>{
-  render();intro.classList.add('zooming');
-  setTimeout(()=>{
-   intro.classList.add('out');exp.classList.add('ready');
-   setTimeout(()=>{intro.style.display='none';intro.classList.remove('zooming');window.scrollTo(0,0);updateScroll()},850);
-  },900);
- });
- document.getElementById('switch').addEventListener('click',()=>{
-  window.removeEventListener('scroll',onScroll);window.scrollTo(0,0);exp.classList.remove('ready');
-  intro.style.display='block';intro.classList.remove('out');delete intro.dataset.selected;
-  choices.forEach(b=>b.classList.remove('chosen'));track=null;stage=null;theatre=false;
- });
+ // La Agencia Creativa se carga directamente, sin pantalla de selección.
 
  const modal=document.getElementById('action-modal');
  function openPanel(name){
@@ -590,6 +533,9 @@ body[data-world=ia] .mission-stage{background-image:linear-gradient(#071326aa,#0
 
  window.addEventListener('scroll',onScroll,{passive:true});
  window.addEventListener('resize',onScroll);
+ render();
+ exp.classList.add('ready');
+ updateScroll();
 })();
 </script>
 </body></html>
