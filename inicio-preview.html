@@ -2,116 +2,113 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090d">
-<title>Elige tu experiencia | Portafolio</title>
+<title>Elige tu experiencia | Alberto Aleman Valdez</title>
 <style>
-:root{--orange:#ff792f;--cyan:#36cfff;--mx:0px;--my:0px}
+:root{--orange:#ff792f;--cyan:#36cfff;--move-x:0px;--move-y:0px}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{background:#08090d;color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{margin:0;min-height:100%;background:#08090d;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{overflow:hidden}
 button{font:inherit}
-.stage{position:relative;width:100%;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:#08090d}
-.room{position:absolute;inset:0 auto 0 0;width:50%;height:100%;overflow:hidden;transition:width 1.25s cubic-bezier(.22,.75,.18,1),opacity .8s ease}
-.room.technology{left:auto;right:0}
-.room img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.07) translate3d(var(--mx),var(--my),0);filter:blur(3px) brightness(.62) saturate(.88);transition:filter 1s ease,transform 1.3s ease}
-.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.18),rgba(4,6,10,.08) 45%,rgba(4,6,10,.42));pointer-events:none}
-.room.creative::after{background:linear-gradient(90deg,rgba(4,6,10,.12),rgba(4,6,10,.02) 70%,rgba(4,6,10,.2))}
-.room.technology::after{background:linear-gradient(270deg,rgba(4,6,10,.12),rgba(4,6,10,.02) 70%,rgba(4,6,10,.2))}
-.center-seam{position:absolute;z-index:2;left:50%;top:0;width:1px;height:100%;background:rgba(255,255,255,.22);box-shadow:0 0 22px rgba(255,255,255,.15);transition:opacity .5s}
-.topline{position:absolute;z-index:5;top:6%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.78);text-shadow:0 2px 14px #000;white-space:nowrap;transition:opacity .45s}
-.monitor-wrap{position:absolute;z-index:4;left:50%;top:49%;width:min(46vw,680px);height:min(66vh,650px);transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;transition:filter .8s ease}
-.monitor{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 42px rgba(0,0,0,.58))}
-.choices{position:absolute;z-index:7;inset:0;pointer-events:none}
-.choice{position:absolute;top:51%;transform:translateY(-50%);width:clamp(190px,17vw,245px);padding:17px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.48);color:#fff;background:rgba(7,9,14,.78);backdrop-filter:blur(16px);cursor:pointer;pointer-events:auto;text-align:center;box-shadow:0 12px 38px rgba(0,0,0,.35);transition:opacity .55s,transform .55s,box-shadow .35s,border-color .35s,background .35s}
-.choice strong{display:block;font-size:clamp(11px,1.1vw,14px);letter-spacing:.12em;text-transform:uppercase}
-.choice small{display:block;margin-top:7px;color:rgba(255,255,255,.68);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-.choice.creative{left:5.5%;border-color:rgba(255,121,47,.78);box-shadow:0 0 28px rgba(255,121,47,.14),0 12px 38px rgba(0,0,0,.35)}
-.choice.ia{right:5.5%;border-color:rgba(54,207,255,.78);box-shadow:0 0 28px rgba(54,207,255,.14),0 12px 38px rgba(0,0,0,.35)}
-.choice.creative:hover,.choice.creative:focus-visible{outline:none;transform:translateY(-50%) scale(1.045);background:rgba(28,16,11,.88);box-shadow:0 0 40px rgba(255,121,47,.3)}
-.choice.ia:hover,.choice.ia:focus-visible{outline:none;transform:translateY(-50%) scale(1.045);background:rgba(8,20,29,.9);box-shadow:0 0 40px rgba(54,207,255,.3)}
-.choice:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.bottom-note{position:absolute;z-index:5;bottom:5%;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.56);white-space:nowrap;transition:opacity .45s}
-.reset{position:absolute;z-index:10;left:50%;bottom:5%;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:11px 18px;border:1px solid rgba(255,255,255,.42);border-radius:999px;color:#fff;background:rgba(5,7,12,.76);backdrop-filter:blur(12px);font-size:10px;letter-spacing:.15em;cursor:pointer;transition:opacity .45s,transform .45s}
-.stage[data-selected] .topline,.stage[data-selected] .bottom-note{opacity:0}
-.stage[data-selected] .center-seam{opacity:0}
-.stage[data-selected] .room{left:0;right:auto;width:100%}
-.stage[data-selected] .room img{filter:blur(.3px) brightness(.84) saturate(1);transform:scale(1.035)}
-.stage[data-selected="creative"] .room.technology,
-.stage[data-selected="ia"] .room.creative{opacity:0}
-.stage[data-selected] .monitor-wrap{filter:drop-shadow(0 0 24px rgba(255,255,255,.08))}
-.stage[data-selected] .choice:not(.chosen){opacity:0;pointer-events:none}
-.stage[data-selected] .choice.chosen{top:auto;left:50%;right:auto;bottom:5%;transform:translateX(-50%);width:auto;min-width:210px;padding:12px 20px}
-.stage[data-selected] .choice.chosen small{display:none}
-.stage[data-selected] .choice.chosen:hover{transform:translateX(-50%) scale(1.035)}
-.stage[data-selected] .reset{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.scene{position:relative;width:100%;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:#08090d}
+.world{position:absolute;inset:0;width:50%;overflow:hidden;transition:width 1.15s cubic-bezier(.2,.75,.2,1),opacity .8s ease,transform 1.15s cubic-bezier(.2,.75,.2,1)}
+.world img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.07) translate3d(var(--move-x),var(--move-y),0);filter:brightness(.62) blur(2px) saturate(.9);transition:filter .9s,transform 1.2s}
+.world:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07091022,#07091016 45%,#07091088)}
+.creative{left:0}
+.technology{right:0}
+.creative:after{background:linear-gradient(90deg,#08090d22,#08090d05 72%,#08090d55)}
+.technology:after{background:linear-gradient(270deg,#08090d22,#08090d05 72%,#08090d55)}
+.divider{position:absolute;z-index:2;left:50%;top:0;width:1px;height:100%;background:#ffffff55;box-shadow:0 0 28px #fff5;transition:opacity .5s}
+.header{position:absolute;z-index:5;top:6%;left:50%;transform:translateX(-50%);text-align:center;width:90%;pointer-events:none;text-shadow:0 2px 14px #000}
+.header .eyebrow{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#ffffffb8}
+.header h1{font:700 clamp(25px,3.5vw,44px)/1.05 Georgia,serif;margin:10px 0 0}
+.monitor{position:absolute;z-index:4;left:50%;top:50%;width:min(46vw,680px);height:min(67vh,650px);transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;transition:transform 1s cubic-bezier(.2,.75,.2,1),opacity .65s,filter .8s}
+.monitor img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 42px #000b)}
+.actions{position:absolute;z-index:7;inset:0;pointer-events:none}
+.pick{position:absolute;top:53%;transform:translateY(-50%);width:clamp(190px,18vw,255px);padding:18px 20px;border-radius:999px;border:1px solid #ffffff80;background:#090b12d9;color:#fff;backdrop-filter:blur(14px);box-shadow:0 12px 38px #0008;cursor:pointer;pointer-events:auto;text-align:center;transition:transform .3s,background .3s,box-shadow .3s,opacity .5s}
+.pick strong{display:block;font-size:clamp(11px,1.1vw,14px);letter-spacing:.13em;text-transform:uppercase}
+.pick span{display:block;margin-top:7px;color:#ffffffa8;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.pick.creative{left:5%;border-color:#ff792fbd;box-shadow:0 0 30px #ff792f25,0 12px 38px #0008}
+.pick.ia{right:5%;border-color:#36cfffbd;box-shadow:0 0 30px #36cfff25,0 12px 38px #0008}
+.pick.creative:hover,.pick.creative:focus-visible{outline:none;transform:translateY(-50%) scale(1.06);background:#24150feF;box-shadow:0 0 42px #ff792f66}
+.pick.ia:hover,.pick.ia:focus-visible{outline:none;transform:translateY(-50%) scale(1.06);background:#0c2029ef;box-shadow:0 0 42px #36cfff66}
+.pick:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.footer{position:absolute;z-index:5;bottom:5%;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#ffffff99;white-space:nowrap;text-shadow:0 2px 8px #000;transition:opacity .4s}
+.back{position:absolute;z-index:10;left:50%;bottom:5%;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:12px 20px;border:1px solid #ffffff80;border-radius:999px;background:#080a10dd;color:#fff;cursor:pointer;font-size:10px;letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(12px);transition:opacity .4s,transform .4s}
+.scene[data-choice="creative"] .technology,.scene[data-choice="ia"] .creative{opacity:0;pointer-events:none}
+.scene[data-choice] .world{width:100%;transform:scale(1.015)}
+.scene[data-choice] .world img{filter:brightness(.82) blur(0) saturate(1);transform:scale(1.04)}
+.scene[data-choice] .divider,.scene[data-choice] .header,.scene[data-choice] .footer{opacity:0}
+.scene[data-choice] .monitor{transform:translate(-50%,-50%) scale(1.12);opacity:.2;filter:blur(2px)}
+.scene[data-choice] .pick:not(.selected){opacity:0;pointer-events:none}
+.scene[data-choice] .pick.selected{top:auto;left:50%;right:auto;bottom:5%;transform:translateX(-50%);width:auto;min-width:220px;padding:12px 20px}
+.scene[data-choice] .pick.selected span{display:none}
+.scene[data-choice] .back{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 @media(max-width:760px){
- .stage{min-height:540px}
- .room{width:100%;height:50%;left:0;right:auto}
- .room.creative{top:0}
- .room.technology{top:50%;bottom:auto}
- .room img{filter:blur(2px) brightness(.6)}
- .room::after{background:linear-gradient(180deg,rgba(4,6,10,.12),rgba(4,6,10,.25))}
- .center-seam{left:0;top:50%;width:100%;height:1px}
- .topline{top:3.5%;font-size:8px;letter-spacing:.22em}
- .monitor-wrap{top:45%;width:min(86vw,520px);height:48vh}
- .choice{top:auto;bottom:6%;width:43%;padding:14px 9px}
- .choice.creative{left:4%}
- .choice.ia{right:4%}
- .choice strong{font-size:9px;letter-spacing:.08em}
- .choice small{font-size:8px}
- .bottom-note{bottom:2.5%;font-size:7px}
- .stage[data-selected] .room{height:100%;top:0}
- .stage[data-selected] .monitor-wrap{top:45%;width:min(86vw,520px);height:48vh}
- .stage[data-selected] .choice.chosen{bottom:5%;min-width:180px;width:auto}
- .stage[data-selected] .reset{bottom:1.5%}
+ .scene{min-height:540px}
+ .world{width:100%;height:50%}
+ .creative{top:0}
+ .technology{top:50%;bottom:auto}
+ .world img{filter:brightness(.58) blur(1px)}
+ .divider{left:0;top:50%;width:100%;height:1px}
+ .header{top:3.5%}
+ .header .eyebrow{font-size:8px;letter-spacing:.22em}
+ .header h1{font-size:27px}
+ .monitor{top:46%;width:min(88vw,520px);height:47vh}
+ .pick{top:auto;bottom:6%;width:43%;padding:14px 8px}
+ .pick.creative{left:4%}
+ .pick.ia{right:4%}
+ .pick strong{font-size:9px;letter-spacing:.08em}
+ .pick span{font-size:8px}
+ .footer{bottom:2.5%;font-size:7px}
+ .scene[data-choice] .world{height:100%;top:0}
+ .scene[data-choice] .monitor{top:45%;width:88vw;height:48vh}
+ .scene[data-choice] .pick.selected{bottom:5%;min-width:180px}
+ .scene[data-choice] .back{bottom:1.5%}
 }
-@media(max-height:620px) and (min-width:761px){
- .monitor-wrap{height:58vh;width:min(42vw,570px)}
- .choice{top:55%}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main class="stage" id="stage">
-  <div class="room creative"><img src="imagenes/experiencia/agencia-creativa/ambiente-creativo.png.jpg" alt=""></div>
-  <div class="room technology"><img src="imagenes/experiencia/agencia-ia/ambiente-tecnologico.png.jpg" alt=""></div>
-  <div class="center-seam" aria-hidden="true"></div>
-  <p class="topline">Dos mundos · Una experiencia</p>
-  <div class="monitor-wrap"><img class="monitor" src="imagenes/experiencia/computadoras/monitor-principal.png.png" alt="Monitor principal"></div>
-  <div class="choices">
-    <button class="choice creative" data-choice="creative" type="button"><strong>Agencia Creativa</strong><small>Ideas que toman forma</small></button>
-    <button class="choice ia" data-choice="ia" type="button"><strong>Agencia IA</strong><small>Tecnología en movimiento</small></button>
-  </div>
-  <p class="bottom-note">Selecciona el mundo que quieres explorar</p>
-  <button class="reset" id="reset" type="button">VOLVER A ELEGIR</button>
+<main class="scene" id="scene">
+ <div class="world creative"><img src="imagenes/experiencia/agencia-creativa/ambiente-creativo.png.jpg" alt="Ambiente de la Agencia Creativa"></div>
+ <div class="world technology"><img src="imagenes/experiencia/agencia-ia/ambiente-tecnologico.png.jpg" alt="Ambiente de la Agencia IA"></div>
+ <div class="divider" aria-hidden="true"></div>
+ <header class="header"><div class="eyebrow">Alberto Aleman Valdez presenta</div><h1>Elige tu experiencia</h1></header>
+ <div class="monitor"><img src="imagenes/experiencia/computadoras/monitor-principal.png.png" alt="Monitor central"></div>
+ <nav class="actions" aria-label="Seleccionar experiencia">
+  <button class="pick creative" type="button" data-choice="creative"><strong>Agencia Creativa</strong><span>Ideas que toman forma</span></button>
+  <button class="pick ia" type="button" data-choice="ia"><strong>Agencia IA</strong><span>Tecnología en movimiento</span></button>
+ </nav>
+ <div class="footer">Selecciona el mundo que quieres explorar</div>
+ <button class="back" type="button" id="back">Volver a elegir</button>
 </main>
 <script>
 (()=>{
- const stage=document.getElementById('stage');
- const buttons=[...document.querySelectorAll('[data-choice]')];
- const reset=document.getElementById('reset');
- let selected=null;
- buttons.forEach(button=>button.addEventListener('click',()=>{
-   if(selected)return;
-   selected=button.dataset.choice;
-   stage.dataset.selected=selected;
-   buttons.forEach(item=>item.classList.toggle('chosen',item===button));
+ const scene=document.getElementById('scene');
+ const choices=[...document.querySelectorAll('[data-choice]')];
+ const back=document.getElementById('back');
+ let current='';
+ choices.forEach(button=>button.addEventListener('click',()=>{
+  if(current)return;
+  current=button.dataset.choice;
+  scene.dataset.choice=current;
+  button.classList.add('selected');
  }));
- function goBack(){
-   delete stage.dataset.selected;
-   buttons.forEach(button=>button.classList.remove('chosen'));
-   selected=null;
+ function reset(){
+  current='';
+  delete scene.dataset.choice;
+  choices.forEach(button=>button.classList.remove('selected'));
  }
- reset.addEventListener('click',goBack);
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&selected)goBack()});
+ back.addEventListener('click',reset);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&current)reset()});
  window.addEventListener('pointermove',event=>{
-   if(selected||window.matchMedia('(pointer: coarse)').matches)return;
-   const x=(event.clientX/window.innerWidth-.5)*8;
-   const y=(event.clientY/window.innerHeight-.5)*6;
-   stage.style.setProperty('--mx',x+'px');
-   stage.style.setProperty('--my',y+'px');
+  if(current||matchMedia('(pointer:coarse)').matches)return;
+  const x=(event.clientX/innerWidth-.5)*7;
+  const y=(event.clientY/innerHeight-.5)*5;
+  scene.style.setProperty('--move-x',x+'px');
+  scene.style.setProperty('--move-y',y+'px');
  },{passive:true});
 })();
 </script>
