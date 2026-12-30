@@ -236,14 +236,77 @@ body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{backgr
  .mission-credits h2{font-size:clamp(35px,10vw,58px)}
 }
 
+
+/* EXPERIENCIA TEATRAL CON RECURSOS REALES */
+#intro{background:#08090d url('imagenes/experiencia/inicio/fondo-inicio.jpg') center/cover no-repeat}
+#intro:before{content:"";position:absolute;inset:0;background:#08090d88;pointer-events:none}
+#intro .room{z-index:1}
+#intro .monitor,#intro .choice,#intro .seam,#intro .intro-kicker,#intro #enter{z-index:4}
+.room img{filter:blur(1px) brightness(.62)}
+.theatre-stage{background:#111!important}
+.theatre-stage:before,.theatre-stage:after{display:none}
+.theatre-stage .set-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.set-sky{z-index:0;object-fit:cover}
+.set-city{z-index:1;object-fit:cover;object-position:center bottom}
+.set-park{z-index:2;object-fit:cover;object-position:center bottom}
+.set-floor{z-index:3;object-fit:contain;object-position:center bottom}
+.set-light{position:absolute;z-index:4;inset:0;background:linear-gradient(180deg,#17202a20 0%,transparent 40%,#170c0a35 100%);pointer-events:none}
+.theatre-title,.act-title{z-index:7;text-shadow:0 3px 18px #24140fbb}
+.theatre-title{top:9%;font-size:clamp(34px,5.4vw,76px)}
+.act-title{top:9%;font-size:clamp(31px,4.6vw,64px)}
+.studio-set{position:absolute;z-index:5;left:50%;bottom:7%;transform:translateX(-50%);width:min(72vw,1040px);height:52vh;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 16px 20px #24140f55);pointer-events:none}
+.studio-bear{position:absolute;z-index:6;left:31%;bottom:20%;width:clamp(130px,17vw,245px);height:38vh;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px #24140f55);pointer-events:none}
+.client-group{position:absolute;z-index:7;top:54%;left:50%;display:flex;align-items:center;gap:clamp(12px,2vw,28px);width:max-content;max-width:94vw;will-change:transform,opacity}
+.client-person{height:clamp(220px,38vh,390px);width:auto;max-width:24vw;object-fit:contain;filter:drop-shadow(0 12px 15px #21140f66);flex:none}
+.showcase{display:grid;grid-template-columns:repeat(2,clamp(110px,13vw,175px));gap:10px;max-width:360px}
+.sample-card{position:relative;min-height:110px;padding:12px;background:#f3e8d4;color:#28231f;border:1px solid #fff8;box-shadow:5px 7px 0 #34221c55;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.sample-card b{font-size:11px;letter-spacing:.05em}
+.sample-card small{font-size:8px;line-height:1.4;color:#64584d}
+.sample-card .sample-art{height:48px;margin-bottom:8px;background:linear-gradient(135deg,#f0a15d,#5c7180 55%,#263c48);position:relative;overflow:hidden}
+.sample-card .sample-art:after{content:"";position:absolute;inset:55% 0 0;background:repeating-linear-gradient(90deg,#fff9 0 3px,transparent 3px 7px)}
+.sample-card.design .sample-art{background:linear-gradient(135deg,#e9a56b,#b65b48 48%,#324c54)}
+.sample-card.design .sample-art:after{inset:10px 12px 10px 55%;background:#f8e9ce;transform:rotate(8deg);box-shadow:-35px 12px 0 -4px #fff8}
+.sample-note{position:absolute;z-index:9;left:50%;bottom:3%;transform:translateX(-50%);padding:7px 12px;background:#1d1714d9;color:#fff;font-size:8px;letter-spacing:.1em;text-align:center;white-space:nowrap;border:1px solid #fff4}
+.stage-curtains{position:absolute;z-index:10;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.credits-scene{z-index:11;gap:4vw}
+.credits-art{width:clamp(120px,20vw,260px);max-height:45vh;object-fit:contain;filter:drop-shadow(0 12px 22px #0007)}
+.credits-bear{display:none}
+.credits-copy{max-width:560px}
+.theatre-hint{z-index:13;color:#fff;text-shadow:0 2px 8px #000}
+.curtain{display:none}
+body[data-world=ia] .mission-stage{background-image:linear-gradient(#071326aa,#071326aa),url('imagenes/experiencia/agencia-ia/fondo-agencia-ia.jpg');background-size:cover;background-position:center}
+@media(max-width:780px){
+ .theatre-stage{min-height:520px}
+ .set-sky{object-fit:cover}
+ .set-city{object-fit:cover;object-position:center bottom}
+ .set-park{object-fit:cover;object-position:center bottom}
+ .set-floor{height:34%;object-fit:fill}
+ .studio-set{width:108vw;height:39vh;bottom:9%}
+ .studio-bear{left:17%;bottom:21%;width:31vw;height:30vh}
+ .client-group{top:51%;left:50%;gap:6px;flex-direction:row}
+ .client-person{height:31vh;max-width:31vw}
+ .showcase{grid-template-columns:repeat(2,minmax(78px,25vw));gap:6px}
+ .sample-card{min-height:82px;padding:7px;box-shadow:3px 4px 0 #34221c55}
+ .sample-card .sample-art{height:31px;margin-bottom:4px}
+ .sample-card b{font-size:8px}.sample-card small{font-size:6px}
+ .sample-note{bottom:2%;font-size:6px;max-width:90%;white-space:normal}
+ .theatre-title{top:8%;font-size:clamp(29px,8vw,44px)}
+ .act-title{top:8%;font-size:clamp(27px,7vw,42px)}
+ .credits-scene{flex-direction:column;gap:8px;padding:10vw 8vw 16vw}
+ .credits-art{width:38vw;max-height:22vh}
+ .credits-copy{text-align:center}
+ .credits-copy h2{font-size:clamp(38px,10vw,58px)}
+ .stage-curtains{object-fit:fill}
+}
+
 </style>
 </head>
 <body>
 <div id="intro">
- <div class="room creative"><img src="imagenes/experiencia/agencia-creativa/ambiente-creativo.png.jpg" alt=""></div>
- <div class="room ia"><img src="imagenes/experiencia/agencia-ia/ambiente-tecnologico.png.jpg" alt=""></div>
+ <div class="room creative"><img src="imagenes/experiencia/agencia-creativa/fondo-agencia-creativa.jpg" alt=""></div>
+ <div class="room ia"><img src="imagenes/experiencia/agencia-ia/fondo-agencia-ia.jpg" alt=""></div>
  <div class="seam"></div><p class="intro-kicker">DOS MUNDOS · UNA EXPERIENCIA</p>
- <div class="monitor"><img src="imagenes/experiencia/computadoras/monitor-principal.png.png" alt=""></div>
+ <div class="monitor"><img src="imagenes/experiencia/computadoras/monitor-principal.png" alt=""></div>
  <button class="choice creative" data-choice="creative"><strong>Agencia Creativa</strong><small>Ideas que toman forma</small></button>
  <button class="choice ia" data-choice="ia"><strong>Agencia IA</strong><small>Tecnología en movimiento</small></button>
  <button id="enter">Entrar a la experiencia ↗</button>
@@ -264,60 +327,70 @@ body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{backgr
  let world='creative',raf=0,scenes=[],dots=[],track=null,stage=null,theatre=false;
  const data={
  creative:[
- ['hero','01 · ENTRADA AL ESTUDIO','Las ideas no se quedan quietas.','Un espacio donde las imágenes, las historias y la tecnología se encuentran. Desplázate para recorrer el estudio.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png.png','CREATE'],
- ['service','02 · CONTENIDO EN MOVIMIENTO','Historias que atrapan desde el primer segundo.','Edición de video, ritmo visual y narrativa para transformar clips en contenido que la gente quiera mirar.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png.png','VIDEO LAB'],
- ['service','03 · DISEÑO Y EXPERIENCIAS','Una idea también se puede tocar con los ojos.','Diseño visual, páginas web y experiencias digitales con personalidad, movimiento y una dirección clara.','imagenes/experiencia/agencia-creativa/ambiente-creativo.png.jpg','CREATIVE TOOLS'],
+ ['hero','01 · ENTRADA AL ESTUDIO','Las ideas no se quedan quietas.','Un espacio donde las imágenes, las historias y la tecnología se encuentran. Desplázate para recorrer el estudio.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png','CREATE'],
+ ['service','02 · CONTENIDO EN MOVIMIENTO','Historias que atrapan desde el primer segundo.','Edición de video, ritmo visual y narrativa para transformar clips en contenido que la gente quiera mirar.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png','VIDEO LAB'],
+ ['service','03 · DISEÑO Y EXPERIENCIAS','Una idea también se puede tocar con los ojos.','Diseño visual, páginas web y experiencias digitales con personalidad, movimiento y una dirección clara.','imagenes/experiencia/agencia-creativa/fondo-agencia-creativa.jpg','CREATIVE TOOLS'],
  ['gallery','04 · GALERÍA DE EXPERIMENTOS','Un laboratorio de ideas visuales.','Proyectos y conceptos que mezclan ilustración, contenido, animación y desarrollo web.',null,null,[['01 / VIDEO','Narrativa visual','Edición y montaje para formatos cortos.'],['02 / DISEÑO','Identidad y gráficos','Sistemas visuales con carácter propio.'],['03 / WEB','Experiencias digitales','Sitios que cuentan algo mientras exploras.']]],
  ['end','05 · FIN DEL RECORRIDO','Tu próxima idea puede empezar aquí.','Cuéntame qué quieres crear. Lo que hoy es una idea puede convertirse en la próxima experiencia que alguien recuerde.']
  ],
  ia:[
- ['hero','01 · ENTRADA AL LABORATORIO','Imagina lo que puedes automatizar.','Un espacio donde los sistemas, los datos y la inteligencia artificial trabajan juntos. Desplázate para descubrirlo.','imagenes/experiencia/computadoras/computadora-agencia-ia.png.png','INTELLIGENCE'],
- ['service','02 · ASISTENTES INTELIGENTES','Conversaciones que también hacen trabajo.','Bots y asistentes de IA que ayudan a responder, organizar información y acompañar tareas repetitivas.','imagenes/experiencia/computadoras/computadora-agencia-ia.png.png','AI ASSISTANT'],
- ['service','03 · AUTOMATIZACIÓN','Conecta pasos. Elimina trabajo repetido.','Flujos que conectan aplicaciones, procesan información y ejecutan tareas sin que tengas que hacerlo todo manualmente.','imagenes/experiencia/agencia-ia/ambiente-tecnologico.png.jpg','WORKFLOW ENGINE'],
+ ['hero','01 · ENTRADA AL LABORATORIO','Imagina lo que puedes automatizar.','Un espacio donde los sistemas, los datos y la inteligencia artificial trabajan juntos. Desplázate para descubrirlo.','imagenes/experiencia/computadoras/computadora-agencia-ia.png','INTELLIGENCE'],
+ ['service','02 · ASISTENTES INTELIGENTES','Conversaciones que también hacen trabajo.','Bots y asistentes de IA que ayudan a responder, organizar información y acompañar tareas repetitivas.','imagenes/experiencia/computadoras/computadora-agencia-ia.png','AI ASSISTANT'],
+ ['service','03 · AUTOMATIZACIÓN','Conecta pasos. Elimina trabajo repetido.','Flujos que conectan aplicaciones, procesan información y ejecutan tareas sin que tengas que hacerlo todo manualmente.','imagenes/experiencia/agencia-ia/fondo-agencia-ia.jpg','WORKFLOW ENGINE'],
  ['gallery','04 · SISTEMAS Y DATOS','Información que se convierte en decisiones.','Herramientas digitales, paneles de control y sistemas para que cada proceso tenga un lugar y cada dato tenga sentido.',null,null,[['01 / SISTEMAS','Gestión digital','Registros, inventarios y procesos organizados.'],['02 / DATOS','Paneles y reportes','Información clara para decidir mejor.'],['03 / IA','Nuevos experimentos','Prototipos y agentes para nuevas tareas.']]],
  ['end','05 · FIN DEL RECORRIDO','Hagamos que la tecnología trabaje a tu favor.','Cada proceso tiene una oportunidad de mejorar. Hablemos de lo que necesitas resolver y construyamos una solución.']
  ]};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
  function renderTheatre(){
   theatre=true;
+  const base='imagenes/experiencia/agencia-creativa/';
   exhibition.innerHTML='<div id="scroll-track" class="theatre-track"><div class="stage theatre-stage" id="theatre-stage">'+
-   '<div class="stage-light"></div><div class="stage-floor"></div>'+
-   '<div class="theatre-title" id="opening-title">Puedo hacer <em>lo siguiente</em></div>'+
-   '<div class="act-title" id="act-title-one">Puedo editar sus <span>videos</span></div>'+
-   '<div class="parade" id="parade-one"><div class="bear-wrap"><img src="imagenes/oso polar 252.png" alt="Oso polar guía"></div><div class="media-grid">'+
-    '<div class="media-card"><img src="imagenes/ediciones.jpg" alt="Edición de video"><span>Edición</span></div>'+
-    '<div class="media-card"><img src="imagenes/edicion.jfif" alt="Proyecto de video"><span>Video</span></div>'+
-    '<div class="media-card"><img src="imagenes/creador de contenido.jpg" alt="Creación de contenido"><span>Contenido</span></div>'+
-    '<div class="media-card"><img src="imagenes/professionally edit your youtube video.jpg" alt="Edición para YouTube"><span>YouTube</span></div>'+
+   '<img class="set-layer set-sky" src="'+base+'fondos/fondo-cielo.jpg" alt="">'+
+   '<img class="set-layer set-city" src="'+base+'fondos/fondo-ciudad-lejana.png" alt="">'+
+   '<img class="set-layer set-park" src="'+base+'fondos/fondo-parque.png" alt="">'+
+   '<img class="set-layer set-floor" src="'+base+'escenario/escenario-suelo.png" alt="">'+
+   '<div class="set-light"></div>'+
+   '<div class="theatre-title" id="opening-title">Bienvenido a mi <em>estudio creativo</em></div>'+
+   '<img class="studio-set" src="'+base+'estudio/estudio-creativo.png" alt="Escritorio de trabajo creativo">'+
+   '<img class="studio-bear" src="'+base+'personajes/oso-artista-referencia.png" alt="Oso polar artista trabajando">'+
+   '<div class="act-title" id="act-title-one">¿Necesitas editar un <span>video</span>?</div>'+
+   '<div class="client-group" id="parade-one"><img class="client-person" src="'+base+'personajes/cliente-edicion-video.png" alt="Cliente de edición de video"><div class="showcase">'+
+    '<article class="sample-card"><div class="sample-art"></div><b>Edición de video</b><small>Ritmo, cortes y narrativa audiovisual.</small></article>'+
+    '<article class="sample-card"><div class="sample-art"></div><b>Contenido corto</b><small>Formato vertical para redes.</small></article>'+
+    '<article class="sample-card"><div class="sample-art"></div><b>Anuncios UGC</b><small>Piezas promocionales y comerciales.</small></article>'+
+    '<article class="sample-card"><div class="sample-art"></div><b>Videos para YouTube</b><small>Montaje y acabado para tu canal.</small></article>'+
    '</div></div>'+
-   '<div class="act-title" id="act-title-two">Puedo diseñar <span>experiencias digitales</span></div>'+
-   '<div class="parade" id="parade-two"><div class="bear-wrap"><img src="imagenes/oso polar 252.png" alt="Oso polar guía"></div><div class="media-grid">'+
-    '<div class="media-card"><img src="imagenes/asesoria.jpg" alt="Proyecto creativo"><span>Diseño</span></div>'+
-    '<div class="media-card"><img src="imagenes/asesor.jpg" alt="Proyecto visual"><span>Ideas</span></div>'+
-    '<div class="media-card"><img src="imagenes/mitiktok.png" alt="Contenido digital"><span>Digital</span></div>'+
-    '<div class="media-card"><img src="imagenes/muypronto.png" alt="Experimento creativo"><span>Experimentos</span></div>'+
+   '<div class="act-title" id="act-title-two">¿Buscas un <span>diseño gráfico</span>?</div>'+
+   '<div class="client-group" id="parade-two"><img class="client-person" src="'+base+'personajes/cliente-diseno-grafico.png" alt="Cliente de diseño gráfico"><div class="showcase">'+
+    '<article class="sample-card design"><div class="sample-art"></div><b>Diseño gráfico</b><small>Composición visual y piezas gráficas.</small></article>'+
+    '<article class="sample-card design"><div class="sample-art"></div><b>Banners y anuncios</b><small>Creatividades para redes y campañas.</small></article>'+
+    '<article class="sample-card design"><div class="sample-art"></div><b>Logotipos</b><small>Conceptos de identidad visual.</small></article>'+
+    '<article class="sample-card design"><div class="sample-art"></div><b>Ilustración</b><small>Ideas convertidas en imágenes.</small></article>'+
    '</div></div>'+
-   '<div class="credits-scene" id="credits-scene"><img class="credits-bear" src="imagenes/oso polar 252.png" alt="Oso polar"><div class="credits-copy"><div class="eyebrow">FIN DE LA PRESENTACIÓN</div><h2>Gracias por<br>estar aquí.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia Creativa · Ideas que toman forma.</p></div></div>'+
+   '<div class="sample-note">MUESTRAS CONCEPTUALES · PRÓXIMAMENTE SE AÑADIRÁN TRABAJOS REALES</div>'+
+   '<div class="credits-scene" id="credits-scene"><img class="credits-art" src="imagenes/experiencia/creditos/agencia-creativa.jpg" alt="Arte de créditos de Agencia Creativa"><div class="credits-copy"><div class="eyebrow">FIN DE LA PRESENTACIÓN</div><h2>Gracias por<br>estar aquí.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia Creativa · Ideas que toman forma.</p></div></div>'+
    '<div class="next-actions" id="next-actions"><div class="eyebrow">¿QUÉ HACEMOS AHORA?</div><h2>La próxima idea<br>puede ser tuya.</h2><p>Elige cómo quieres continuar.</p><div class="action-buttons"><button type="button" data-open="contact">Contacto ↗</button><button type="button" data-open="prices">Precios</button><button type="button" data-open="guide">Cómo trabajo</button></div></div>'+
-   '<div class="curtain left" id="curtain-left"></div><div class="curtain right" id="curtain-right"></div>'+
+   '<img class="stage-curtains" src="'+base+'escenario/cortinas-escenario.png" alt="">'+
    '<div class="theatre-hint">DESLIZA PARA CONTINUAR · EL ESCENARIO SIGUE TU MOVIMIENTO</div>'+
   '</div></div>';
   track=document.getElementById('scroll-track');stage=document.getElementById('theatre-stage');
   scenes=[];dots=[];
-  document.getElementById('rail').innerHTML=['Inicio','Edición','Diseño','Créditos'].map((v,i)=>'<button type="button" aria-label="'+v+'" data-theatre-dot="'+i+'"></button>').join('');
+  document.getElementById('rail').innerHTML=['Estudio','Edición','Diseño','Créditos'].map((v,i)=>'<button type="button" aria-label="'+v+'" data-theatre-dot="'+i+'"></button>').join('');
   dots=[...document.querySelectorAll('.rail button')];
   dots.forEach((d,i)=>d.addEventListener('click',()=>{
-   const stops=[.02,.25,.62,.94],travel=track.offsetHeight-innerHeight;
+   const stops=[.04,.28,.62,.93],travel=track.offsetHeight-innerHeight;
    window.scrollTo({top:track.offsetTop+travel*stops[i],behavior:'smooth'});
   }));
-  track.style.height='1000vh';
+  track.style.height='900vh';
   updateScroll();
  }
+
  function renderMission(){
   theatre=false;
   exhibition.innerHTML='<div id="scroll-track" class="ia-track"><div class="stage mission-stage" id="mission-stage">'+
    '<div class="pixel-sun"></div><div class="mission-heading">PIXEL QUEST · AGENCIA IA<strong>Una misión: resolver<br>lo imposible.</strong></div>'+
-   '<img class="mission-bear" id="mission-bear" src="imagenes/oso polar 252.png" alt="Oso polar programando">'+
+   '<img class="mission-bear" id="mission-bear" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar programando">'+
    '<div class="pixel-desk"></div><div class="pixel-screen" id="pixel-screen"><div class="screen-top"><span>DEV_TERMINAL</span><span>● ONLINE</span></div><div class="code-lines">const mission = async () => {<br>  buildIdeas();<br>  automateWork();<br>  return "READY";<br>};<br><span style="color:#7bdcff">_</span></div></div>'+
    '<div class="mission-outputs">'+
     '<article class="output-card" data-output="0"><div class="pixel-icon">▣</div><strong>Asistentes IA</strong><small>Agentes que responden y ayudan.</small></article>'+
@@ -326,7 +399,7 @@ body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{backgr
     '<article class="output-card" data-output="3"><div class="pixel-icon">◇</div><strong>Web y herramientas</strong><small>Soluciones digitales a medida.</small></article>'+
    '</div>'+
    '<div class="dialogue-box"><div class="speaker">OSO.EXE · MENSAJE</div><p id="mission-dialogue">Iniciando misión... Desplázate para ver lo que puedo construir.</p></div>'+
-   '<div class="mission-credits" id="mission-credits"><img src="imagenes/oso polar 252.png" alt="Oso polar"><div><div class="eyebrow">MISIÓN COMPLETADA</div><h2>Gracias por<br>jugar.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia IA · Tecnología en movimiento.</p></div></div>'+
+   '<div class="mission-credits" id="mission-credits"><img src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar"><div><div class="eyebrow">MISIÓN COMPLETADA</div><h2>Gracias por<br>jugar.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia IA · Tecnología en movimiento.</p></div></div>'+
    '<div class="next-actions mission-actions" id="mission-actions"><div class="eyebrow">NUEVA MISIÓN DISPONIBLE</div><h2>¿Qué construimos<br>ahora?</h2><p>Elige tu siguiente paso.</p><div class="action-buttons"><button type="button" data-open="contact">Contacto ↗</button><button type="button" data-open="prices">Precios</button><button type="button" data-open="guide">Cómo trabajo</button></div></div>'+
    '<div class="theatre-hint">SCROLL = PROGRESO DE MISIÓN</div>'+
   '</div></div>';
@@ -363,6 +436,7 @@ body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{backgr
  }
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+
  function updateTheatre(){
   if(!track||!stage)return;
   const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
@@ -370,50 +444,42 @@ body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{backgr
   const opening=document.getElementById('opening-title');
   const title1=document.getElementById('act-title-one'),title2=document.getElementById('act-title-two');
   const parade1=document.getElementById('parade-one'),parade2=document.getElementById('parade-two');
-  const left=document.getElementById('curtain-left'),right=document.getElementById('curtain-right');
   const credits=document.getElementById('credits-scene');
-  const creditsBear=credits.querySelector('.credits-bear'),creditsCopy=credits.querySelector('.credits-copy');
-  const openA=smooth(.035,.14,p)*(1-smooth(.43,.51,p));
-  const openB=smooth(.515,.60,p)*(1-smooth(.82,.90,p));
-  const curtainOpen=Math.max(openA,openB);
-  left.style.transform='translate3d('+(-curtainOpen*102)+'%,0,0)';
-  right.style.transform='translate3d('+(curtainOpen*102)+'%,0,0)';
-  const introIn=smooth(.005,.075,p)*(1-smooth(.13,.19,p));
-  opening.style.opacity=introIn;
-  opening.style.transform='translate3d(0,'+(-120+120*smooth(.005,.075,p))+'px,0)';
-  function setTitle(el,start,finish){
-   const enter=smooth(start,start+.075,p),leave=1-smooth(finish-.055,finish,p);
+  const note=document.querySelector('.sample-note');
+  const openA=smooth(.025,.10,p)*(1-smooth(.43,.49,p));
+  const openB=smooth(.49,.56,p)*(1-smooth(.82,.88,p));
+  opening.style.opacity=smooth(.005,.07,p)*(1-smooth(.15,.20,p));
+  opening.style.transform='translate3d(0,'+(-80+80*smooth(.005,.07,p))+'px,0)';
+  function setTitle(el,start,end){
+   const enter=smooth(start,start+.065,p),leave=1-smooth(end-.05,end,p);
    el.style.opacity=enter*leave;
-   el.style.transform='translate3d(0,'+(-115+115*enter)+'px,0)';
+   el.style.transform='translate3d(0,'+(-90+90*enter)+'px,0)';
   }
-  setTitle(title1,.145,.455);
-  setTitle(title2,.535,.845);
-  function paradeX(el,start,holdEnd,exitEnd){
-   let x,opacity;
-   if(p<start)x=112;
-   else if(p<start+.09)x=112+(4-112)*smooth(start,start+.09,p);
-   else if(p<holdEnd)x=4;
-   else if(p<exitEnd)x=4+(-145-4)*smooth(holdEnd,exitEnd,p);
-   else x=-145;
-   opacity=p<start+.02?0:(p>exitEnd-.025?1-smooth(exitEnd-.025,exitEnd,p):1);
-   el.style.opacity=opacity;
-   el.style.transform='translate3d('+x+'vw,-50%,0)';
+  setTitle(title1,.16,.43);
+  setTitle(title2,.51,.80);
+  function moveClient(el,start,hold,end){
+   const enter=smooth(start,start+.09,p);
+   const exit=smooth(hold,end,p);
+   const x=112-(108*enter)-(exit*150);
+   const turn=exit*180;
+   el.style.opacity=p<start+.015?0:(p>end-.035?1-smooth(end-.035,end,p):1);
+   el.style.transform='translate3d('+x+'vw,-50%,0) rotateY('+turn+'deg)';
   }
-  paradeX(parade1,.225,.355,.465);
-  paradeX(parade2,.615,.735,.855);
-  const creditsIn=smooth(.895,.945,p)*(1-smooth(.955,.98,p));
+  moveClient(parade1,.205,.355,.455);
+  moveClient(parade2,.565,.715,.815);
+  const creditsIn=smooth(.87,.925,p)*(1-smooth(.955,.985,p));
   credits.style.opacity=creditsIn;
-  credits.style.transform='translate3d(0,'+((1-creditsIn)*55)+'px,0)';
-  creditsBear.style.transform='translate3d('+(100*(1-creditsIn))+'px,'+(35*(1-creditsIn))+'px,0)';
-  creditsCopy.style.transform='translate3d(0,'+(45*(1-creditsIn))+'px,0)';
+  credits.style.transform='translate3d(0,'+((1-creditsIn)*42)+'px,0)';
   const actions=document.getElementById('next-actions');
   const actionsIn=smooth(.96,.995,p);
   actions.style.opacity=actionsIn;
-  actions.style.transform='translate3d(0,'+((1-actionsIn)*45)+'px,0)';
+  actions.style.transform='translate3d(0,'+((1-actionsIn)*40)+'px,0)';
+  if(note)note.style.opacity=1-smooth(.84,.90,p);
   document.getElementById('progress').style.width=(p*100)+'%';
-  const active=p<.20?0:p<.51?1:p<.90?2:3;
+  const active=p<.15?0:p<.49?1:p<.87?2:3;
   dots.forEach((d,i)=>d.classList.toggle('active',i===active));
  }
+
  function updateMission(){
   if(!track||!stage)return;
   const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
