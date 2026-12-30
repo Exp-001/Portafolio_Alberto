@@ -1,542 +1,126 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agencia Creativa | Alberto Aleman Valdez</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111018">
+<title>Agencia Creativa | Demo interactiva</title>
 <style>
-:root{--a:#ff792f;--bg:#08090d;--vh:100svh}
+:root{--ink:#17151d;--paper:#f5ead7;--orange:#ff792f;--muted:#bcb4aa}
 *{box-sizing:border-box}
-html{scroll-behavior:auto;background:var(--bg)}
-body{margin:0;background:var(--bg);color:#f7f7f8;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
-button,a{font:inherit;color:inherit}button{cursor:pointer}
-#experience{opacity:0;visibility:hidden;transition:opacity .8s}
-#experience.ready{opacity:1;visibility:visible}
-.progress{position:fixed;z-index:25;top:0;left:0;width:100%;height:2px;background:#ffffff18}
-.progress i{display:block;height:100%;width:0;background:var(--a);will-change:width}
-.nav{position:fixed;z-index:20;top:0;left:0;right:0;padding:20px 5vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#08090ded,transparent);font-size:10px;letter-spacing:.18em;pointer-events:none}
-.nav>*{pointer-events:auto}.nav b{font-size:11px}
-.nav button{background:#11131b;border:1px solid #ffffff55;border-radius:30px;padding:10px 14px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-.rail{position:fixed;z-index:18;right:3vw;top:50%;transform:translateY(-50%);display:grid;gap:14px}
-.rail button{width:8px;height:8px;padding:0;border:1px solid #ffffff99;border-radius:50%;background:transparent;transition:.25s}
-.rail button.active{background:var(--a);border-color:var(--a);transform:scale(1.5)}
-#scroll-track{position:relative;height:600vh}
-.stage{position:sticky;top:0;width:100%;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:#08090d;perspective:1200px}
-.stage:before{content:"";position:absolute;inset:-15%;z-index:-3;background:radial-gradient(ellipse at 72% 46%,color-mix(in srgb,var(--a) 22%,transparent),transparent 48%),linear-gradient(115deg,#090a0f,#12141d 60%,#08090d);will-change:transform}
-.stage:after{content:"";position:absolute;inset:-20%;z-index:-2;opacity:.11;background-image:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:65px 65px;mask-image:linear-gradient(90deg,transparent,#000,transparent);will-change:transform}
-.scene{position:absolute;inset:0;display:flex;align-items:center;padding:100px 9vw 70px;opacity:0;visibility:hidden;will-change:opacity,transform;transform-style:preserve-3d}
-.scene .inner{width:100%;max-width:1250px;margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:5vw}
-.copy{max-width:560px;position:relative;z-index:3;will-change:transform,opacity}
-.tag{font-size:10px;letter-spacing:.25em;color:var(--a);text-transform:uppercase;margin:0 0 22px}
-.scene h1,.scene h2{font-size:clamp(46px,6.5vw,86px);line-height:.92;letter-spacing:-.075em;margin:0 0 24px}
-.copy>p:not(.tag){font-size:clamp(14px,1.25vw,17px);line-height:1.8;color:#bfc1ca;max-width:490px}
-.hint{font-size:9px;letter-spacing:.2em;color:#ffffff70;margin-top:35px}
-.visual{position:relative;min-height:480px;display:grid;place-items:center;perspective:900px;will-change:transform}
-.glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--a);filter:blur(110px);opacity:.18}
-.visual>img{position:relative;z-index:2;max-width:100%;max-height:65vh;object-fit:contain;filter:drop-shadow(0 25px 40px #0009);will-change:transform}
-.word{position:absolute;z-index:1;font-size:clamp(90px,16vw,210px);font-weight:900;letter-spacing:-.1em;color:#ffffff09;transform:rotate(-9deg);white-space:nowrap}
-.panel{position:absolute;z-index:4;right:0;bottom:7%;width:min(260px,55%);padding:18px;background:#10131bdf;border:1px solid #ffffff35;backdrop-filter:blur(12px);transform:rotateY(-9deg)}
-.panel header{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.13em;color:#bdc2cf}
-.bar{height:5px;background:#ffffff18;margin-top:14px;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}
-.metrics{display:flex;gap:7px;margin-top:15px}.metrics i{height:38px;flex:1;background:linear-gradient(var(--a)33,#171a22);border:1px solid #ffffff16}
-.scene.gallery{display:block;padding-top:125px}
-.scene.gallery .inner{display:block;max-width:1250px}
-.scene.gallery .copy{max-width:850px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:38px;will-change:transform}
-.card{min-height:190px;padding:20px;border:1px solid #ffffff28;background:linear-gradient(145deg,#ffffff12,#ffffff04);display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(8px)}
-.card span{font-size:9px;letter-spacing:.17em;color:var(--a)}.card b{font-size:clamp(17px,2vw,25px)}.card small{font-size:10px;line-height:1.6;color:#b7bac4}
-.scene.end{background:var(--a);color:#08090d;text-align:center}
-.scene.end:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#ffffff55,transparent 45%),var(--a);z-index:-1}
-.scene.end .inner{display:block}.scene.end .copy{max-width:900px;margin:auto}
-.scene.end .tag{color:#17191d}.scene.end h2{font-size:clamp(52px,9vw,110px)}
-.scene.end .copy>p:not(.tag){color:#17191d;margin:0 auto 25px}
-.cta{display:inline-block;margin-top:15px;padding:15px 22px;border-radius:30px;background:#08090d;color:white;font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
-.scene.gallery .tag,.scene.end .tag{transition:color .2s}
-body[data-world=ia]{--a:#42caff}
-body[data-world=ia] .scene.end{background:#123345;color:#f5fbff}
-body[data-world=ia] .scene.end:before{background:radial-gradient(circle at 50% 40%,#42caff66,transparent 45%),#123345}
-body[data-world=ia] .scene.end .tag{color:#42caff}
-body[data-world=ia] .scene.end .copy>p:not(.tag){color:#d1edf7}
-footer{position:relative;padding:22px 6vw;border-top:1px solid #ffffff22;color:#ffffff78;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:20px;background:#08090d}
-
-/* ESCENARIO TEATRAL · AGENCIA CREATIVA */
-.theatre-track{height:900vh!important}
-.theatre-stage{background:#050405;isolation:isolate}
-.theatre-stage:before{inset:-10%;background:radial-gradient(ellipse at 50% 54%,#4b251b 0%,#1a0d0c 38%,#050405 76%);opacity:.9}
-.theatre-stage:after{opacity:.055}
-.stage-floor{position:absolute;z-index:0;left:0;right:0;bottom:-2%;height:28%;background:linear-gradient(180deg,transparent,#170c0a 55%,#050405);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
-.stage-light{position:absolute;z-index:0;inset:-12% 15% 8%;background:radial-gradient(ellipse at 50% 42%,#ffbd7840,transparent 58%);filter:blur(18px);pointer-events:none}
-.theatre-title{position:absolute;z-index:3;top:15%;left:5%;right:5%;text-align:center;font-size:clamp(36px,6.5vw,88px);font-weight:800;line-height:.95;letter-spacing:-.065em;text-wrap:balance;opacity:0;transform:translate3d(0,-120px,0);will-change:transform,opacity;text-shadow:0 8px 35px #000}
-.theatre-title em{font-style:normal;color:#ff9a59}
-.act-title{position:absolute;z-index:4;top:12%;left:5%;right:5%;text-align:center;font-size:clamp(34px,5.4vw,72px);font-weight:850;letter-spacing:-.06em;line-height:1.02;opacity:0;transform:translate3d(0,-115px,0);will-change:transform,opacity;text-shadow:0 8px 35px #000}
-.act-title span{color:#ff9a59}
-.parade{position:absolute;z-index:3;left:50%;top:51%;display:flex;align-items:center;gap:clamp(12px,3vw,42px);width:max-content;max-width:94vw;will-change:transform,opacity}
-.bear-wrap{width:clamp(180px,22vw,310px);height:clamp(220px,35vw,410px);display:grid;place-items:center;flex:none}
-.bear-wrap img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 28px #000b)}
-.media-grid{display:grid;grid-template-columns:repeat(2,clamp(105px,12vw,168px));gap:12px;transform:perspective(900px) rotateY(-8deg)}
-.media-card{position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid #ffb47c88;background:#17110f;box-shadow:0 14px 38px #0009}
-.media-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-.media-card span{position:absolute;left:0;right:0;bottom:0;padding:7px 9px;background:linear-gradient(transparent,#080606e8);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-.curtain{position:absolute;z-index:8;top:-2%;bottom:-2%;width:53%;pointer-events:none;will-change:transform;background-color:#451016;background-image:repeating-linear-gradient(90deg,#26070c 0,#6b1821 9%,#3c0c13 17%,#741d26 25%,#310910 34%);box-shadow:inset -22px 0 35px #12040788,inset 12px 0 25px #b43d4633,0 0 55px #000}
-.curtain.left{left:0;clip-path:polygon(0 0,100% 0,91% 100%,0 100%);transform:translateX(0)}
-.curtain.right{right:0;clip-path:polygon(0 0,100% 0,100% 100%,9% 100%);transform:translateX(0)}
-.curtain:after{content:"";position:absolute;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#d39b4b,#6f3b1b,#e3b76d);opacity:.8}
-.curtain.left:after{right:2%}.curtain.right:after{left:2%}
-.credits-scene{position:absolute;z-index:9;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,70px);padding:8vw;opacity:0;will-change:opacity,transform}
-.credits-bear{width:clamp(180px,24vw,330px);height:clamp(230px,38vw,440px);object-fit:contain;filter:drop-shadow(0 22px 30px #000b);transform:translate3d(100px,35px,0)}
-.credits-copy{max-width:650px;text-align:left;transform:translate3d(0,45px,0)}
-.credits-copy .eyebrow{font-size:10px;letter-spacing:.28em;color:#ff9a59;text-transform:uppercase}
-.credits-copy h2{font-size:clamp(42px,7vw,90px);line-height:.9;letter-spacing:-.075em;margin:16px 0}
-.credits-copy p{font-size:clamp(13px,1.3vw,17px);line-height:1.7;color:#d1c4bf}
-.credits-copy strong{color:#fff}
-.theatre-hint{position:absolute;z-index:12;bottom:24px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.2em;color:#ffffff70;pointer-events:none}
-body[data-world=creative] .nav{background:linear-gradient(#050405dd,transparent)}
-@media(max-width:780px){
- .theatre-stage{min-height:560px}
- .theatre-title{top:16%;font-size:clamp(36px,10vw,58px)}
- .act-title{top:11%;font-size:clamp(32px,8.5vw,52px)}
- .parade{top:55%;gap:8px;max-width:98vw}
- .bear-wrap{width:34vw;height:42vh;max-height:310px}
- .media-grid{grid-template-columns:repeat(2,minmax(72px,22vw));gap:7px}
- .media-card span{font-size:7px;padding:5px}
- .credits-scene{flex-direction:column;gap:0;padding:12vw 8vw 18vw;text-align:center}
- .credits-bear{width:42vw;height:34vh;max-height:250px;transform:translate3d(0,35px,0)}
- .credits-copy{text-align:center}
- .credits-copy h2{font-size:clamp(40px,10vw,64px)}
- .theatre-hint{bottom:12px;font-size:8px}
- .curtain{width:56%}
+html{scroll-behavior:smooth;background:#111018}
+body{margin:0;background:#111018;color:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+.experience{height:700vh;position:relative}
+.stage{height:100svh;min-height:560px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:linear-gradient(#a9c9d2 0%,#d9c7a8 70%,#8a6248 100%)}
+.layer{position:absolute;inset:0;pointer-events:none}
+.sky{z-index:-6;background:url('imagenes/experiencia/agencia-creativa/fondos/fondo-cielo.jpg') center/cover no-repeat}
+.city{z-index:-5;background:url('imagenes/experiencia/agencia-creativa/fondos/fondo-ciudad-lejana.png') center bottom/cover no-repeat}
+.park{z-index:-4;background:url('imagenes/experiencia/agencia-creativa/fondos/fondo-parque.png') center bottom/cover no-repeat}
+.stage-wash{z-index:-3;background:linear-gradient(180deg,rgba(18,17,25,.08),rgba(18,17,25,.25) 65%,rgba(18,17,25,.65))}
+.floor{position:absolute;z-index:1;left:0;right:0;bottom:-1px;width:100%;height:31%;object-fit:cover;object-position:center bottom}
+.curtains{position:absolute;z-index:8;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.audience{position:absolute;z-index:9;bottom:0;left:0;width:100%;height:17%;object-fit:cover;object-position:center bottom;pointer-events:none;opacity:.92}
+.studio{position:absolute;z-index:2;left:50%;bottom:9%;width:min(76vw,1000px);height:58%;object-fit:contain;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 18px 18px #16111b55)}
+.character{position:absolute;z-index:5;bottom:12%;height:min(66vh,650px);width:auto;max-width:36vw;object-fit:contain;filter:drop-shadow(0 15px 10px #16111b55);will-change:transform,opacity}
+.bear{left:10%;height:min(61vh,590px);z-index:6}
+.client{right:13%;height:min(58vh,560px);opacity:0;transform:translateX(45vw);z-index:5}
+.client.second{right:13%}
+.copy{position:absolute;z-index:12;top:10%;left:8%;width:min(510px,48vw);text-shadow:0 3px 18px #17121ccc;opacity:0;transform:translateY(24px);will-change:transform,opacity}
+.eyebrow{font-size:clamp(10px,1vw,13px);letter-spacing:.24em;text-transform:uppercase;color:#ffe0c7;font-weight:800}
+h1,h2,p{margin:0}
+.copy h1,.copy h2{font-family:Georgia,serif;font-weight:700;line-height:.98;letter-spacing:-.035em;font-size:clamp(38px,6vw,82px);margin:12px 0}
+.copy p{font-size:clamp(14px,1.4vw,18px);line-height:1.5;max-width:42ch;color:#fff4e8}
+.copy .tag{display:inline-block;margin-top:18px;padding:9px 13px;border:1px solid #fff8;border-radius:3px;background:#17151d99;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.panel{position:absolute;z-index:7;right:6%;top:15%;width:min(340px,31vw);padding:22px;background:#17151de8;border:1px solid #f5ead755;box-shadow:0 18px 55px #17151d55;opacity:0;transform:translateY(25px);border-radius:4px}
+.panel small{color:#ffb17f;text-transform:uppercase;letter-spacing:.18em;font-weight:800}
+.panel h3{font:700 clamp(22px,2.5vw,32px)/1.05 Georgia,serif;margin:9px 0}
+.panel p{color:#ded4c8;font-size:14px;line-height:1.45}
+.sample{margin-top:15px;min-height:88px;border:1px dashed #ffb17f88;display:grid;place-items:center;text-align:center;padding:12px;color:#ffe0c7;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:repeating-linear-gradient(135deg,#ffffff08 0 8px,transparent 8px 16px)}
+.progress{position:absolute;z-index:20;left:0;top:0;height:4px;width:100%;background:#ffffff25}
+.progress i{display:block;width:0;height:100%;background:var(--orange)}
+.brand{position:absolute;z-index:20;top:22px;left:28px;font-size:11px;letter-spacing:.2em;font-weight:900;color:#fff;text-shadow:0 2px 8px #0009}
+.scroll-note{position:absolute;z-index:20;bottom:24px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000;white-space:nowrap;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translate(-50%,7px)}}
+.credits{position:absolute;z-index:15;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:linear-gradient(90deg,#14121bdc,#14121b8c);opacity:0;pointer-events:none}
+.credits .eyebrow{color:#ffb17f}
+.credits h2{font:700 clamp(42px,7vw,92px)/.95 Georgia,serif;margin:15px 0}
+.credits p{font-size:clamp(13px,1.5vw,18px);color:#f2e8dc;line-height:1.6}
+.credits .contact{margin-top:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffb17f;font-size:12px}
+@media(max-width:700px){
+ .stage{min-height:520px}
+ .copy{top:11%;left:7%;width:86%}
+ .copy h1,.copy h2{font-size:clamp(36px,11vw,58px)}
+ .character{height:42vh;max-width:48vw;bottom:13%}
+ .bear{left:2%;height:42vh}
+ .client{right:2%;height:42vh}
+ .panel{top:auto;bottom:22%;right:5%;width:48%;padding:13px}
+ .panel p{font-size:12px}
+ .sample{min-height:54px;font-size:9px}
+ .studio{width:100%;height:45%;bottom:12%}
+ .floor{height:25%}
+ .audience{height:12%}
+ .brand{left:15px;top:15px}
 }
-
-@media(max-width:780px){
- .nav{padding:16px 6vw}.stage{min-height:560px}
- .scene{padding:95px 8vw 55px}.scene .inner{grid-template-columns:1fr;gap:0}
- .scene h1,.scene h2{font-size:clamp(43px,11vw,66px)}
- .copy>p:not(.tag){font-size:13px;line-height:1.65}
- .hint{margin-top:18px}.visual{min-height:260px;max-height:35vh}
- .visual>img{max-height:34vh;max-width:94%}.panel{right:-3%;bottom:0;width:48%;padding:12px}
- .word{font-size:27vw}.scene.gallery{padding-top:100px}.cards{grid-template-columns:1fr;gap:8px;margin-top:20px}
- .card{min-height:82px;padding:12px}.card small{display:none}
- .rail{right:13px;gap:11px}.rail button{width:7px;height:7px}
- .scene.end{padding-top:120px}footer{display:block;line-height:2.2;padding:22px 8vw}
-}
-@media(max-height:700px) and (min-width:781px){.visual{min-height:360px}.visual>img{max-height:54vh}.scene{padding-top:80px;padding-bottom:40px}.scene h1,.scene h2{font-size:clamp(42px,5.5vw,70px)}}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-
-/* CIERRE Y CENTRO DE ACCIONES */
-.next-actions{position:absolute;z-index:9;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7vw;text-align:center;opacity:0;transform:translate3d(0,45px,0);will-change:opacity,transform;background:radial-gradient(ellipse at 50% 45%,#2c1712,#080607 70%)}
-.next-actions .eyebrow{font-size:10px;letter-spacing:.28em;color:#ff9a59}
-.next-actions h2{font-size:clamp(36px,6vw,76px);line-height:.95;letter-spacing:-.065em;margin:18px 0 12px}
-.next-actions>p{max-width:570px;color:#c9bbb5;line-height:1.7;font-size:14px}
-.action-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
-.action-buttons button{min-width:155px;padding:16px 20px;border:1px solid #ff9a59;background:#170c0b;color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;transition:transform .2s,background .2s}
-.action-buttons button:hover{transform:translateY(-4px);background:#4a2018}
-.action-modal{position:fixed;z-index:60;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#030305eF;backdrop-filter:blur(12px)}
-.action-modal.active{display:flex}
-.modal-shell{position:relative;width:min(720px,100%);max-height:min(86vh,850px);overflow:auto;padding:clamp(24px,5vw,48px);background:#101116;border:1px solid #ffffff30;box-shadow:0 25px 90px #000b}
-.modal-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border:1px solid #ffffff55;background:#171920;font-size:22px}
-.modal-panel{display:none}.modal-panel.active{display:block}
-.modal-panel .eyebrow{font-size:9px;letter-spacing:.22em;color:var(--a);text-transform:uppercase}
-.modal-panel h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.06em;line-height:1;margin:12px 0}
-.modal-panel>p{color:#bfc1ca;line-height:1.7;font-size:13px}
-.modal-form{display:grid;gap:14px;margin-top:22px}
-.modal-form label{display:grid;gap:7px;color:#d9dbe2;font-size:11px;letter-spacing:.06em}
-.modal-form input,.modal-form select,.modal-form textarea{width:100%;padding:13px 14px;border:1px solid #ffffff30;background:#080a10;color:#fff;border-radius:0;font:inherit;font-size:13px}
-.modal-form textarea{min-height:100px;resize:vertical}
-.modal-form button,.modal-primary{padding:14px 18px;border:0;background:var(--a);color:#090a0d;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.form-result{display:none;margin-top:16px;padding:14px;border:1px solid #ffffff2d;background:#080a10;color:#dce0e9;font-size:12px;line-height:1.7;white-space:pre-wrap}
-.form-result.active{display:block}
-.guide-list{display:grid;gap:12px;margin-top:24px}
-.guide-step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:15px;border:1px solid #ffffff20;background:#ffffff08}
-.guide-step b{color:var(--a);font-size:13px}.guide-step strong{display:block;font-size:13px;margin-bottom:5px}.guide-step p{margin:0;color:#bfc1ca;font-size:12px;line-height:1.6}
-.price-note{font-size:11px;color:#aeb2bd;line-height:1.6;margin-top:12px}
-body[data-world=ia] .next-actions{background:radial-gradient(ellipse at 50% 45%,#0d314b,#050b16 70%)}
-body[data-world=ia] .next-actions .eyebrow{color:#65d9ff}
-body[data-world=ia] .action-buttons button{border-color:#42caff;background:#081a2b}
-body[data-world=ia] .action-buttons button:hover{background:#123c56}
-body[data-world=ia] .modal-panel .eyebrow{color:#42caff}
-body[data-world=ia] .modal-form button,body[data-world=ia] .modal-primary{background:#42caff}
-.ia-track{height:1000vh!important}
-.mission-stage{background:#07101e;color:#e7f7ff;font-family:ui-monospace,Consolas,monospace;image-rendering:pixelated}
-.mission-stage:before{inset:0;background:linear-gradient(180deg,#071326,#102c46 55%,#07101e)}
-.mission-stage:after{opacity:.16;background-image:linear-gradient(#7bdcff18 1px,transparent 1px),linear-gradient(90deg,#7bdcff18 1px,transparent 1px);background-size:24px 24px;mask-image:none}
-.pixel-sun{position:absolute;right:13%;top:13%;width:clamp(70px,11vw,150px);aspect-ratio:1;background:#f7cf76;box-shadow:0 0 0 12px #f7cf7618,0 0 55px #f7cf7640;clip-path:polygon(25% 0,75% 0,75% 12%,88% 12%,88% 25%,100% 25%,100% 75%,88% 75%,88% 88%,75% 88%,75% 100%,25% 100%,25% 88%,12% 88%,12% 75%,0 75%,0 25%,12% 25%,12% 12%,25% 12%)}
-.mission-heading{position:absolute;top:8%;left:7%;z-index:3;font-size:clamp(12px,1.3vw,17px);letter-spacing:.15em;color:#7ce0ff}
-.mission-heading strong{display:block;margin-top:10px;font-size:clamp(27px,4.8vw,58px);line-height:1.05;letter-spacing:-.05em;color:#fff}
-.mission-bear{position:absolute;z-index:3;left:5%;bottom:19%;width:clamp(175px,22vw,300px);height:clamp(210px,37vh,370px);object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(8px 10px 0 #020813);will-change:transform}
-.pixel-desk{position:absolute;z-index:4;left:19%;bottom:18%;width:clamp(240px,33vw,430px);height:clamp(105px,17vh,160px);background:#653e2b;border:7px solid #2c1d20;box-shadow:inset 0 8px #a46a43,0 15px 0 #07101e}
-.pixel-desk:before{content:"";position:absolute;left:14%;right:14%;top:-90%;height:90%;border:8px solid #26384a;background:#07101b;box-shadow:inset 0 0 0 4px #65c7ed}
-.pixel-desk:after{content:"";position:absolute;left:42%;bottom:-65%;width:17%;height:65%;background:#382b2a}
-.pixel-screen{position:absolute;z-index:5;left:26%;bottom:36%;width:clamp(155px,20vw,260px);height:clamp(90px,15vh,135px);padding:10px;background:#07101b;border:5px solid #3e6477;box-shadow:inset 0 0 0 2px #1b394a;color:#77f2ba;font-size:clamp(7px,.75vw,10px);line-height:1.5;overflow:hidden;will-change:transform}
-.pixel-screen .screen-top{display:flex;justify-content:space-between;color:#7bdcff;border-bottom:1px solid #315166;padding-bottom:5px;margin-bottom:5px}
-.code-lines{color:#86e6b8;white-space:pre;overflow:hidden}
-.mission-outputs{position:absolute;z-index:5;right:5%;top:25%;width:min(39vw,520px);display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.output-card{min-height:clamp(95px,15vh,155px);padding:15px;border:4px solid #5a9cb7;background:#102b42;box-shadow:6px 6px 0 #020914;opacity:0;transform:translate3d(90px,20px,0);will-change:opacity,transform}
-.output-card .pixel-icon{font-size:26px;color:#8deaff}.output-card strong{display:block;font-size:clamp(10px,1.1vw,14px);margin:7px 0}.output-card small{font-size:9px;color:#b7d4e4;line-height:1.5}
-.dialogue-box{position:absolute;z-index:8;left:5%;right:5%;bottom:4%;min-height:90px;padding:16px 20px;border:4px solid #d7f5ff;background:#07101e;box-shadow:0 0 0 5px #1b3e5b,8px 8px 0 #020914;display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center}
-.dialogue-box .speaker{color:#7ce0ff;font-size:10px;letter-spacing:.15em}
-.dialogue-box p{margin:0;font-size:clamp(12px,1.4vw,17px);line-height:1.5;color:#fff}
-.dialogue-box p:after{content:" ▌";color:#7ce0ff;animation:pixelBlink 1s steps(2,end) infinite}
-@keyframes pixelBlink{50%{opacity:0}}
-.mission-credits{position:absolute;z-index:6;inset:0;display:flex;align-items:center;justify-content:center;gap:4vw;padding:8vw;background:#06101e;opacity:0;transform:translateY(35px);will-change:opacity,transform}
-.mission-credits img{width:clamp(160px,22vw,280px);height:clamp(210px,36vh,350px);object-fit:contain;image-rendering:pixelated;filter:drop-shadow(8px 8px 0 #020914)}
-.mission-credits h2{font-size:clamp(34px,6vw,76px);line-height:.95;letter-spacing:-.07em;margin:12px 0}
-.mission-credits p{font-size:12px;color:#b6d5e7;line-height:1.7}
-.mission-credits strong{color:#7ce0ff}
-.mission-actions{background:radial-gradient(ellipse at 50% 45%,#0d314b,#050b16 70%)}
-.mission-actions .eyebrow{color:#65d9ff}
-.mission-actions .action-buttons button{border-color:#42caff;background:#081a2b}
-.mission-actions .action-buttons button:hover{background:#123c56}
-@media(max-width:780px){
- .next-actions{padding:12vw 7vw}
- .action-buttons{width:100%;display:grid;grid-template-columns:1fr;max-width:320px}
- .action-buttons button{width:100%}
- .modal-shell{padding:55px 22px 25px}
- .mission-heading{top:9%;left:6%}
- .mission-heading strong{font-size:clamp(25px,7vw,42px);max-width:80vw}
- .pixel-sun{right:8%;top:20%;width:55px}
- .mission-bear{left:1%;bottom:24%;width:39vw;height:28vh}
- .pixel-desk{left:20%;bottom:24%;width:42vw;height:95px}
- .pixel-screen{left:27%;bottom:43%;width:30vw;height:85px;padding:6px;font-size:6px}
- .mission-outputs{right:4%;top:36%;width:48vw;gap:7px}
- .output-card{min-height:90px;padding:8px;border-width:3px;box-shadow:4px 4px 0 #020914}
- .output-card .pixel-icon{font-size:18px}.output-card strong{font-size:9px;margin:4px 0}.output-card small{font-size:7px}
- .dialogue-box{left:5%;right:5%;bottom:4%;min-height:78px;padding:10px;grid-template-columns:1fr;gap:5px}
- .dialogue-box .speaker{font-size:8px}.dialogue-box p{font-size:11px}
- .mission-credits{flex-direction:column;gap:0;text-align:center;padding:10vw}
- .mission-credits img{height:28vh;width:42vw}
- .mission-credits h2{font-size:clamp(35px,10vw,58px)}
-}
-
-
-/* EXPERIENCIA TEATRAL CON RECURSOS REALES */
-.theatre-stage{background:#111!important}
-.theatre-stage:before,.theatre-stage:after{display:none}
-.theatre-stage .set-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.set-sky{z-index:0;object-fit:cover}
-.set-city{z-index:1;object-fit:cover;object-position:center bottom}
-.set-park{z-index:2;object-fit:cover;object-position:center bottom}
-.set-floor{z-index:3;object-fit:contain;object-position:center bottom}
-.set-light{position:absolute;z-index:4;inset:0;background:linear-gradient(180deg,#17202a20 0%,transparent 40%,#170c0a35 100%);pointer-events:none}
-.theatre-title,.act-title{z-index:7;text-shadow:0 3px 18px #24140fbb}
-.theatre-title{top:9%;font-size:clamp(34px,5.4vw,76px)}
-.act-title{top:9%;font-size:clamp(31px,4.6vw,64px)}
-.studio-set{position:absolute;z-index:5;left:50%;bottom:7%;transform:translateX(-50%);width:min(72vw,1040px);height:52vh;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 16px 20px #24140f55);pointer-events:none}
-.studio-bear{position:absolute;z-index:6;left:31%;bottom:20%;width:clamp(130px,17vw,245px);height:38vh;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px #24140f55);pointer-events:none}
-.client-group{position:absolute;z-index:7;top:54%;left:50%;display:flex;align-items:center;gap:clamp(12px,2vw,28px);width:max-content;max-width:94vw;will-change:transform,opacity}
-.client-person{height:clamp(220px,38vh,390px);width:auto;max-width:24vw;object-fit:contain;filter:drop-shadow(0 12px 15px #21140f66);flex:none}
-.showcase{display:grid;grid-template-columns:repeat(2,clamp(110px,13vw,175px));gap:10px;max-width:360px}
-.sample-card{position:relative;min-height:110px;padding:12px;background:#f3e8d4;color:#28231f;border:1px solid #fff8;box-shadow:5px 7px 0 #34221c55;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.sample-card b{font-size:11px;letter-spacing:.05em}
-.sample-card small{font-size:8px;line-height:1.4;color:#64584d}
-.sample-card .sample-art{height:48px;margin-bottom:8px;background:linear-gradient(135deg,#f0a15d,#5c7180 55%,#263c48);position:relative;overflow:hidden}
-.sample-card .sample-art:after{content:"";position:absolute;inset:55% 0 0;background:repeating-linear-gradient(90deg,#fff9 0 3px,transparent 3px 7px)}
-.sample-card.design .sample-art{background:linear-gradient(135deg,#e9a56b,#b65b48 48%,#324c54)}
-.sample-card.design .sample-art:after{inset:10px 12px 10px 55%;background:#f8e9ce;transform:rotate(8deg);box-shadow:-35px 12px 0 -4px #fff8}
-.sample-note{position:absolute;z-index:9;left:50%;bottom:3%;transform:translateX(-50%);padding:7px 12px;background:#1d1714d9;color:#fff;font-size:8px;letter-spacing:.1em;text-align:center;white-space:nowrap;border:1px solid #fff4}
-.stage-curtains{position:absolute;z-index:10;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
-.credits-scene{z-index:11;gap:4vw}
-.credits-art{width:clamp(120px,20vw,260px);max-height:45vh;object-fit:contain;filter:drop-shadow(0 12px 22px #0007)}
-.credits-bear{display:none}
-.credits-copy{max-width:560px}
-.theatre-hint{z-index:13;color:#fff;text-shadow:0 2px 8px #000}
-.curtain{display:none}
-body[data-world=ia] .mission-stage{background-image:linear-gradient(#071326aa,#071326aa),url('imagenes/experiencia/agencia-ia/fondo-agencia-ia.jpg');background-size:cover;background-position:center}
-@media(max-width:780px){
- .theatre-stage{min-height:520px}
- .set-sky{object-fit:cover}
- .set-city{object-fit:cover;object-position:center bottom}
- .set-park{object-fit:cover;object-position:center bottom}
- .set-floor{height:34%;object-fit:fill}
- .studio-set{width:108vw;height:39vh;bottom:9%}
- .studio-bear{left:17%;bottom:21%;width:31vw;height:30vh}
- .client-group{top:51%;left:50%;gap:6px;flex-direction:row}
- .client-person{height:31vh;max-width:31vw}
- .showcase{grid-template-columns:repeat(2,minmax(78px,25vw));gap:6px}
- .sample-card{min-height:82px;padding:7px;box-shadow:3px 4px 0 #34221c55}
- .sample-card .sample-art{height:31px;margin-bottom:4px}
- .sample-card b{font-size:8px}.sample-card small{font-size:6px}
- .sample-note{bottom:2%;font-size:6px;max-width:90%;white-space:normal}
- .theatre-title{top:8%;font-size:clamp(29px,8vw,44px)}
- .act-title{top:8%;font-size:clamp(27px,7vw,42px)}
- .credits-scene{flex-direction:column;gap:8px;padding:10vw 8vw 16vw}
- .credits-art{width:38vw;max-height:22vh}
- .credits-copy{text-align:center}
- .credits-copy h2{font-size:clamp(38px,10vw,58px)}
- .stage-curtains{object-fit:fill}
-}
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-note{animation:none}}
 </style>
 </head>
 <body>
-<div id="experience" class="ready">
+<main class="experience" id="experience">
+<section class="stage" id="stage" aria-label="Escenario interactivo de Agencia Creativa">
+ <div class="layer sky"></div><div class="layer city"></div><div class="layer park"></div><div class="layer stage-wash"></div>
  <div class="progress"><i id="progress"></i></div>
- <div id="publish-test" style="position:fixed;z-index:9999;top:58px;left:50%;transform:translateX(-50%);padding:12px 22px;border:2px solid #ff792f;border-radius:8px;background:#08090d;color:#fff;font:900 18px/1.2 system-ui,sans-serif;letter-spacing:.12em;box-shadow:0 6px 28px #000b">¿LEES ESTO?</div>
- <nav class="nav"><b>ALBERTO · PORTAFOLIO</b><span>AGENCIA CREATIVA · ESCENARIO INTERACTIVO</span></nav>
- <div class="rail" id="rail"></div>
- <main id="exhibition"></main>
- <div class="action-modal" id="action-modal" aria-hidden="true"><div class="modal-shell"><button class="modal-close" type="button" data-close aria-label="Cerrar">×</button><section class="modal-panel" data-panel="contact"><div class="eyebrow">SIGUIENTE PASO · CONTACTO</div><h2>Hablemos de tu proyecto.</h2><p>Cuéntame qué necesitas y cómo prefieres que nos pongamos en contacto. Este formulario prepara tu mensaje; los datos definitivos de contacto se añadirán cuando los confirmemos.</p><form class="modal-form" id="contact-form"><label>Tu nombre<input name="name" required placeholder="¿Cómo te llamas?"></label><label>Canal preferido<select name="channel"><option>Correo electrónico</option><option>WhatsApp</option><option>Telegram</option></select></label><label>Tu correo o número de contacto<input name="reply" required placeholder="Dónde puedo responderte"></label><label>¿Qué tienes en mente?<textarea name="message" required placeholder="Describe brevemente tu proyecto..."></textarea></label><button type="submit">Preparar mensaje</button></form><div class="form-result" id="contact-result"></div></section><section class="modal-panel" data-panel="prices"><div class="eyebrow">PRESUPUESTO · PRECIOS</div><h2>¿Qué necesitas realizar?</h2><p>Selecciona el servicio y describe el alcance. El presupuesto se ajustará al tipo de trabajo, duración, complejidad y entregables. No mostraremos importes inventados: aquí conectaremos la tabla de precios definitiva.</p><form class="modal-form" id="price-form"><label>Servicio<select name="service"><option>Edición de video</option><option>Diseño gráfico y contenido</option><option>Diseño y desarrollo web</option><option>Automatización de procesos</option><option>Asistente de inteligencia artificial</option><option>Sistemas, inventarios y dashboards</option><option>Otro proyecto</option></select></label><label>Tipo de proyecto<select name="level"><option>Simple / básico</option><option>Intermedio</option><option>Avanzado / personalizado</option></select></label><label>¿Qué necesitas exactamente?<textarea name="details" required placeholder="Duración, cantidad de piezas, funciones, referencias o requisitos..."></textarea></label><button type="submit">Calcular solicitud</button></form><div class="form-result" id="price-result"></div><p class="price-note">Los precios finales se confirmarán antes de iniciar el trabajo. El formulario no realiza ningún cobro.</p></section><section class="modal-panel" data-panel="guide"><div class="eyebrow">GUÍA · CÓMO TRABAJAMOS</div><h2>Del primer mensaje a la entrega.</h2><p>Un proceso claro evita confusiones y ayuda a que cada proyecto avance con orden.</p><div class="guide-list"><div class="guide-step"><b>01</b><div><strong>Cuéntame qué necesitas</strong><p>Envíame la idea, referencias, formato y fecha deseada por correo o mensajería.</p></div></div><div class="guide-step"><b>02</b><div><strong>Envía tus archivos</strong><p>Comparte videos, imágenes, documentos y recursos mediante Gmail o un enlace de Google Drive. Si son archivos pesados, es mejor usar Drive.</p></div></div><div class="guide-step"><b>03</b><div><strong>Revisamos el alcance y el precio</strong><p>Confirmamos qué incluye el servicio, el plazo, los formatos de entrega y las revisiones contempladas.</p></div></div><div class="guide-step"><b>04</b><div><strong>Reserva del proyecto</strong><p>Para comenzar, se realiza un anticipo del 50%. El trabajo empieza cuando el alcance y el anticipo están confirmados.</p></div></div><div class="guide-step"><b>05</b><div><strong>Producción y revisión</strong><p>Preparo una primera versión o avance para que puedas revisarlo y solicitar los ajustes acordados.</p></div></div><div class="guide-step"><b>06</b><div><strong>Pago final y entrega</strong><p>Con la aprobación, se completa el 50% restante y entrego los archivos finales por el medio acordado.</p></div></div></div></section></div></div>
- <footer><span>© 2026 · ALBERTO ALEMAN VALDEZ</span><span>UNA EXPERIENCIA PARA EXPLORAR · NO SOLO NAVEGAR</span></footer>
-</div>
+ <div class="brand">ALBERTO ALEMAN VALDEZ · AGENCIA CREATIVA</div>
+ <img class="floor" src="imagenes/experiencia/agencia-creativa/escenario/escenario-suelo.png" alt="">
+ <img class="studio" id="studio" src="imagenes/experiencia/agencia-creativa/estudio/estudio-creativo.png" alt="Estudio creativo del oso artista">
+ <div class="copy" id="intro"><div class="eyebrow">Un pequeño estudio · Grandes ideas</div><h1>Bienvenido<br>a mi taller.</h1><p>Un escenario, algunas historias y muchas formas de convertir ideas en imágenes.</p><span class="tag">Desliza para comenzar</span></div>
+ <div class="copy" id="videoCopy"><div class="eyebrow">Escena 01 · Edición audiovisual</div><h2>Todo empieza<br>con una idea.</h2><p>Tu video puede contar mejor la historia. Edición, ritmo, cortes, subtítulos y acabado visual para darle vida.</p></div>
+ <div class="copy" id="designCopy"><div class="eyebrow">Escena 02 · Diseño gráfico</div><h2>Una imagen<br>lo cambia todo.</h2><p>Diseños para comunicar con claridad: piezas gráficas, banners, identidad visual y contenido para redes.</p></div>
+ <img class="character bear" id="bear" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar artista">
+ <img class="character client" id="clientVideo" src="imagenes/experiencia/agencia-creativa/personajes/cliente-edicion-video.png" alt="Cliente que solicita edición de vídeo">
+ <img class="character client second" id="clientDesign" src="imagenes/experiencia/agencia-creativa/personajes/cliente-diseno-grafico.png" alt="Cliente que solicita diseño gráfico">
+ <aside class="panel" id="videoPanel"><small>Servicio creativo</small><h3>Edición de vídeo</h3><p>Clips, videos cortos, anuncios y contenido para redes.</p><div class="sample">Aquí irá una muestra<br>de tus trabajos</div></aside>
+ <aside class="panel" id="designPanel"><small>Servicio creativo</small><h3>Diseño gráfico</h3><p>Banners, piezas para redes, logotipos y material promocional.</p><div class="sample">Aquí irá una muestra<br>de tus diseños</div></aside>
+ <img class="curtains" src="imagenes/experiencia/agencia-creativa/escenario/cortinas-escenario.png" alt="">
+ <img class="audience" src="imagenes/experiencia/agencia-creativa/escenario/publico-teatro.png" alt="">
+ <div class="credits" id="credits"><div class="eyebrow">Gracias por visitar mi estudio</div><h2>Las ideas<br>siguen creando.</h2><p>Edición audiovisual · Diseño gráfico · Creatividad</p><div class="contact">Alberto Aleman Valdez</div></div>
+ <div class="scroll-note" id="scrollNote">↓ Desliza para recorrer la historia ↓</div>
+</section>
+</main>
 <script>
 (()=>{
- const exp=document.getElementById('experience');
- const exhibition=document.getElementById('exhibition');
- let world='creative',raf=0,scenes=[],dots=[],track=null,stage=null,theatre=false;
- const data={
- creative:[
- ['hero','01 · ENTRADA AL ESTUDIO','Las ideas no se quedan quietas.','Un espacio donde las imágenes, las historias y la tecnología se encuentran. Desplázate para recorrer el estudio.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png','CREATE'],
- ['service','02 · CONTENIDO EN MOVIMIENTO','Historias que atrapan desde el primer segundo.','Edición de video, ritmo visual y narrativa para transformar clips en contenido que la gente quiera mirar.','imagenes/experiencia/computadoras/computadora-agencia-creativa.png','VIDEO LAB'],
- ['service','03 · DISEÑO Y EXPERIENCIAS','Una idea también se puede tocar con los ojos.','Diseño visual, páginas web y experiencias digitales con personalidad, movimiento y una dirección clara.','imagenes/experiencia/agencia-creativa/fondo-agencia-creativa.jpg','CREATIVE TOOLS'],
- ['gallery','04 · GALERÍA DE EXPERIMENTOS','Un laboratorio de ideas visuales.','Proyectos y conceptos que mezclan ilustración, contenido, animación y desarrollo web.',null,null,[['01 / VIDEO','Narrativa visual','Edición y montaje para formatos cortos.'],['02 / DISEÑO','Identidad y gráficos','Sistemas visuales con carácter propio.'],['03 / WEB','Experiencias digitales','Sitios que cuentan algo mientras exploras.']]],
- ['end','05 · FIN DEL RECORRIDO','Tu próxima idea puede empezar aquí.','Cuéntame qué quieres crear. Lo que hoy es una idea puede convertirse en la próxima experiencia que alguien recuerde.']
- ],
- ia:[
- ['hero','01 · ENTRADA AL LABORATORIO','Imagina lo que puedes automatizar.','Un espacio donde los sistemas, los datos y la inteligencia artificial trabajan juntos. Desplázate para descubrirlo.','imagenes/experiencia/computadoras/computadora-agencia-ia.png','INTELLIGENCE'],
- ['service','02 · ASISTENTES INTELIGENTES','Conversaciones que también hacen trabajo.','Bots y asistentes de IA que ayudan a responder, organizar información y acompañar tareas repetitivas.','imagenes/experiencia/computadoras/computadora-agencia-ia.png','AI ASSISTANT'],
- ['service','03 · AUTOMATIZACIÓN','Conecta pasos. Elimina trabajo repetido.','Flujos que conectan aplicaciones, procesan información y ejecutan tareas sin que tengas que hacerlo todo manualmente.','imagenes/experiencia/agencia-ia/fondo-agencia-ia.jpg','WORKFLOW ENGINE'],
- ['gallery','04 · SISTEMAS Y DATOS','Información que se convierte en decisiones.','Herramientas digitales, paneles de control y sistemas para que cada proceso tenga un lugar y cada dato tenga sentido.',null,null,[['01 / SISTEMAS','Gestión digital','Registros, inventarios y procesos organizados.'],['02 / DATOS','Paneles y reportes','Información clara para decidir mejor.'],['03 / IA','Nuevos experimentos','Prototipos y agentes para nuevas tareas.']]],
- ['end','05 · FIN DEL RECORRIDO','Hagamos que la tecnología trabaje a tu favor.','Cada proceso tiene una oportunidad de mejorar. Hablemos de lo que necesitas resolver y construyamos una solución.']
- ]};
- const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
- function renderTheatre(){
-  theatre=true;
-  const base='imagenes/experiencia/agencia-creativa/';
-  exhibition.innerHTML='<div id="scroll-track" class="theatre-track"><div class="stage theatre-stage" id="theatre-stage">'+
-   '<img class="set-layer set-sky" src="'+base+'fondos/fondo-cielo.jpg" alt="">'+
-   '<img class="set-layer set-city" src="'+base+'fondos/fondo-ciudad-lejana.png" alt="">'+
-   '<img class="set-layer set-park" src="'+base+'fondos/fondo-parque.png" alt="">'+
-   '<img class="set-layer set-floor" src="'+base+'escenario/escenario-suelo.png" alt="">'+
-   '<div class="set-light"></div>'+
-   '<div class="theatre-title" id="opening-title">Bienvenido a mi <em>estudio creativo</em></div>'+
-   '<img class="studio-set" src="'+base+'estudio/estudio-creativo.png" alt="Escritorio de trabajo creativo">'+
-   '<img class="studio-bear" src="'+base+'personajes/oso-artista-referencia.png" alt="Oso polar artista trabajando">'+
-   '<div class="act-title" id="act-title-one">¿Necesitas editar un <span>video</span>?</div>'+
-   '<div class="client-group" id="parade-one"><img class="client-person" src="'+base+'personajes/cliente-edicion-video.png" alt="Cliente de edición de video"><div class="showcase">'+
-    '<article class="sample-card"><div class="sample-art"></div><b>Edición de video</b><small>Ritmo, cortes y narrativa audiovisual.</small></article>'+
-    '<article class="sample-card"><div class="sample-art"></div><b>Contenido corto</b><small>Formato vertical para redes.</small></article>'+
-    '<article class="sample-card"><div class="sample-art"></div><b>Anuncios UGC</b><small>Piezas promocionales y comerciales.</small></article>'+
-    '<article class="sample-card"><div class="sample-art"></div><b>Videos para YouTube</b><small>Montaje y acabado para tu canal.</small></article>'+
-   '</div></div>'+
-   '<div class="act-title" id="act-title-two">¿Buscas un <span>diseño gráfico</span>?</div>'+
-   '<div class="client-group" id="parade-two"><img class="client-person" src="'+base+'personajes/cliente-diseno-grafico.png" alt="Cliente de diseño gráfico"><div class="showcase">'+
-    '<article class="sample-card design"><div class="sample-art"></div><b>Diseño gráfico</b><small>Composición visual y piezas gráficas.</small></article>'+
-    '<article class="sample-card design"><div class="sample-art"></div><b>Banners y anuncios</b><small>Creatividades para redes y campañas.</small></article>'+
-    '<article class="sample-card design"><div class="sample-art"></div><b>Logotipos</b><small>Conceptos de identidad visual.</small></article>'+
-    '<article class="sample-card design"><div class="sample-art"></div><b>Ilustración</b><small>Ideas convertidas en imágenes.</small></article>'+
-   '</div></div>'+
-   '<div class="sample-note">MUESTRAS CONCEPTUALES · PRÓXIMAMENTE SE AÑADIRÁN TRABAJOS REALES</div>'+
-   '<div class="credits-scene" id="credits-scene"><img class="credits-art" src="imagenes/experiencia/creditos/agencia-creativa.jpg" alt="Arte de créditos de Agencia Creativa"><div class="credits-copy"><div class="eyebrow">FIN DE LA PRESENTACIÓN</div><h2>Gracias por<br>estar aquí.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia Creativa · Ideas que toman forma.</p></div></div>'+
-   '<div class="next-actions" id="next-actions"><div class="eyebrow">¿QUÉ HACEMOS AHORA?</div><h2>La próxima idea<br>puede ser tuya.</h2><p>Elige cómo quieres continuar.</p><div class="action-buttons"><button type="button" data-open="contact">Contacto ↗</button><button type="button" data-open="prices">Precios</button><button type="button" data-open="guide">Cómo trabajo</button></div></div>'+
-   '<img class="stage-curtains" src="'+base+'escenario/cortinas-escenario.png" alt="">'+
-   '<div class="theatre-hint">DESLIZA PARA CONTINUAR · EL ESCENARIO SIGUE TU MOVIMIENTO</div>'+
-  '</div></div>';
-  track=document.getElementById('scroll-track');stage=document.getElementById('theatre-stage');
-  scenes=[];dots=[];
-  document.getElementById('rail').innerHTML=['Estudio','Edición','Diseño','Créditos'].map((v,i)=>'<button type="button" aria-label="'+v+'" data-theatre-dot="'+i+'"></button>').join('');
-  dots=[...document.querySelectorAll('.rail button')];
-  dots.forEach((d,i)=>d.addEventListener('click',()=>{
-   const stops=[.04,.28,.62,.93],travel=track.offsetHeight-innerHeight;
-   window.scrollTo({top:track.offsetTop+travel*stops[i],behavior:'smooth'});
-  }));
-  track.style.height='900vh';
-  updateScroll();
+ const $=id=>document.getElementById(id);
+ const ids=['intro','videoCopy','designCopy','videoPanel','designPanel','clientVideo','clientDesign','credits','studio'];
+ const els=Object.fromEntries(ids.map(id=>[id,$(id)]));
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const smooth=(a,b,p)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
+ function show(el,opacity,y=0){el.style.opacity=opacity;el.style.transform='translateY('+y+'px)'}
+ function update(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=clamp(max>0?scrollY/max:0);
+  $('progress').style.width=(p*100)+'%';
+  show(els.intro,1-smooth(.10,.19,p),24*(1-smooth(.10,.19,p)));
+  show(els.videoCopy,smooth(.17,.23,p)*(1-smooth(.38,.44,p)),18*(1-smooth(.17,.23,p)));
+  show(els.videoPanel,smooth(.25,.31,p)*(1-smooth(.39,.45,p)),18*(1-smooth(.25,.31,p)));
+  const cv=smooth(.18,.27,p)*(1-smooth(.40,.47,p));
+  els.clientVideo.style.opacity=cv;
+  els.clientVideo.style.transform='translateX('+(45-45*cv)+'vw) rotate('+(-7+7*cv)+'deg)';
+  const cd=smooth(.49,.58,p)*(1-smooth(.70,.77,p));
+  els.clientDesign.style.opacity=cd;
+  els.clientDesign.style.transform='translateX('+(45-45*cd)+'vw) rotate('+(7-7*cd)+'deg)';
+  show(els.designCopy,smooth(.50,.57,p)*(1-smooth(.72,.78,p)),18*(1-smooth(.50,.57,p)));
+  show(els.designPanel,smooth(.58,.64,p)*(1-smooth(.72,.78,p)),18*(1-smooth(.58,.64,p)));
+  const studio=smooth(.79,.88,p);
+  els.studio.style.opacity=studio;
+  els.studio.style.transform='translateX(-50%) scale('+(0.96+studio*.04)+')';
+  els.credits.style.opacity=smooth(.87,.96,p);
+  els.credits.style.pointerEvents=p>.96?'auto':'none';
+  $('scrollNote').style.opacity=1-smooth(.08,.16,p);
+  $('bear').style.transform='translateY('+(-4*Math.sin(p*Math.PI*4))+'px)';
  }
-
- function renderMission(){
-  theatre=false;
-  exhibition.innerHTML='<div id="scroll-track" class="ia-track"><div class="stage mission-stage" id="mission-stage">'+
-   '<div class="pixel-sun"></div><div class="mission-heading">PIXEL QUEST · AGENCIA IA<strong>Una misión: resolver<br>lo imposible.</strong></div>'+
-   '<img class="mission-bear" id="mission-bear" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar programando">'+
-   '<div class="pixel-desk"></div><div class="pixel-screen" id="pixel-screen"><div class="screen-top"><span>DEV_TERMINAL</span><span>● ONLINE</span></div><div class="code-lines">const mission = async () => {<br>  buildIdeas();<br>  automateWork();<br>  return "READY";<br>};<br><span style="color:#7bdcff">_</span></div></div>'+
-   '<div class="mission-outputs">'+
-    '<article class="output-card" data-output="0"><div class="pixel-icon">▣</div><strong>Asistentes IA</strong><small>Agentes que responden y ayudan.</small></article>'+
-    '<article class="output-card" data-output="1"><div class="pixel-icon">⌘</div><strong>Automatizaciones</strong><small>Procesos conectados y eficientes.</small></article>'+
-    '<article class="output-card" data-output="2"><div class="pixel-icon">▤</div><strong>Sistemas y datos</strong><small>Inventarios, registros y dashboards.</small></article>'+
-    '<article class="output-card" data-output="3"><div class="pixel-icon">◇</div><strong>Web y herramientas</strong><small>Soluciones digitales a medida.</small></article>'+
-   '</div>'+
-   '<div class="dialogue-box"><div class="speaker">OSO.EXE · MENSAJE</div><p id="mission-dialogue">Iniciando misión... Desplázate para ver lo que puedo construir.</p></div>'+
-   '<div class="mission-credits" id="mission-credits"><img src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar"><div><div class="eyebrow">MISIÓN COMPLETADA</div><h2>Gracias por<br>jugar.</h2><p>Una experiencia creada por<br><strong>ALBERTO ALEMAN VALDEZ</strong></p><p>Agencia IA · Tecnología en movimiento.</p></div></div>'+
-   '<div class="next-actions mission-actions" id="mission-actions"><div class="eyebrow">NUEVA MISIÓN DISPONIBLE</div><h2>¿Qué construimos<br>ahora?</h2><p>Elige tu siguiente paso.</p><div class="action-buttons"><button type="button" data-open="contact">Contacto ↗</button><button type="button" data-open="prices">Precios</button><button type="button" data-open="guide">Cómo trabajo</button></div></div>'+
-   '<div class="theatre-hint">SCROLL = PROGRESO DE MISIÓN</div>'+
-  '</div></div>';
-  track=document.getElementById('scroll-track');stage=document.getElementById('mission-stage');
-  scenes=[];dots=[];
-  document.getElementById('rail').innerHTML=['Misión','Servicios','Créditos','Siguiente'].map((v,i)=>'<button type="button" aria-label="'+v+'" data-mission-dot="'+i+'"></button>').join('');
-  dots=[...document.querySelectorAll('.rail button')];
-  dots.forEach((d,i)=>d.addEventListener('click',()=>{
-   const stops=[.03,.43,.87,.98],travel=track.offsetHeight-innerHeight;
-   window.scrollTo({top:track.offsetTop+travel*stops[i],behavior:'smooth'});
-  }));
-  updateScroll();
- }
- function render(){
-  document.body.dataset.world=world;
-  if(world==='creative'){renderTheatre();return;}
-  if(world==='ia'){renderMission();return;}
-  theatre=false;
-  const chapters=data[world];
-  const sectionHTML=chapters.map((c,i)=>{
-   const copy='<div class="copy"><p class="tag">'+esc(c[1])+'</p><h'+(i===0?'1':'2')+'>'+esc(c[2])+'</h'+(i===0?'1':'2')+'><p>'+esc(c[3])+'</p><div class="hint">DESPLAZA PARA EXPLORAR　 ↓</div></div>';
-   if(c[0]==='gallery')return '<section class="scene gallery" data-scene="'+i+'"><div class="inner">'+copy+'<div class="cards">'+c[6].map(x=>'<article class="card"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></article>').join('')+'</div></div></section>';
-   if(c[0]==='end')return '<section class="scene end" data-scene="'+i+'"><div class="inner">'+copy+'<button class="cta" type="button" data-open="contact">Hablemos de tu proyecto ↗</button></div></section>';
-   return '<section class="scene" data-scene="'+i+'"><div class="inner">'+copy+'<div class="visual"><div class="glow"></div><div class="word">'+esc(c[5])+'</div><img src="'+esc(c[4])+'" alt="">'+(i===0?'':'<div class="panel"><header><span>'+esc(c[5])+'</span><span>LIVE ●</span></header><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:68%"></i></div><div class="bar"><i style="width:76%"></i></div><div class="metrics"><i></i><i></i><i></i></div></div>')+'</div></div></section>';
-  }).join('');
-  exhibition.innerHTML='<div id="scroll-track"><div class="stage">'+sectionHTML+'</div></div>';
-  track=document.getElementById('scroll-track');stage=track.querySelector('.stage');
-  scenes=[...stage.querySelectorAll('.scene')];
-  document.getElementById('rail').innerHTML=chapters.map((c,i)=>'<button type="button" aria-label="Ir a escena '+(i+1)+'" data-dot="'+i+'" '+(!i?'class="active"':'')+'></button>').join('');
-  dots=[...document.querySelectorAll('.rail button')];
-  dots.forEach((d,i)=>d.addEventListener('click',()=>{const y=track.offsetTop+(track.offsetHeight-innerHeight)*(i/(scenes.length-1));window.scrollTo({top:y,behavior:'smooth'})}));
-  track.style.height=(scenes.length*120)+'vh';
-  updateScroll();
- }
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
-
- function updateTheatre(){
-  if(!track||!stage)return;
-  const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
-  const p=clamp(-rect.top/travel,0,1);
-  const opening=document.getElementById('opening-title');
-  const title1=document.getElementById('act-title-one'),title2=document.getElementById('act-title-two');
-  const parade1=document.getElementById('parade-one'),parade2=document.getElementById('parade-two');
-  const credits=document.getElementById('credits-scene');
-  const note=document.querySelector('.sample-note');
-  const openA=smooth(.025,.10,p)*(1-smooth(.43,.49,p));
-  const openB=smooth(.49,.56,p)*(1-smooth(.82,.88,p));
-  opening.style.opacity=1-smooth(.12,.20,p);
-  opening.style.transform='translate3d(0,'+(-24+24*smooth(.02,.10,p))+'px,0)';
-  function setTitle(el,start,end){
-   const enter=smooth(start,start+.065,p),leave=1-smooth(end-.05,end,p);
-   el.style.opacity=enter*leave;
-   el.style.transform='translate3d(0,'+(-90+90*enter)+'px,0)';
-  }
-  setTitle(title1,.16,.43);
-  setTitle(title2,.51,.80);
-  function moveClient(el,start,hold,end){
-   const enter=smooth(start,start+.09,p);
-   const exit=smooth(hold,end,p);
-   const x=112-(108*enter)-(exit*150);
-   const turn=exit*180;
-   el.style.opacity=p<start+.015?0:(p>end-.035?1-smooth(end-.035,end,p):1);
-   el.style.transform='translate3d('+x+'vw,-50%,0) rotateY('+turn+'deg)';
-  }
-  moveClient(parade1,.205,.355,.455);
-  moveClient(parade2,.565,.715,.815);
-  const creditsIn=smooth(.87,.925,p)*(1-smooth(.955,.985,p));
-  credits.style.opacity=creditsIn;
-  credits.style.transform='translate3d(0,'+((1-creditsIn)*42)+'px,0)';
-  const actions=document.getElementById('next-actions');
-  const actionsIn=smooth(.96,.995,p);
-  actions.style.opacity=actionsIn;
-  actions.style.transform='translate3d(0,'+((1-actionsIn)*40)+'px,0)';
-  if(note)note.style.opacity=1-smooth(.84,.90,p);
-  document.getElementById('progress').style.width=(p*100)+'%';
-  const active=p<.15?0:p<.49?1:p<.87?2:3;
-  dots.forEach((d,i)=>d.classList.toggle('active',i===active));
- }
-
- function updateMission(){
-  if(!track||!stage)return;
-  const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
-  const p=clamp(-rect.top/travel,0,1);
-  const bear=document.getElementById('mission-bear'),screen=document.getElementById('pixel-screen');
-  const dialogue=document.getElementById('mission-dialogue');
-  const outputs=[...stage.querySelectorAll('[data-output]')];
-  const lines=[
-   'Sistema iniciado. Estoy preparando algunas soluciones para tu proyecto.',
-   'Puedo crear asistentes de inteligencia artificial que te ayuden a responder y organizar tareas.',
-   'También puedo conectar aplicaciones y automatizar procesos repetitivos.',
-   'Puedo desarrollar sistemas, inventarios y paneles para ordenar tus datos.',
-   'Y crear páginas web y herramientas digitales adaptadas a lo que necesitas.'
-  ];
-  const idx=p<.20?0:p<.38?1:p<.56?2:p<.74?3:4;
-  dialogue.textContent=lines[idx];
-  bear.style.transform='translate3d(0,'+(Math.sin(p*28)*3)+'px,0)';
-  screen.style.transform='translate3d(0,'+(Math.sin(p*24)*2)+'px,0)';
-  outputs.forEach((card,i)=>{
-   const start=.16+i*.16,enter=smooth(start,start+.10,p),leave=1-smooth(.82,.91,p);
-   card.style.opacity=enter*leave;
-   card.style.transform='translate3d('+(90*(1-enter))+'px,'+(18*(1-enter))+'px,0)';
-  });
-  const credits=document.getElementById('mission-credits');
-  const creditsIn=smooth(.79,.87,p)*(1-smooth(.92,.95,p));
-  credits.style.opacity=creditsIn;
-  credits.style.transform='translate3d(0,'+((1-creditsIn)*40)+'px,0)';
-  const actions=document.getElementById('mission-actions');
-  const actionsIn=smooth(.93,.98,p);
-  actions.style.opacity=actionsIn;
-  actions.style.transform='translate3d(0,'+((1-actionsIn)*45)+'px,0)';
-  document.getElementById('progress').style.width=(p*100)+'%';
-  const active=p<.35?0:p<.78?1:p<.93?2:3;
-  dots.forEach((d,i)=>d.classList.toggle('active',i===active));
- }
- function updateScroll(){
-  raf=0;if(!track||!stage)return;
-  if(theatre){updateTheatre();return;}
-  if(world==='ia'){updateMission();return;}
-  const rect=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight);
-  const p=clamp(-rect.top/travel,0,1),position=p*(scenes.length-1);
-  const current=Math.min(scenes.length-1,Math.round(position));
-  document.getElementById('progress').style.width=(p*100)+'%';
-  const bgShift=(p-.5)*-90;
-  stage.style.setProperty('--scroll-progress',p);
-  stage.style.backgroundPosition='center '+(50+p*25)+'%';
-  stage.style.setProperty('--bg-shift',bgShift+'px');
-  scenes.forEach((scene,i)=>{
-   const delta=position-i,dist=Math.abs(delta);
-   const opacity=clamp(1-dist,0,1);
-   const local=clamp(delta+0.5,0,1);
-   const copy=scene.querySelector('.copy'),visual=scene.querySelector('.visual'),cards=scene.querySelector('.cards');
-   scene.style.visibility=opacity>.005?'visible':'hidden';
-   scene.style.opacity=opacity.toFixed(3);
-   scene.style.transform='translate3d(0,'+((-delta*7))+'vh,0) scale('+(1+Math.max(0,1-dist)*.035)+')';
-   if(copy){
-    copy.style.opacity=clamp(1-Math.max(0,delta)*.9,0,1);
-    copy.style.transform='translate3d('+(-delta*38)+'px,'+(delta*34)+'px,0)';
-   }
-   if(visual){
-    visual.style.transform='translate3d('+(delta*-54)+'px,'+(delta*25)+'px,0) rotateY('+(delta*-5)+'deg) scale('+(1+local*.12)+')';
-    const img=visual.querySelector('img');if(img)img.style.transform='translate3d('+(delta*-24)+'px,'+(delta*-18)+'px,65px) scale('+(1+local*.06)+')';
-    const glow=visual.querySelector('.glow');if(glow)glow.style.transform='translate3d('+(delta*35)+'px,'+(delta*-22)+'px,-50px) scale('+(1+local*.2)+')';
-   }
-   if(cards)cards.style.transform='translate3d(0,'+(delta*45)+'px,0)';
-  });
-  dots.forEach((d,i)=>d.classList.toggle('active',i===current));
-  const bg=stage.querySelector(':before');
-  stage.style.setProperty('--parallax-x',(p*80-40)+'px');
- }
- function onScroll(){if(!raf)raf=requestAnimationFrame(updateScroll)}
- // La Agencia Creativa se carga directamente, sin pantalla de selección.
-
- const modal=document.getElementById('action-modal');
- function openPanel(name){
-  modal.classList.add('active');modal.setAttribute('aria-hidden','false');
-  modal.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===name));
- }
- function closePanel(){modal.classList.remove('active');modal.setAttribute('aria-hidden','true')}
- exp.addEventListener('click',e=>{
-  const open=e.target.closest('[data-open]'),close=e.target.closest('[data-close]');
-  if(open)openPanel(open.dataset.open);
-  if(close||e.target===modal)closePanel();
- });
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
- document.getElementById('contact-form').addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(e.currentTarget);
-  const summary='CONTACTO\\nNombre: '+d.get('name')+'\\nCanal: '+d.get('channel')+'\\nRespuesta: '+d.get('reply')+'\\nProyecto: '+d.get('message');
-  const out=document.getElementById('contact-result');out.textContent='Mensaje preparado. Cuando definamos el correo o WhatsApp de contacto, conectaremos aquí el envío.\\n\\n'+summary;out.classList.add('active');
- });
- document.getElementById('price-form').addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(e.currentTarget);
-  const summary='SOLICITUD DE PRESUPUESTO\\nServicio: '+d.get('service')+'\\nNivel: '+d.get('level')+'\\nDetalles: '+d.get('details');
-  const out=document.getElementById('price-result');out.textContent='Solicitud preparada. El precio se calculará con la tabla definitiva de cada servicio; no se muestra una cifra hasta confirmar esos importes.\\n\\n'+summary;out.classList.add('active');
- });
-
- window.addEventListener('scroll',onScroll,{passive:true});
- window.addEventListener('resize',onScroll);
- render();
- exp.classList.add('ready');
- updateScroll();
+ addEventListener('scroll',update,{passive:true});
+ addEventListener('resize',update);
+ update();
 })();
 </script>
-</body></html>
+</body>
+</html>
