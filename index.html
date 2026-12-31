@@ -47,7 +47,7 @@ button{font:inherit}[hidden]{display:none!important}
 .floor{position:absolute;z-index:1;left:0;bottom:-1px;width:100%;height:31%;object-fit:cover;object-position:center bottom}
 .curtains{position:absolute;z-index:12;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
 .audience{position:absolute;z-index:20;bottom:0;left:0;width:100%;height:25%;object-fit:cover;object-position:center bottom;opacity:.98;pointer-events:none}
-.brand{position:absolute;z-index:22;top:18px;left:24px;font-size:10px;letter-spacing:.18em;font-weight:900;color:white;text-shadow:0 2px 8px #000b}
+.brand{position:absolute;z-index:22;top:18px;left:50%;transform:translateX(-50%);width:90%;text-align:center;font-size:10px;letter-spacing:.18em;font-weight:900;color:white;text-shadow:0 2px 8px #000b}
 .progress{position:absolute;z-index:25;top:0;left:0;width:100%;height:4px;background:#ffffff30}
 .progress i{display:block;width:0;height:100%;background:var(--orange)}
 .scene-title{position:absolute;z-index:8;top:8%;left:50%;transform:translateX(-50%);width:88%;text-align:center;text-shadow:0 3px 18px #17121dcc;opacity:0}
@@ -55,8 +55,8 @@ button{font:inherit}[hidden]{display:none!important}
 .scene-title h2{font:700 clamp(36px,5.7vw,76px)/.96 Georgia,serif;margin:10px 0}
 .scene-title p{font-size:clamp(13px,1.4vw,17px);line-height:1.5;max-width:48ch;margin:auto;color:#fff4e8}
 /* Ajuste manual: cambia --bear-x para mover al oso horizontalmente y --bear-bottom para subirlo o bajarlo. */
-.theatre{--bear-x:6vw;--bear-bottom:12vh}
-.bear-stage{position:absolute;z-index:7;left:var(--bear-x);bottom:var(--bear-bottom);height:25vh;width:max-content;display:flex;flex-direction:column;align-items:flex-start;}
+.theatre{--bear-x:50%;--bear-bottom:12vh}
+.bear-stage{position:absolute;z-index:7;left:var(--bear-x);bottom:var(--bear-bottom);height:25vh;width:max-content;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);}
 .bear{display:block;position:relative;height:25vh;width:auto;max-width:34vw;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 10px 7px #16111b66);animation:bear-idle 3.6s ease-in-out infinite}
 .bear-reflection{display:block;position:absolute;top:calc(100% - 1px);left:0;width:100%;height:45%;object-fit:fill;transform:scaleY(-1);transform-origin:center top;opacity:.18;filter:blur(1px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 85%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 85%);pointer-events:none}
 @keyframes bear-idle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:.5deg}}
@@ -67,7 +67,7 @@ button{font:inherit}[hidden]{display:none!important}
 .hanging-sign.design .sign-board{transform:rotate(2deg);background:#d9e5d8;border-color:#58715a}
 .hanging-sign.active{animation:sign-sway 3.8s ease-in-out infinite}
 @keyframes sign-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-.service{position:absolute;z-index:9;right:6%;top:25%;width:min(330px,32vw);padding:20px;background:#17151def;border:1px solid #f5ead766;box-shadow:0 18px 55px #17151d66;border-radius:4px;opacity:0}
+.service{position:absolute;z-index:9;right:6%;top:25%;width:min(330px,32vw);padding:20px;text-align:center;background:#17151def;border:1px solid #f5ead766;box-shadow:0 18px 55px #17151d66;border-radius:4px;opacity:0}
 .service small{color:#ffb17f;text-transform:uppercase;letter-spacing:.18em;font-weight:800;font-size:10px}
 .service h3{font:700 clamp(22px,2.5vw,31px)/1.05 Georgia,serif;margin:9px 0}
 .service p{color:#ded4c8;font-size:13px;line-height:1.5}
@@ -98,7 +98,7 @@ button{font:inherit}[hidden]{display:none!important}
  .service{top:auto;bottom:22%;right:4%;width:48%;padding:12px}
  .service p{font-size:11px}.placeholder{min-height:54px;font-size:8px}
  .floor{height:25%}.audience{height:12%}
- .brand{left:13px;top:13px;font-size:8px}
+ .brand{left:50%;top:13px;transform:translateX(-50%);width:90%;text-align:center;font-size:8px}
  .scroll-cue{bottom:18px;font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue{animation:none}}
@@ -198,6 +198,7 @@ button{font:inherit}[hidden]{display:none!important}
   show($('opening'),1-smooth(.09,.17,p),18*(1-smooth(.09,.17,p)));
   show($('videoTitle'),smooth(.16,.22,p)*(1-smooth(.38,.44,p)),16);
   show($('videoCard'),smooth(.26,.32,p)*(1-smooth(.40,.46,p)),18);
+  const talking=smooth(.20,.28,p)*(1-smooth(.38,.45,p));
   $('bear').style.transform='translateY('+(-3*talking)+'px) rotate('+(1.5*talking)+'deg)';
   show($('designTitle'),smooth(.50,.57,p)*(1-smooth(.72,.79,p)),16);
   show($('designCard'),smooth(.59,.65,p)*(1-smooth(.73,.80,p)),18);
