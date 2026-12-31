@@ -59,6 +59,12 @@ button{font:inherit}[hidden]{display:none!important}
 .bear-stage{position:absolute;z-index:7;left:var(--bear-x);bottom:var(--bear-bottom);height:25vh;width:max-content;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);}
 .bear{display:block;position:relative;height:25vh;width:auto;max-width:34vw;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 10px 7px #16111b66);animation:bear-idle 3.6s ease-in-out infinite}
 .bear-reflection{display:block;position:absolute;top:calc(100% - 1px);left:0;width:100%;height:45%;object-fit:fill;transform:scaleY(-1);transform-origin:center top;opacity:.18;filter:blur(1px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 85%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 85%);pointer-events:none}
+
+.dialogue-bubble{position:absolute;z-index:11;left:calc(50% - 31vw);bottom:calc(100% + 14px);width:clamp(190px,23vw,290px);min-height:66px;padding:15px 18px;display:grid;place-items:center;text-align:center;color:#352719;background-color:#e7d2ad;background-image:radial-gradient(#8d6a4320 .7px,transparent .9px),repeating-linear-gradient(7deg,#ffffff12 0 2px,transparent 2px 7px),linear-gradient(135deg,#f0dfc2,#d9bd91);background-size:7px 7px,100% 100%,100% 100%;border:2px solid #765638;border-radius:13px 10px 14px 9px;box-shadow:inset 0 0 0 2px #f8ecd6,3px 5px 0 #4c382733,0 8px 14px #17121b55;font:700 clamp(13px,1.25vw,17px)/1.25 Georgia,serif;opacity:0;pointer-events:none;transform:rotate(-2deg);transition:opacity .2s ease}
+.dialogue-bubble:after{content:"";position:absolute;right:17%;bottom:-15px;width:22px;height:22px;background:#dfc49b;border-right:2px solid #765638;border-bottom:2px solid #765638;transform:rotate(35deg) skew(8deg,8deg);clip-path:polygon(0 0,100% 0,100% 100%)}
+.dialogue-bubble span{position:relative;z-index:1}
+@media(max-width:760px){.dialogue-bubble{left:50%;bottom:calc(100% + 12px);width:min(76vw,260px);min-height:58px;padding:12px 15px;transform:translateX(-50%) rotate(-1.5deg);font-size:13px}.dialogue-bubble:after{right:20%}}
+
 @keyframes bear-idle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:.5deg}}
 .hanging-sign{position:absolute;z-index:10;top:22%;width:clamp(130px,16vw,205px);text-align:center;opacity:0;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 8px 8px #17121b66)}
 .hanging-sign.video{left:5%}.hanging-sign.design{right:5%}
@@ -129,7 +135,7 @@ button{font:inherit}[hidden]{display:none!important}
   <div class="scene-title" id="opening"><small>Bienvenido a mi taller</small><h2>Un escenario.<br>Muchas ideas.</h2><p>Desliza para descubrir lo que podemos crear.</p></div>
   <div class="scene-title" id="videoTitle"><small>Escena 01 · Edición audiovisual</small><h2>Todo empieza<br>con una idea.</h2><p>Un cliente llega con una historia. Nuestro trabajo es darle ritmo y personalidad.</p></div>
   <div class="scene-title" id="designTitle"><small>Escena 02 · Diseño gráfico</small><h2>Una imagen<br>lo cambia todo.</h2><p>Una nueva visita, un nuevo reto visual.</p></div>
-  <div class="bear-stage" id="bearStage"><img class="bear" id="bear" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar artista"><img class="bear-reflection" id="bearReflection" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="" aria-hidden="true"></div>
+  <div class="bear-stage" id="bearStage"><img class="bear" id="bear" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar artista"><img class="bear-reflection" id="bearReflection" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="" aria-hidden="true"><div class="dialogue-bubble" id="bearDialogue" role="status" aria-live="polite"><span id="bearDialogueText"></span></div></div>
   <aside class="service" id="videoCard"><small>Servicio creativo</small><h3>Edición de vídeo</h3><p>Clips, videos cortos, anuncios y contenido para redes.</p><div class="placeholder">Aquí añadiremos<br>tus trabajos de vídeo</div></aside>
   <aside class="service" id="designCard"><small>Servicio creativo</small><h3>Diseño gráfico</h3><p>Banners, piezas para redes, logotipos y material promocional.</p><div class="placeholder">Aquí añadiremos<br>tus diseños</div></aside>
   <div class="credits" id="credits"><small>Gracias por visitar mi estudio</small><h2>Las ideas<br>siguen creando.</h2><p>Edición audiovisual · Diseño gráfico · Creatividad</p><strong>Alberto Aleman Valdez</strong></div>
@@ -198,6 +204,11 @@ button{font:inherit}[hidden]{display:none!important}
   show($('opening'),1-smooth(.09,.17,p),18*(1-smooth(.09,.17,p)));
   show($('videoTitle'),smooth(.16,.22,p)*(1-smooth(.38,.44,p)),16);
   show($('videoCard'),smooth(.26,.32,p)*(1-smooth(.40,.46,p)),18);
+  const videoDialogue=smooth(.20,.26,p)*(1-smooth(.38,.43,p));
+  const designDialogue=smooth(.53,.59,p)*(1-smooth(.72,.77,p));
+  const dialogue=$('bearDialogue');
+  dialogue.style.opacity=Math.max(videoDialogue,designDialogue);
+  $('bearDialogueText').textContent=videoDialogue>designDialogue?'¡Vamos a darle vida a tu video!':designDialogue>0?'¡Hagamos que tu idea se vea!':'';
   const talking=smooth(.20,.28,p)*(1-smooth(.38,.45,p));
   // Giro de prueba: una sola vuelta de 180° en el centro de la historia.
   const turn=smooth(.45,.55,p)*180;
