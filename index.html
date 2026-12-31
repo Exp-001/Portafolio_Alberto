@@ -81,6 +81,18 @@ button{font:inherit}[hidden]{display:none!important}
 .placeholder{margin-top:14px;min-height:86px;border:1px dashed #ffb17f88;display:grid;place-items:center;text-align:center;padding:12px;color:#ffe0c7;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:repeating-linear-gradient(135deg,#ffffff08 0 8px,transparent 8px 16px)}
 
 /* Clientes: movimiento discreto al pasar el cursor, sin alterar el ritmo del scroll. */
+
+/* Composición del escenario: el oso trabaja en una esquina y el cliente llega al lado opuesto. */
+.theatre{--bear-x:17%;--bear-bottom:12vh}
+#clientOne{right:14%;left:auto}
+#clientTwo{right:14%;left:auto}
+#clientThree{right:14%;left:auto}
+.gallery{left:62%;width:min(700px,68vw);top:43%}
+@media(max-width:760px){
+ .theatre{--bear-x:17%;--bear-bottom:12vh}
+ .gallery{left:50%;width:92vw;top:44%}
+}
+
 .client-actor{position:absolute;z-index:8;bottom:11vh;height:25vh;width:auto;max-width:22vw;object-fit:contain;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 6px #17121b66);transform:translateY(24px) scale(.96);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);cursor:default}
 .client-actor.visible{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
 .client-actor:hover{transform:translateY(-8px) rotate(-1.5deg) scale(1.035);filter:drop-shadow(0 14px 9px #17121b77)}
