@@ -199,8 +199,10 @@ button{font:inherit}[hidden]{display:none!important}
   show($('videoTitle'),smooth(.16,.22,p)*(1-smooth(.38,.44,p)),16);
   show($('videoCard'),smooth(.26,.32,p)*(1-smooth(.40,.46,p)),18);
   const talking=smooth(.20,.28,p)*(1-smooth(.38,.45,p));
-  const turn=smooth(.43,.52,p)*180;
+  // Giro de prueba: una sola vuelta de 180° en el centro de la historia.
+  const turn=smooth(.45,.55,p)*180;
   $('bear').style.transform='perspective(700px) translateY('+(-3*talking)+'px) rotate('+(1.5*talking)+'deg) rotateY('+turn+'deg)';
+  // El reflejo acompaña exactamente el mismo ángulo para conservar la perspectiva.
   $('bearReflection').style.transform='perspective(700px) scaleY(-1) rotateY('+turn+'deg) translateY('+(Math.sin(p*Math.PI*4)*2)+'px)';
   show($('designTitle'),smooth(.50,.57,p)*(1-smooth(.72,.79,p)),16);
   show($('designCard'),smooth(.59,.65,p)*(1-smooth(.73,.80,p)),18);
