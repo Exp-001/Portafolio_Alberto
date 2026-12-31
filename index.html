@@ -54,12 +54,12 @@ button{font:inherit}[hidden]{display:none!important}
 .scene-title small{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#ffe0c7;font-weight:800}
 .scene-title h2{font:700 clamp(36px,5.7vw,76px)/.96 Georgia,serif;margin:10px 0}
 .scene-title p{font-size:clamp(13px,1.4vw,17px);line-height:1.5;max-width:48ch;margin:auto;color:#fff4e8}
-.bear{position:absolute;z-index:7;left:6%;bottom:12%;height:min(53vh,520px);max-width:34vw;width:auto;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 15px 10px #16111b66);animation:bear-idle 3.6s ease-in-out infinite}
-.bear.engaged{animation:bear-listen 1.7s ease-in-out infinite}
-@keyframes bear-idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(.6deg)}}
-@keyframes bear-listen{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(1.8deg)}70%{transform:translateY(0) rotate(-.8deg)}}
-.client{position:absolute;z-index:8;right:34%;bottom:12%;height:min(50vh,490px);max-width:30vw;width:auto;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 15px 10px #16111b66);opacity:0}
-.desk{position:absolute;z-index:5;left:25%;bottom:9%;width:min(50vw,650px);height:58%;object-fit:contain;object-position:left bottom;opacity:1;filter:drop-shadow(0 18px 16px #17121b66)}
+/* Ajuste manual: cambia --bear-x para mover al oso horizontalmente y --bear-bottom para subirlo o bajarlo. */
+.theatre{--bear-x:6vw;--bear-bottom:12vh}
+.bear-stage{position:absolute;z-index:7;left:var(--bear-x);bottom:var(--bear-bottom);height:25vh;width:max-content;display:flex;flex-direction:column;align-items:flex-start;}
+.bear{display:block;position:relative;height:25vh;width:auto;max-width:34vw;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 10px 7px #16111b66);animation:bear-idle 3.6s ease-in-out infinite}
+.bear-reflection{display:block;position:absolute;top:calc(100% - 1px);left:0;width:100%;height:45%;object-fit:fill;transform:scaleY(-1);transform-origin:center top;opacity:.18;filter:blur(1px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 85%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 85%);pointer-events:none}
+@keyframes bear-idle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:.5deg}}
 .hanging-sign{position:absolute;z-index:10;top:22%;width:clamp(130px,16vw,205px);text-align:center;opacity:0;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 8px 8px #17121b66)}
 .hanging-sign.video{left:5%}.hanging-sign.design{right:5%}
 .hanging-sign .rope{display:block;width:2px;height:48px;margin:auto;background:repeating-linear-gradient(180deg,#6b4b2b 0 5px,#c5a477 5px 9px)}
@@ -90,9 +90,8 @@ button{font:inherit}[hidden]{display:none!important}
  .theatre{min-height:520px}
  .scene-title{top:9%;width:92%}
  .scene-title h2{font-size:clamp(34px,9vw,52px)}
- .bear{left:0;bottom:13%;height:35vh;max-width:42vw}
- .client{right:43%;bottom:13%;height:34vh;max-width:39vw}
- .desk{left:24%;width:64vw;height:42%;bottom:12%}
+ .theatre{--bear-x:4vw;--bear-bottom:13vh}
+ .bear-stage{height:25vh}.bear{height:25vh;max-width:48vw}
  .audience{height:22%;object-fit:cover}
  .hanging-sign{top:18%;width:clamp(105px,29vw,150px)}.hanging-sign.video{left:2%}.hanging-sign.design{right:2%}.hanging-sign .rope{height:30px}.hanging-sign .sign-board{padding:9px 7px;font-size:11px}
  .stage-curtain{height:70%}.curtain-valance{height:14%}
@@ -127,13 +126,10 @@ button{font:inherit}[hidden]{display:none!important}
   <div class="layer sky"></div><div class="layer city"></div><div class="layer park"></div><div class="layer atmosphere"></div>
   <div class="progress"><i id="progress"></i></div><div class="brand">ALBERTO ALEMAN VALDEZ · AGENCIA CREATIVA</div>
   <img class="floor" src="imagenes/experiencia/agencia-creativa/escenario/escenario-suelo.png" alt="">
-  <img class="desk" id="desk" src="imagenes/experiencia/agencia-creativa/estudio/estudio-creativo.png" alt="Estudio creativo del oso artista">
   <div class="scene-title" id="opening"><small>Bienvenido a mi taller</small><h2>Un escenario.<br>Muchas ideas.</h2><p>Desliza para descubrir lo que podemos crear.</p></div>
   <div class="scene-title" id="videoTitle"><small>Escena 01 · Edición audiovisual</small><h2>Todo empieza<br>con una idea.</h2><p>Un cliente llega con una historia. Nuestro trabajo es darle ritmo y personalidad.</p></div>
   <div class="scene-title" id="designTitle"><small>Escena 02 · Diseño gráfico</small><h2>Una imagen<br>lo cambia todo.</h2><p>Una nueva visita, un nuevo reto visual.</p></div>
-  <img class="bear" id="bear" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar artista">
-  <img class="client" id="clientVideo" src="imagenes/experiencia/agencia-creativa/personajes/cliente-edicion-video.png" alt="Cliente de edición de vídeo">
-  <img class="client" id="clientDesign" src="imagenes/experiencia/agencia-creativa/personajes/cliente-diseno-grafico.png" alt="Cliente de diseño gráfico">
+  <div class="bear-stage" id="bearStage"><img class="bear" id="bear" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar artista"><img class="bear-reflection" id="bearReflection" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="" aria-hidden="true"></div>
   <aside class="service" id="videoCard"><small>Servicio creativo</small><h3>Edición de vídeo</h3><p>Clips, videos cortos, anuncios y contenido para redes.</p><div class="placeholder">Aquí añadiremos<br>tus trabajos de vídeo</div></aside>
   <aside class="service" id="designCard"><small>Servicio creativo</small><h3>Diseño gráfico</h3><p>Banners, piezas para redes, logotipos y material promocional.</p><div class="placeholder">Aquí añadiremos<br>tus diseños</div></aside>
   <div class="credits" id="credits"><small>Gracias por visitar mi estudio</small><h2>Las ideas<br>siguen creando.</h2><p>Edición audiovisual · Diseño gráfico · Creatividad</p><strong>Alberto Aleman Valdez</strong></div>
@@ -202,21 +198,9 @@ button{font:inherit}[hidden]{display:none!important}
   show($('opening'),1-smooth(.09,.17,p),18*(1-smooth(.09,.17,p)));
   show($('videoTitle'),smooth(.16,.22,p)*(1-smooth(.38,.44,p)),16);
   show($('videoCard'),smooth(.26,.32,p)*(1-smooth(.40,.46,p)),18);
-  const vIn=smooth(.17,.26,p),vOut=smooth(.385,.465,p),v=vIn*(1-vOut);
-  const vLean=smooth(.27,.32,p)*(1-smooth(.365,.40,p));
-  $('clientVideo').style.opacity=v;
-  $('clientVideo').style.transform='translateX('+(48-48*vIn-18*vOut)+'vw) rotate('+(-6+6*vIn+9*vOut+2*vLean)+'deg) rotateY('+(72*vOut)+'deg) scaleX('+(1-.78*vOut)+')';
-  const dIn=smooth(.50,.58,p),dOut=smooth(.695,.775,p),d=dIn*(1-dOut);
-  const dLean=smooth(.60,.65,p)*(1-smooth(.68,.71,p));
-  $('clientDesign').style.opacity=d;
-  $('clientDesign').style.transform='translateX('+(48-48*dIn+18*dOut)+'vw) rotate('+(6-6*dIn-9*dOut-2*dLean)+'deg) rotateY('+(-72*dOut)+'deg) scaleX('+(1-.78*dOut)+')';
-  const talking=vLean+dLean;
-  $('bear').classList.toggle('engaged',talking>.08);
   $('bear').style.transform='translateY('+(-3*talking)+'px) rotate('+(1.5*talking)+'deg)';
   show($('designTitle'),smooth(.50,.57,p)*(1-smooth(.72,.79,p)),16);
   show($('designCard'),smooth(.59,.65,p)*(1-smooth(.73,.80,p)),18);
-  $('desk').style.opacity=1;
-  $('desk').style.transform='translateY(0) scale(1)';
   const videoSign=smooth(.20,.27,p)*(1-smooth(.39,.45,p));
   $('videoSign').style.opacity=videoSign;$('videoSign').classList.toggle('active',videoSign>.05);
   const designSign=smooth(.53,.60,p)*(1-smooth(.72,.78,p));
@@ -224,7 +208,8 @@ button{font:inherit}[hidden]{display:none!important}
   $('credits').style.opacity=smooth(.89,.97,p);
   $('credits').style.pointerEvents=p>.97?'auto':'none';
   $('cue').style.opacity=1-smooth(.08,.16,p);
-  $('bear').style.transform='translateY('+(-4*Math.sin(p*Math.PI*4))+'px)';
+  $('bearReflection').style.opacity=(.12+.13*smooth(.02,.95,p)).toFixed(3);
+  $('bearReflection').style.transform='scaleY(-1) translateY('+(Math.sin(p*Math.PI*4)*2)+'px)';
  }
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
 })();
