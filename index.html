@@ -45,12 +45,12 @@ button{font:inherit}[hidden]{display:none!important}
 .park{z-index:-5;background:url('imagenes/experiencia/agencia-creativa/fondos/fondo-parque.png') center bottom/cover no-repeat}
 .atmosphere{z-index:-4;background:linear-gradient(180deg,#17151d08,#17151d28 60%,#17151d88)}
 .floor{position:absolute;z-index:1;left:0;bottom:-1px;width:100%;height:31%;object-fit:cover;object-position:center bottom}
-.curtains{position:absolute;z-index:12;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.curtains{position:absolute;z-index:6;top:0;left:0;width:100%;height:82%;object-fit:fill;pointer-events:none}
 .audience{position:absolute;z-index:20;bottom:0;left:0;width:100%;height:25%;object-fit:cover;object-position:center bottom;opacity:.98;pointer-events:none}
 .brand{position:absolute;z-index:22;top:18px;left:50%;transform:translateX(-50%);width:90%;text-align:center;font-size:10px;letter-spacing:.18em;font-weight:900;color:white;text-shadow:0 2px 8px #000b}
 .progress{position:absolute;z-index:25;top:0;left:0;width:100%;height:4px;background:#ffffff30}
 .progress i{display:block;width:0;height:100%;background:var(--orange)}
-.scene-title{position:absolute;z-index:8;top:8%;left:6%;transform:translateY(0);width:88%;text-align:center;text-shadow:0 3px 18px #17121dcc;opacity:0}
+.scene-title{position:absolute;z-index:8;top:25%;left:6%;transform:translateY(0);width:88%;text-align:center;text-shadow:0 3px 18px #17121dcc;opacity:0}
 .scene-title small{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#ffe0c7;font-weight:800}
 .scene-title h2{font:700 clamp(36px,5.7vw,76px)/.96 Georgia,serif;margin:10px 0}
 .scene-title p{font-size:clamp(13px,1.4vw,17px);line-height:1.5;max-width:48ch;margin:auto;color:#fff4e8}
@@ -67,7 +67,7 @@ button{font:inherit}[hidden]{display:none!important}
 .hanging-sign.design .sign-board{transform:rotate(2deg);background:#d9e5d8;border-color:#58715a}
 .hanging-sign.active{animation:sign-sway 3.8s ease-in-out infinite}
 @keyframes sign-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-.service{position:absolute;z-index:9;right:6%;top:25%;width:min(330px,32vw);padding:20px;text-align:center;background:#17151def;border:1px solid #f5ead766;box-shadow:0 18px 55px #17151d66;border-radius:4px;opacity:0}
+.service{position:absolute;z-index:9;left:50%;right:auto;top:49%;translate:-50% 0;width:min(560px,82vw);padding:20px;text-align:center;background:#17151def;border:1px solid #f5ead766;box-shadow:0 18px 55px #17151d66;border-radius:4px;opacity:0}
 .service small{color:#ffb17f;text-transform:uppercase;letter-spacing:.18em;font-weight:800;font-size:10px}
 .service h3{font:700 clamp(22px,2.5vw,31px)/1.05 Georgia,serif;margin:9px 0}
 .service p{color:#ded4c8;font-size:13px;line-height:1.5}
@@ -88,14 +88,14 @@ button{font:inherit}[hidden]{display:none!important}
  .landing-head{top:3.5%}.landing-head h1{font-size:29px}
  .start-wrap{top:50%}
  .theatre{min-height:520px}
- .scene-title{top:9%;left:4%;width:92%}
+ .scene-title{top:25%;left:4%;width:92%}
  .scene-title h2{font-size:clamp(34px,9vw,52px)}
  .theatre{--bear-x:4vw;--bear-bottom:13vh}
  .bear-stage{height:25vh}.bear{height:25vh;max-width:48vw}
  .audience{height:22%;object-fit:cover}
  .hanging-sign{top:18%;width:clamp(105px,29vw,150px)}.hanging-sign.video{left:2%}.hanging-sign.design{right:2%}.hanging-sign .rope{height:30px}.hanging-sign .sign-board{padding:9px 7px;font-size:11px}
  .stage-curtain{height:70%}.curtain-valance{height:14%}
- .service{top:auto;bottom:22%;right:4%;width:48%;padding:12px}
+ .service{top:53%;bottom:auto;left:50%;right:auto;translate:-50% 0;width:84%;padding:12px}
  .service p{font-size:11px}.placeholder{min-height:54px;font-size:8px}
  .floor{height:25%}.audience{height:12%}
  .brand{left:50%;top:13px;transform:translateX(-50%);width:90%;text-align:center;font-size:8px}
