@@ -37,7 +37,7 @@ button{font:inherit}[hidden]{display:none!important}
 .landing-note{position:absolute;z-index:4;bottom:5%;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#fffA;text-align:center;width:90%;text-shadow:0 2px 8px #000}
 .back{position:fixed;z-index:40;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 19px;border:1px solid #ffffff8a;border-radius:999px;background:#111018e8;color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(12px);box-shadow:0 5px 24px #0007}
 .back:hover{background:#29232b}
-.experience{height:760vh;position:relative;background:#111018}
+.experience{height:1000vh;position:relative;background:#111018}
 .theatre{height:100svh;min-height:550px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:linear-gradient(#a9c9d2,#d9c7a8 70%,#8a6248)}
 .layer{position:absolute;inset:0;pointer-events:none}
 .sky{z-index:-7;background:url('imagenes/experiencia/agencia-creativa/fondos/fondo-cielo.jpg') center/cover no-repeat}
@@ -74,10 +74,55 @@ button{font:inherit}[hidden]{display:none!important}
 .hanging-sign.active{animation:sign-sway 3.8s ease-in-out infinite}
 @keyframes sign-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .service{position:absolute;z-index:9;left:50%;right:auto;top:49%;translate:-50% 0;width:min(560px,82vw);padding:20px;text-align:center;background:#17151def;border:1px solid #f5ead766;box-shadow:0 18px 55px #17151d66;border-radius:4px;opacity:0}
+.service{display:none}
 .service small{color:#ffb17f;text-transform:uppercase;letter-spacing:.18em;font-weight:800;font-size:10px}
 .service h3{font:700 clamp(22px,2.5vw,31px)/1.05 Georgia,serif;margin:9px 0}
 .service p{color:#ded4c8;font-size:13px;line-height:1.5}
 .placeholder{margin-top:14px;min-height:86px;border:1px dashed #ffb17f88;display:grid;place-items:center;text-align:center;padding:12px;color:#ffe0c7;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:repeating-linear-gradient(135deg,#ffffff08 0 8px,transparent 8px 16px)}
+
+/* Clientes: movimiento discreto al pasar el cursor, sin alterar el ritmo del scroll. */
+.client-actor{position:absolute;z-index:8;bottom:11vh;height:25vh;width:auto;max-width:22vw;object-fit:contain;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 6px #17121b66);transform:translateY(24px) scale(.96);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);cursor:default}
+.client-actor.visible{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.client-actor:hover{transform:translateY(-8px) rotate(-1.5deg) scale(1.035);filter:drop-shadow(0 14px 9px #17121b77)}
+#clientOne{left:16%}#clientTwo{right:15%}#clientThree{left:16%}
+.gallery{position:absolute;z-index:12;left:50%;top:47%;translate:-50% 0;width:min(760px,88vw);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);opacity:0;pointer-events:none;transform:translateY(18px);transition:opacity .35s,transform .35s}
+.gallery.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.gallery-heading{grid-column:1/-1;text-align:center;margin-bottom:2px;text-shadow:0 2px 12px #17121b}
+.gallery-heading small{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#ffe0c7}
+.gallery-heading h3{font:700 clamp(20px,2.4vw,30px)/1 Georgia,serif;margin:5px 0}
+.work-tile{min-width:0;border:1px solid #f4eadb88;border-radius:5px;padding:7px;background:#17151deF;color:#fff;cursor:pointer;text-align:center;box-shadow:0 8px 24px #17121b66;transition:transform .22s,box-shadow .22s,border-color .22s}
+.work-tile:hover,.work-tile:focus-visible{transform:translateY(-7px) scale(1.035);border-color:#ffb17f;box-shadow:0 14px 28px #17121b99;outline:none}
+.work-art{height:clamp(62px,10vh,104px);display:grid;place-items:center;overflow:hidden;position:relative;background:linear-gradient(135deg,#3b5260,#b46e4b);border-radius:3px;color:#fff;font:700 clamp(11px,1.5vw,18px)/1 Georgia,serif;text-shadow:0 2px 8px #0008}
+.work-art:before,.work-art:after{content:"";position:absolute;border:1px solid #ffffff88;transform:rotate(-12deg)}
+.work-art:before{width:65%;height:55%;background:#ffffff18}
+.work-art:after{width:35%;height:75%;background:#17151d44;transform:rotate(18deg)}
+.work-art span{position:relative;z-index:1;padding:5px}
+.work-tile:nth-of-type(3) .work-art{background:linear-gradient(135deg,#1d263a,#5c79a0,#e1a76c)}
+.work-tile:nth-of-type(4) .work-art{background:linear-gradient(135deg,#3c294c,#c15c70,#e5bd7b)}
+.work-tile:nth-of-type(5) .work-art{background:linear-gradient(135deg,#1e4b49,#5e9b84,#d4c18b)}
+.work-tile strong{display:block;font-size:clamp(9px,1vw,12px);margin-top:7px;line-height:1.2}
+.work-tile small{display:block;color:#d8cabe;font-size:8px;margin-top:3px}
+.work-modal{position:absolute;z-index:35;inset:0;display:grid;place-items:center;padding:20px;background:#08070de8;opacity:0;pointer-events:none;transition:opacity .25s}
+.work-modal.open{opacity:1;pointer-events:auto}
+.work-modal-panel{position:relative;width:min(620px,90vw);max-height:82%;overflow:auto;padding:clamp(16px,3vw,28px);background:#1c1922;border:1px solid #ffb17f99;box-shadow:0 22px 70px #000b;text-align:center}
+.work-modal-art{height:min(34vh,260px);display:grid;place-items:center;margin-bottom:17px;border:1px solid #ffffff55;background:linear-gradient(135deg,#26394b,#a65d51,#d9b779);font:700 clamp(28px,5vw,54px)/1 Georgia,serif;text-shadow:0 3px 14px #0008}
+.work-modal-panel small{color:#ffb17f;letter-spacing:.18em;text-transform:uppercase;font-size:9px}
+.work-modal-panel h3{font:700 clamp(25px,4vw,38px)/1 Georgia,serif;margin:9px 0}
+.work-modal-panel p{font-size:13px;line-height:1.55;color:#e2d8cd;max-width:52ch;margin:0 auto 18px}
+.work-close{border:1px solid #ffb17f;background:#ff792f;color:#171018;padding:10px 20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+@media(max-width:760px){
+ .client-actor{height:20vh;max-width:30vw;bottom:12vh}
+ #clientOne,#clientThree{left:3%}#clientTwo{right:3%}
+ .gallery{top:48%;width:92vw;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .gallery-heading{margin-bottom:0}
+ .work-art{height:7.5vh;min-height:48px}
+ .work-tile{padding:5px}
+ .work-tile strong{font-size:10px}
+ .work-modal-panel{width:94vw;max-height:86%}
+ .work-modal-art{height:24vh}
+}
+@media(prefers-reduced-motion:reduce){.client-actor,.work-tile,.work-modal,.gallery{transition:none}}
+
 .credits{position:absolute;z-index:15;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:linear-gradient(90deg,#14121bdc,#14121b8c);opacity:0;pointer-events:none}
 .credits small{color:#ffb17f;font-size:10px;letter-spacing:.25em;text-transform:uppercase}
 .credits h2{font:700 clamp(42px,7vw,92px)/.95 Georgia,serif;margin:15px 0}
@@ -101,7 +146,7 @@ button{font:inherit}[hidden]{display:none!important}
  .audience{height:22%;object-fit:cover}
  .hanging-sign{top:18%;width:clamp(105px,29vw,150px)}.hanging-sign.video{left:2%}.hanging-sign.design{right:2%}.hanging-sign .rope{height:30px}.hanging-sign .sign-board{padding:9px 7px;font-size:11px}
  .stage-curtain{height:70%}.curtain-valance{height:14%}
- .service{top:53%;bottom:auto;left:50%;right:auto;translate:-50% 0;width:84%;padding:12px}
+ .service{display:none}
  .service p{font-size:11px}.placeholder{min-height:54px;font-size:8px}
  .floor{height:25%}.audience{height:12%}
  .brand{left:50%;top:13px;transform:translateX(-50%);width:90%;text-align:center;font-size:8px}
@@ -135,9 +180,43 @@ button{font:inherit}[hidden]{display:none!important}
   <div class="scene-title" id="opening"><small>Bienvenido a mi taller</small><h2>Un escenario.<br>Muchas ideas.</h2><p>Desliza para descubrir lo que podemos crear.</p></div>
   <div class="scene-title" id="videoTitle"><small>Escena 01 · Edición audiovisual</small><h2>Todo empieza<br>con una idea.</h2><p>Un cliente llega con una historia. Nuestro trabajo es darle ritmo y personalidad.</p></div>
   <div class="scene-title" id="designTitle"><small>Escena 02 · Diseño gráfico</small><h2>Una imagen<br>lo cambia todo.</h2><p>Una nueva visita, un nuevo reto visual.</p></div>
+  <div class="scene-title" id="thirdTitle"><small>Escena 03 · Proyecto especial</small><h2>Un último<br>reto creativo.</h2><p>Cada cliente llega con una idea diferente. ¿Qué podemos crear esta vez?</p></div>
   <div class="bear-stage" id="bearStage"><img class="bear" id="bear" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="Oso polar artista"><img class="bear-reflection" id="bearReflection" src="imagenes/experiencia/agencia-creativa/personajes/oso-artista-referencia.png" alt="" aria-hidden="true"><div class="dialogue-bubble" id="bearDialogue" role="status" aria-live="polite"><span id="bearDialogueText"></span></div></div>
+  <img class="client-actor" id="clientOne" src="imagenes/experiencia/agencia-creativa/personajes/cliente-edicion-video.png" alt="Cliente que solicita edición de vídeo">
+  <img class="client-actor" id="clientTwo" src="imagenes/experiencia/agencia-creativa/personajes/cliente-diseno-grafico.png" alt="Cliente que solicita diseño gráfico">
+  <img class="client-actor" id="clientThree" src="imagenes/experiencia/agencia-creativa/personajes/cliente-neutro.png" alt="Tercer cliente">
   <aside class="service" id="videoCard"><small>Servicio creativo</small><h3>Edición de vídeo</h3><p>Clips, videos cortos, anuncios y contenido para redes.</p><div class="placeholder">Aquí añadiremos<br>tus trabajos de vídeo</div></aside>
   <aside class="service" id="designCard"><small>Servicio creativo</small><h3>Diseño gráfico</h3><p>Banners, piezas para redes, logotipos y material promocional.</p><div class="placeholder">Aquí añadiremos<br>tus diseños</div></aside>
+
+  <section class="gallery" id="videoGallery" aria-label="Ejemplos de edición de vídeo">
+   <div class="gallery-heading"><small>Elige una muestra para verla de cerca</small><h3>Edición de vídeo</h3></div>
+   <button class="work-tile" data-title="Videos cortos" data-detail="Edición dinámica para Reels, TikTok y Shorts. Aquí mostraremos ejemplos reales de trabajos terminados." data-kind="VIDEO"><span class="work-art"><span>SHORTS</span></span><strong>Videos cortos</strong><small>Reels · TikTok · Shorts</small></button>
+   <button class="work-tile" data-title="Anuncios y UGC" data-detail="Piezas publicitarias pensadas para captar atención y presentar productos o servicios." data-kind="ADS"><span class="work-art"><span>ADS</span></span><strong>Anuncios y UGC</strong><small>Publicidad</small></button>
+   <button class="work-tile" data-title="Edición narrativa" data-detail="Montaje, ritmo, música y continuidad para contar una historia con personalidad." data-kind="STORY"><span class="work-art"><span>STORY</span></span><strong>Edición narrativa</strong><small>Montaje · Música</small></button>
+   <button class="work-tile" data-title="Animación y efectos" data-detail="Recursos de movimiento, títulos y efectos para dar más fuerza a cada video." data-kind="MOTION"><span class="work-art"><span>MOTION</span></span><strong>Animación y efectos</strong><small>Motion graphics</small></button>
+  </section>
+  <section class="gallery" id="designGallery" aria-label="Ejemplos de diseño gráfico">
+   <div class="gallery-heading"><small>Selecciona un diseño para ampliarlo</small><h3>Diseño gráfico</h3></div>
+   <button class="work-tile" data-title="Logotipos" data-detail="Diseño de marcas y símbolos visuales para identificar negocios y proyectos." data-kind="LOGO"><span class="work-art"><span>LOGO</span></span><strong>Logotipos</strong><small>Identidad de marca</small></button>
+   <button class="work-tile" data-title="Banners" data-detail="Piezas horizontales y verticales para promociones, portadas y campañas." data-kind="BANNER"><span class="work-art"><span>BANNER</span></span><strong>Banners</strong><small>Promoción</small></button>
+   <button class="work-tile" data-title="Publicaciones" data-detail="Diseños para redes sociales que comunican ofertas, novedades e información." data-kind="POST"><span class="work-art"><span>POST</span></span><strong>Publicaciones</strong><small>Redes sociales</small></button>
+   <button class="work-tile" data-title="Identidad visual" data-detail="Conjunto de recursos gráficos que mantienen una imagen coherente para una marca." data-kind="BRAND"><span class="work-art"><span>BRAND</span></span><strong>Identidad visual</strong><small>Estilo de marca</small></button>
+  </section>
+  <section class="gallery" id="thirdGallery" aria-label="Ejemplos de proyectos creativos">
+   <div class="gallery-heading"><small>Un espacio para un tercer servicio</small><h3>Proyectos especiales</h3></div>
+   <button class="work-tile" data-title="Miniaturas" data-detail="Diseños de portada para videos y canales. Podemos reemplazar esta muestra por tus trabajos reales." data-kind="THUMB"><span class="work-art"><span>THUMB</span></span><strong>Miniaturas</strong><small>Portadas</small></button>
+   <button class="work-tile" data-title="Contenido para redes" data-detail="Piezas visuales y audiovisuales adaptadas a distintas plataformas." data-kind="SOCIAL"><span class="work-art"><span>SOCIAL</span></span><strong>Contenido para redes</strong><small>Contenido digital</small></button>
+   <button class="work-tile" data-title="Motion graphics" data-detail="Animación gráfica para explicar, destacar o presentar una idea." data-kind="MOTION"><span class="work-art"><span>MOTION</span></span><strong>Motion graphics</strong><small>Animación</small></button>
+   <button class="work-tile" data-title="Proyecto a medida" data-detail="Un espacio para mostrar un servicio especial que quieras destacar." data-kind="IDEA"><span class="work-art"><span>IDEA</span></span><strong>Proyecto a medida</strong><small>Cuéntame tu idea</small></button>
+  </section>
+  <div class="work-modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="workModalTitle">
+   <div class="work-modal-panel">
+    <div class="work-modal-art" id="workModalArt">MUESTRA</div>
+    <small>Detalle del servicio</small><h3 id="workModalTitle">Título del proyecto</h3>
+    <p id="workModalDetail"></p>
+    <button class="work-close" id="workClose" type="button">Volver al escenario</button>
+   </div>
+  </div>
   <div class="credits" id="credits"><small>Gracias por visitar mi estudio</small><h2>Las ideas<br>siguen creando.</h2><p>Edición audiovisual · Diseño gráfico · Creatividad</p><strong>Alberto Aleman Valdez</strong></div>
   <img class="curtains" src="imagenes/experiencia/agencia-creativa/escenario/cortinas-escenario.png" alt="">
   <div class="hanging-sign video" id="videoSign" aria-hidden="true"><span class="rope"></span><div class="sign-board">¿Tu video necesita cobrar vida?</div></div>
@@ -201,32 +280,60 @@ button{font:inherit}[hidden]{display:none!important}
   const max=document.documentElement.scrollHeight-innerHeight;
   const p=clamp(max>0?scrollY/max:0);
   $('progress').style.width=(p*100)+'%';
-  show($('opening'),1-smooth(.09,.17,p),18*(1-smooth(.09,.17,p)));
-  show($('videoTitle'),smooth(.16,.22,p)*(1-smooth(.38,.44,p)),16);
-  show($('videoCard'),smooth(.26,.32,p)*(1-smooth(.40,.46,p)),18);
-  const videoDialogue=smooth(.20,.26,p)*(1-smooth(.38,.43,p));
-  const designDialogue=smooth(.53,.59,p)*(1-smooth(.72,.77,p));
+  show($('opening'),1-smooth(.07,.13,p),18);
+  show($('videoTitle'),smooth(.15,.21,p)*(1-smooth(.34,.39,p)),16);
+  show($('designTitle'),smooth(.43,.49,p)*(1-smooth(.63,.68,p)),16);
+  show($('thirdTitle'),smooth(.70,.76,p)*(1-smooth(.88,.93,p)),16);
+  const stages=[
+   ['clientOne',.11,.17,.34,.39],
+   ['clientTwo',.40,.46,.63,.68],
+   ['clientThree',.67,.73,.88,.93]
+  ];
+  stages.forEach(([id,a,b,c,d])=>{
+   const actor=$(id),visible=smooth(a,b,p)*(1-smooth(c,d,p));
+   actor.classList.toggle('visible',visible>.08);
+   actor.style.opacity=visible;
+  });
+  const galleries=[
+   ['videoGallery',.23,.29,.36,.41],
+   ['designGallery',.52,.58,.65,.70],
+   ['thirdGallery',.79,.85,.91,.96]
+  ];
+  galleries.forEach(([id,a,b,c,d])=>{
+   const el=$(id),visible=smooth(a,b,p)*(1-smooth(c,d,p));
+   el.classList.toggle('visible',visible>.08);
+   el.style.opacity=visible;
+   el.style.pointerEvents=visible>.35?'auto':'none';
+  });
+  const videoDialogue=smooth(.13,.18,p)*(1-smooth(.34,.39,p));
+  const designDialogue=smooth(.43,.48,p)*(1-smooth(.63,.68,p));
+  const thirdDialogue=smooth(.70,.75,p)*(1-smooth(.88,.93,p));
   const dialogue=$('bearDialogue');
-  dialogue.style.opacity=Math.max(videoDialogue,designDialogue);
-  $('bearDialogueText').textContent=videoDialogue>designDialogue?'¡Vamos a darle vida a tu video!':designDialogue>0?'¡Hagamos que tu idea se vea!':'';
-  const talking=smooth(.20,.28,p)*(1-smooth(.38,.45,p));
-  // Giro de prueba: una sola vuelta de 180° en el centro de la historia.
-  const turn=smooth(.45,.55,p)*180;
+  dialogue.style.opacity=Math.max(videoDialogue,designDialogue,thirdDialogue);
+  $('bearDialogueText').textContent=videoDialogue>designDialogue&&videoDialogue>thirdDialogue?'¡Vamos a darle vida a tu video!':designDialogue>thirdDialogue&&designDialogue>0?'¡Hagamos que tu idea se vea!':thirdDialogue>0?'¡Cuéntame qué tienes en mente!':'';
+  const talking=Math.max(videoDialogue,designDialogue,thirdDialogue);
+  const turn=smooth(.38,.43,p)*180;
   $('bear').style.transform='perspective(700px) translateY('+(-3*talking)+'px) rotate('+(1.5*talking)+'deg) rotateY('+turn+'deg)';
-  // El reflejo acompaña exactamente el mismo ángulo para conservar la perspectiva.
   $('bearReflection').style.transform='perspective(700px) scaleY(-1) rotateY('+turn+'deg) translateY('+(Math.sin(p*Math.PI*4)*2)+'px)';
-  show($('designTitle'),smooth(.50,.57,p)*(1-smooth(.72,.79,p)),16);
-  show($('designCard'),smooth(.59,.65,p)*(1-smooth(.73,.80,p)),18);
-  const videoSign=smooth(.20,.27,p)*(1-smooth(.39,.45,p));
+  const videoSign=smooth(.13,.19,p)*(1-smooth(.34,.40,p));
   $('videoSign').style.opacity=videoSign;$('videoSign').classList.toggle('active',videoSign>.05);
-  const designSign=smooth(.53,.60,p)*(1-smooth(.72,.78,p));
+  const designSign=smooth(.43,.49,p)*(1-smooth(.63,.69,p));
   $('designSign').style.opacity=designSign;$('designSign').classList.toggle('active',designSign>.05);
-  $('credits').style.opacity=smooth(.89,.97,p);
-  $('credits').style.pointerEvents=p>.97?'auto':'none';
-  $('cue').style.opacity=1-smooth(.08,.16,p);
+  $('credits').style.opacity=smooth(.96,.995,p);
+  $('credits').style.pointerEvents=p>.995?'auto':'none';
+  $('cue').style.opacity=1-smooth(.06,.13,p);
   $('bearReflection').style.opacity=(.12+.13*smooth(.02,.95,p)).toFixed(3);
-
  }
+ document.querySelectorAll('.work-tile').forEach(tile=>tile.addEventListener('click',()=>{
+  $('workModalTitle').textContent=tile.dataset.title||'Proyecto';
+  $('workModalDetail').textContent=tile.dataset.detail||'Pronto añadiremos más detalles de este trabajo.';
+  $('workModalArt').textContent=tile.dataset.kind||'MUESTRA';
+  $('workModal').classList.add('open');
+ }));
+ const closeWorkModal=()=> $('workModal').classList.remove('open');
+ $('workClose').addEventListener('click',closeWorkModal);
+ $('workModal').addEventListener('click',event=>{if(event.target===$('workModal'))closeWorkModal()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeWorkModal()});
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
 })();
 </script>
